@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-06T15:59:07.734Z",
+  "exportedAt": "2026-12-06T15:59:26.986Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -459,7 +459,7 @@
       "status": "todo",
       "deadline": {
         "type": "date",
-        "date": "2026-12-08",
+        "date": "2026-12-07",
         "datetime": null
       },
       "durationMinutes": null,
@@ -470,13 +470,13 @@
       "reminded": [],
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T15:57:27.006Z",
+      "updatedAt": "2026-12-06T15:59:24.483Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": null,
-      "revision": 10,
+      "revision": 11,
       "deviceId": "dev-8c4c6bd2"
     },
     {
