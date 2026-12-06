@@ -1,0 +1,3183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Eisenhower" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Eisenhower Flow V2</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.469.0"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    /* Subtle custom scrollbars inside quadrants / panels */
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.6);
+    }
+
+    .task-row {
+      transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease, transform 120ms ease;
+    }
+    .task-row.dragging {
+      opacity: 0.45;
+      transform: scale(0.99);
+    }
+    .quadrant-drop-active {
+      outline: 2px dashed rgba(59, 130, 246, 0.75);
+      outline-offset: -3px;
+    }
+    .drop-target-top {
+      box-shadow: inset 0 2px 0 0 #3b82f6;
+    }
+    .drop-target-bottom {
+      box-shadow: inset 0 -2px 0 0 #3b82f6;
+    }
+
+    /* Interactive 2x2 Grid Resizers */
+    .matrix-split-v {
+      cursor: col-resize;
+      touch-action: none;
+    }
+    .matrix-split-h {
+      cursor: row-resize;
+      touch-action: none;
+    }
+    .matrix-split-center {
+      cursor: move;
+      touch-action: none;
+    }
+    .matrix-split-v:hover .split-bar,
+    .matrix-split-v.active .split-bar,
+    .matrix-split-h:hover .split-bar,
+    .matrix-split-h.active .split-bar {
+      background-color: #3b82f6;
+    }
+  
+    body{user-select:text} #app{height:100dvh} body{height:100dvh}
+    .task-row{user-select:none;height:auto!important;min-height:28px;padding-top:1px;padding-bottom:1px}
+    .task-row + .task-row{margin-top:-2px!important}
+    .task-row [data-edit-task]{font-size:13px}
+    
+    .task-row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:9999px;border:1.5px solid #94a3b8;background:#fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat!important;cursor:pointer;flex-shrink:0}
+    .task-row input[type=checkbox]:hover{border-color:#16a34a;background-color:#dcfce7!important;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2316a34a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important}
+    .task-row input[type=checkbox]:checked{border-color:#16a34a;background-color:#16a34a!important;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important}
+    .dark .task-row input[type=checkbox]:not(:checked):not(:hover){background-color:#0f172a!important;border-color:#64748b}
+    .task-row [data-trash-task]{width:22px;height:22px;font-size:16px}
+    .task-row span.bg-rose-600{display:none}
+    html:not(.dark) .text-slate-400{color:#64748b}
+    :focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  
+    body{-webkit-text-size-adjust:100%} #app{padding-bottom:env(safe-area-inset-bottom)}
+    .mobile-only{display:none}
+    @media (max-width:640px),(hover:none){.mobile-only{display:block}}
+    @media (max-width:640px){
+      header{height:auto!important;flex-wrap:wrap;row-gap:4px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important;padding-bottom:4px!important}
+      #nav-tabs{width:100%} header>div:last-child{width:100%;justify-content:space-between}
+      header .relative.w-44{flex:1;width:auto} #toggle-compact-btn{display:none}
+      input,select,textarea{font-size:16px!important}
+      .task-row{min-height:40px!important} .task-row + .task-row{margin-top:2px!important}
+      .task-row [data-trash-task]{width:32px;height:32px} .task-row input[type=checkbox]{width:22px;height:22px}
+      .task-row [data-dur-task]{min-width:32px;min-height:28px}
+      #detail-modal{align-items:flex-end;padding:0}
+      #detail-modal>div{max-width:none;border-radius:16px 16px 0 0;max-height:92dvh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100">
+  <div id="app" class="h-screen w-screen flex flex-col overflow-hidden">
+    <!-- Top Single-Row Navigation & Search Bar -->
+    <header class="h-11 shrink-0 px-2.5 bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 z-20">
+      <!-- Left: 5 Core Tabs -->
+      <nav id="nav-tabs" class="flex items-center gap-1 min-w-0 overflow-x-auto thin-scroll">
+        <button data-tab="matrix" class="nav-btn px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap transition">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          <span>Ma trận</span>
+        </button>
+        <button data-tab="calendar" class="nav-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          <span>Lịch</span>
+        </button>
+        <button data-tab="completed" class="nav-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+          <span>Hoàn thành</span>
+          <span id="badge-completed" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">0</span>
+        </button>
+        <button data-tab="archive_trash" class="nav-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition">
+          <i data-lucide="archive" class="w-3.5 h-3.5"></i>
+          <span>Lưu trữ / Rác</span>
+          <span id="badge-trash" class="px-1.5 py-0.2 rounded-full text-[10px] bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">0</span>
+        </button>
+        <button data-tab="settings" class="nav-btn px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 whitespace-nowrap transition">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+          <span>Cài đặt</span>
+        </button>
+      </nav>
+
+      <!-- Right: Search Input (same row as Matrix) + Quick Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative w-44 sm:w-56">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Tìm tên việc..."
+            class="w-full h-7 pl-7 pr-6 text-xs rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+          <button
+            id="clear-search-btn"
+            title="Xóa tìm kiếm"
+            class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+          >
+            <i data-lucide="x" class="w-3 h-3"></i>
+          </button>
+        </div>
+
+        <button
+          id="toggle-view-mode-btn"
+          title="Đổi chế độ Ma trận 2x2 / Danh sách ưu tiên"
+          class="h-7 px-2 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center gap-1 transition"
+        >
+          <i id="view-mode-icon" data-lucide="columns-2" class="w-3.5 h-3.5"></i>
+          <span id="view-mode-label" class="hidden md:inline">2×2</span>
+        </button>
+
+        <button
+          id="toggle-compact-btn"
+          title="Chế độ gọn (450px) / Mở rộng"
+          class="h-7 px-2 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center gap-1 transition"
+        >
+          <i id="compact-icon" data-lucide="minimize-2" class="w-3.5 h-3.5"></i>
+          <span id="compact-label" class="hidden lg:inline">Mở rộng</span>
+        </button>
+
+        <button id="gh-status-btn" title="Đồng bộ GitHub" class="h-7 w-7 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-sm" style="color:#94a3b8">☁</button>
+
+        <button
+          id="toggle-reminders-btn"
+          title="Nhắc việc & thông báo"
+          class="relative h-7 w-7 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition"
+        >
+          <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+          <span id="bell-dot" class="hidden w-1.5 h-1.5 rounded-full bg-rose-500 absolute top-1 right-1"></span>
+        </button>
+
+        <button
+          id="toggle-theme-btn"
+          title="Đổi giao diện Sáng / Tối"
+          class="h-7 w-7 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center transition"
+        >
+          <i id="theme-icon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Single-Viewport Content Area -->
+    <main id="main-container" class="flex-1 min-h-0 w-full flex justify-center overflow-hidden p-1.5">
+      <div id="workspace-frame" class="w-full h-full min-h-0 flex flex-col overflow-hidden transition-all duration-150">
+        <!-- View 1: Matrix (Default) -->
+        <section id="view-matrix" class="h-full w-full min-h-0 flex flex-col overflow-hidden"></section>
+
+        <!-- View 2: Calendar (Today / Week with Tall Flexible Column / Month) -->
+        <section id="view-calendar" class="hidden h-full w-full min-h-0 flex-col overflow-hidden"></section>
+
+        <!-- View 3: Completed -->
+        <section id="view-completed" class="hidden h-full w-full min-h-0 flex-col overflow-hidden"></section>
+
+        <!-- View 4: Archive & Trash -->
+        <section id="view-archive_trash" class="hidden h-full w-full min-h-0 flex-col overflow-hidden"></section>
+
+        <!-- View 5: Settings & Backup -->
+        <section id="view-settings" class="hidden h-full w-full min-h-0 flex-col overflow-hidden"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Compact Task Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-[1px] flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chi tiết công việc</span>
+        <button id="close-detail-btn" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="detail-form" class="p-3.5 space-y-2.5 text-xs">
+        <input type="hidden" id="edit-task-id" />
+
+        <!-- Title -->
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tên công việc</label>
+          <input
+            id="edit-title"
+            type="text"
+            required
+            class="w-full h-8 px-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-blue-500"
+          />
+        </div>
+
+        <div class="mobile-only">
+          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nhóm</label>
+          <select id="edit-quadrant" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <option value="11">1 · Gấp &amp; Quan trọng</option><option value="01">2 · Quan trọng, không gấp</option>
+            <option value="10">3 · Gấp, không quan trọng</option><option value="00">4 · Không gấp, không quan trọng</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Ngày (để trống = chưa xác định)</label>
+            <input id="edit-deadline-date" type="date" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Giờ (tùy chọn)</label>
+            <input id="edit-deadline-time" type="time" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+        <div class="hidden">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Loại thời hạn</label>
+            <select id="edit-deadline-type" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="flexible">Linh hoạt</option>
+              <option value="undetermined">Chưa xác định</option>
+              <option value="date">Ngày cụ thể</option>
+              <option value="datetime">Ngày &amp; giờ cụ thể</option>
+            </select>
+          </div>
+          <div id="edit-deadline-input-wrap">
+            <label id="edit-deadline-label" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Ngày / Giờ</label>
+            <input id="edit-deadline-date-old" type="date" class="hidden" />
+            <input id="edit-deadline-datetime" type="datetime-local" class="hidden w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          </div>
+        </div>
+
+        <!-- Compact 2-Column Row 1: Duration + Status/Assignee -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Thời lượng dự kiến</label>
+            <div class="flex gap-1">
+              <select id="edit-duration-preset" class="flex-1 h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="">Không đặt</option>
+                <option value="15">15 phút</option>
+                <option value="30">30 phút</option>
+                <option value="60">1 giờ</option>
+                <option value="120">2 giờ</option>
+                <option value="custom">Tùy chỉnh (phút)</option>
+              </select>
+              <input
+                id="edit-duration-custom"
+                type="number"
+                min="1"
+                max="1440"
+                placeholder="Phút"
+                class="hidden w-16 h-8 px-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Trạng thái &amp; Người nhận</label>
+            <div class="flex gap-1">
+              <select id="edit-status" class="w-1/2 h-8 px-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <option value="todo">Chưa làm</option>
+                <option value="doing">Đang làm</option>
+                <option value="waiting">Đang chờ</option>
+                <option value="paused">Tạm hoãn</option>
+                <option value="done">Hoàn thành</option>
+              </select>
+              <input
+                id="edit-assignee"
+                type="text"
+                placeholder="@Người nhận"
+                class="w-1/2 h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact 2-Column Row 2: Early Reminder + Note -->
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nhắc sớm (phút)</label>
+            <input
+              id="edit-reminder-offsets"
+              type="text"
+              placeholder="vd: 15, 60 (trống = mặc định)"
+              class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+            />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Ghi chú</label>
+            <input
+              id="edit-note"
+              type="text"
+              placeholder="Ghi chú ngắn..."
+              class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
+            />
+          </div>
+        </div>
+
+        <!-- Footer Actions -->
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="detail-archive-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">
+              Lưu trữ
+            </button>
+            <button type="button" id="detail-trash-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 font-medium">
+              Xóa vào rác
+            </button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="cancel-detail-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-medium">
+              Hủy
+            </button>
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+              Lưu
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reminder Drawer / Modal -->
+  <div id="reminder-modal" class="hidden fixed inset-0 z-40 bg-slate-950/40 flex items-start justify-end p-2 pt-12">
+    <div class="w-full max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-1.5 text-xs font-bold">
+          <i data-lucide="bell-ring" class="w-4 h-4 text-amber-500"></i>
+          <span>Nhắc việc &amp; Nhật ký</span>
+        </div>
+        <button id="close-reminder-btn" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="reminder-log-list" class="max-h-72 overflow-y-auto thin-scroll p-2.5 space-y-2 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-3 right-3 z-50 flex flex-col gap-1.5 max-w-sm"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const DB_NAME = 'EisenhowerFlow_V1_1_DB';
+      const DB_VERSION = 1;
+      const STORE_TASKS = 'tasks';
+      const STORE_META = 'meta';
+      const LS_FALLBACK_KEY = 'ef_v1_1_fallback_state';
+
+      const QUADRANTS = [
+        {
+          id: 'q1',
+          code: 'Nhóm 1',
+          title: 'Gấp & Quan trọng',
+          action: 'Làm ngay',
+          urgent: true,
+          important: true,
+          accentBorder: 'border-rose-300 dark:border-rose-800/80',
+          headerBg: 'bg-rose-50/90 dark:bg-rose-950/35',
+          badgeBg: 'bg-rose-100 text-rose-700 dark:bg-rose-900/60 dark:text-rose-300',
+        },
+        {
+          id: 'q2',
+          code: 'Nhóm 2',
+          title: 'Quan trọng & Không gấp',
+          action: 'Lên lịch',
+          urgent: false,
+          important: true,
+          accentBorder: 'border-blue-300 dark:border-blue-800/80',
+          headerBg: 'bg-blue-50/90 dark:bg-blue-950/35',
+          badgeBg: 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300',
+        },
+        {
+          id: 'q3',
+          code: 'Nhóm 3',
+          title: 'Gấp & Không quan trọng',
+          action: 'Ủy quyền / Nhanh',
+          urgent: true,
+          important: false,
+          accentBorder: 'border-amber-300 dark:border-amber-800/80',
+          headerBg: 'bg-amber-50/90 dark:bg-amber-950/35',
+          badgeBg: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300',
+        },
+        {
+          id: 'q4',
+          code: 'Nhóm 4',
+          title: 'Không gấp & Không quan trọng',
+          action: 'Giảm thiểu / Loại bỏ',
+          urgent: false,
+          important: false,
+          accentBorder: 'border-slate-300 dark:border-slate-700',
+          headerBg: 'bg-slate-100/90 dark:bg-slate-800/70',
+          badgeBg: 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-300',
+        },
+      ];
+
+      const DEADLINE_GROUPS = [
+        { key: 'overdue', label: 'Quá hạn' },
+        { key: 'today', label: 'Hôm nay' },
+        { key: 'tomorrow', label: 'Ngày mai' },
+        { key: 'next7', label: '7 ngày tới' },
+        { key: 'later', label: 'Sau đó' },
+        { key: 'flexible', label: 'Linh hoạt' },
+        { key: 'undetermined', label: 'Chưa xác định' },
+      ];
+
+      const DURATION_PRESETS = [15, 30, 60, 120];
+
+      const DEFAULT_SETTINGS = {
+        theme: 'light',
+        compact: false,
+        viewMode: 'matrix', // 'matrix' | 'priority'
+        activeTab: 'matrix', // 'matrix' | 'calendar' | 'completed' | 'archive_trash' | 'settings'
+        calendarMode: 'week', // 'today' | 'week' | 'month'
+        calendarAnchorDate: null, // ISO date string YYYY-MM-DD
+        matrixSplitX: 50, // Left column % (20..80)
+        matrixSplitY: 50, // Top row % (20..80)
+        maxVisiblePerQuadrant: 5,
+        defaultUrgent: false,
+        defaultImportant: false,
+        notificationsEnabled: true,
+        quietStart: '22:00',
+        quietEnd: '07:00',
+        maxDailyNotifications: 12,
+        defaultEarlyMinutes: 60,
+        defaultDateOnlyHour: '09:00',
+        overdueRepeatHours: 4,
+      };
+
+      let db = null;
+      let state = {
+        tasks: [],
+        settings: { ...DEFAULT_SETTINGS },
+        reminderLogs: [],
+        deviceId: '',
+        searchQuery: '',
+        expandedQuadrants: {},
+        inlineAddQuadrant: null,
+        inlineAddError: '',
+        dragState: null,
+      };
+
+      // --- Date & Time Helpers ---
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toLocalDateStr(dateObj = new Date()) {
+        const d = new Date(dateObj);
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function parseLocalDate(ymd) {
+        if (!ymd || typeof ymd !== 'string') return null;
+        const parts = ymd.split('-').map(Number);
+        if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+        return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+      }
+
+      function addDaysYmd(ymd, days) {
+        const base = parseLocalDate(ymd) || new Date();
+        const next = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+        return toLocalDateStr(next);
+      }
+
+      function formatShortDate(ymd) {
+        const d = parseLocalDate(ymd);
+        if (!d) return '';
+        return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}`;
+      }
+
+      function formatFullDateTime(isoOrMs) {
+        if (!isoOrMs) return '';
+        const d = new Date(isoOrMs);
+        if (Number.isNaN(d.getTime())) return '';
+        return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      }
+
+      function formatDuration(mins) {
+        const m = Number(mins);
+        if (!m || m <= 0) return '';
+        if (m < 60) return `${m}p`;
+        const h = Math.floor(m / 60);
+        const rem = m % 60;
+        return rem === 0 ? `${h}h` : `${h}h${rem}p`;
+      }
+
+      // Deadline rules:
+      // - date-only ('date'): overdue only AFTER the day ends (i.e. todayYmd > deadlineDate)
+      // - datetime ('datetime'): overdue right after exact timestamp
+      function isTaskOverdue(task, nowMs = Date.now()) {
+        if (!task || task.status === 'done' || task.status === 'archived' || task.status === 'trashed') return false;
+        const dl = task.deadline;
+        if (!dl || !dl.type) return false;
+        const todayStr = toLocalDateStr(new Date(nowMs));
+        if (dl.type === 'date') {
+          if (!dl.date) return false;
+          return todayStr > dl.date;
+        }
+        if (dl.type === 'datetime') {
+          if (!dl.datetime) return false;
+          const targetMs = new Date(dl.datetime).getTime();
+          return !Number.isNaN(targetMs) && nowMs > targetMs;
+        }
+        return false;
+      }
+
+      function getDeadlineDateYmd(task) {
+        const dl = task.deadline;
+        if (!dl) return null;
+        if (dl.type === 'date') return dl.date || null;
+        if (dl.type === 'datetime' && dl.datetime) {
+          const d = new Date(dl.datetime);
+          if (!Number.isNaN(d.getTime())) return toLocalDateStr(d);
+        }
+        return null;
+      }
+
+      function getDeadlineGroup(task, nowMs = Date.now()) {
+        const dl = task.deadline;
+        if (!dl || dl.type === 'flexible') return 'flexible';
+        if (dl.type === 'undetermined') return 'undetermined';
+        if (isTaskOverdue(task, nowMs)) return 'overdue';
+
+        const dlYmd = getDeadlineDateYmd(task);
+        if (!dlYmd) return 'undetermined';
+
+        const todayYmd = toLocalDateStr(new Date(nowMs));
+        const tomorrowYmd = addDaysYmd(todayYmd, 1);
+        const day7Ymd = addDaysYmd(todayYmd, 7);
+
+        if (dlYmd === todayYmd) return 'today';
+        if (dlYmd === tomorrowYmd) return 'tomorrow';
+        if (dlYmd > tomorrowYmd && dlYmd <= day7Ymd) return 'next7';
+        return 'later';
+      }
+
+      function formatDeadlineBadge(task, nowMs = Date.now()) {
+        const dl = task.deadline;
+        if (!dl || dl.type === 'flexible') {
+          return { text: 'Chưa rõ hạn', tone: 'undetermined' };
+        }
+        if (dl.type === 'undetermined') {
+          return { text: 'Chưa rõ hạn', tone: 'undetermined' };
+        }
+        const overdue = isTaskOverdue(task, nowMs);
+        const todayYmd = toLocalDateStr(new Date(nowMs));
+        const tomorrowYmd = addDaysYmd(todayYmd, 1);
+
+        if (dl.type === 'date') {
+          const ymd = dl.date;
+          let label = formatShortDate(ymd);
+          if (ymd === todayYmd) label = 'Hôm nay';
+          else if (ymd === tomorrowYmd) label = 'Ngày mai';
+          return { text: overdue ? `Quá hạn · ${label}` : label, tone: overdue ? 'overdue' : (ymd === todayYmd ? 'today' : 'normal') };
+        }
+
+        if (dl.type === 'datetime' && dl.datetime) {
+          const d = new Date(dl.datetime);
+          if (Number.isNaN(d.getTime())) return { text: 'Chưa rõ hạn', tone: 'undetermined' };
+          const ymd = toLocalDateStr(d);
+          const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+          let prefix = formatShortDate(ymd);
+          if (ymd === todayYmd) prefix = 'Hôm nay';
+          else if (ymd === tomorrowYmd) prefix = 'Ngày mai';
+          const text = `${overdue ? 'Quá hạn · ' : ''}${prefix} ${hm}`;
+          return { text, tone: overdue ? 'overdue' : (ymd === todayYmd ? 'today' : 'normal') };
+        }
+
+        return { text: 'Chưa rõ hạn', tone: 'undetermined' };
+      }
+
+      function getQuadrantId(task) {
+        const u = Boolean(task.urgent);
+        const imp = Boolean(task.important);
+        if (u && imp) return 'q1';
+        if (!u && imp) return 'q2';
+        if (u && !imp) return 'q3';
+        return 'q4';
+      }
+
+      function getStatusLabel(status) {
+        switch (status) {
+          case 'doing': return 'Đang làm';
+          case 'waiting': return 'Đang chờ';
+          case 'paused': return 'Tạm hoãn';
+          case 'done': return 'Hoàn thành';
+          case 'archived': return 'Lưu trữ';
+          case 'trashed': return 'Thùng rác';
+          default: return 'Chưa làm';
+        }
+      }
+
+      // --- Quick Syntax Parser (No 5p or 45p) ---
+      function parseQuickInput(rawText, baseQuadrant, settings) {
+        const original = rawText.trim();
+        if (!original) {
+          return { ok: false, error: 'Vui lòng nhập tên công việc.' };
+        }
+
+        const tokens = original.split(/\s+/);
+        let urgent = baseQuadrant ? baseQuadrant.urgent : Boolean(settings.defaultUrgent);
+        let important = baseQuadrant ? baseQuadrant.important : Boolean(settings.defaultImportant);
+        let deadline = baseQuadrant && baseQuadrant.id === 'q2'
+          ? { type: 'undetermined', date: null, datetime: null }
+          : { type: 'undetermined', date: null, datetime: null };
+        let durationMinutes = null;
+        let assignee = '';
+        let repeat = null;
+        const titleParts = [];
+        const invalidTokens = [];
+
+        const now = new Date();
+        const todayYmd = toLocalDateStr(now);
+
+        for (const tok of tokens) {
+          const lower = tok.toLowerCase();
+
+          if (lower === '!g') {
+            urgent = true;
+            continue;
+          }
+          if (lower === '!qt') {
+            important = true;
+            continue;
+          }
+          if (lower === '#hn') {
+            deadline = { type: 'date', date: todayYmd, datetime: null };
+            continue;
+          }
+          if (lower === '#mn') {
+            deadline = { type: 'date', date: addDaysYmd(todayYmd, 1), datetime: null };
+            continue;
+          }
+          if (lower === '#tuan') {
+            deadline = { type: 'date', date: addDaysYmd(todayYmd, 7), datetime: null };
+            continue;
+          }
+          if (lower === '#lh') {
+            deadline = { type: 'undetermined', date: null, datetime: null };
+            continue;
+          }
+          if (lower === '#cxd') {
+            deadline = { type: 'undetermined', date: null, datetime: null };
+            continue;
+          }
+
+          // #dd/mm or #dd/mm/yyyy
+          const dateMatch = tok.match(/^#(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/);
+          if (dateMatch) {
+            const day = Number(dateMatch[1]);
+            const month = Number(dateMatch[2]);
+            let year = dateMatch[3] ? Number(dateMatch[3]) : now.getFullYear();
+            const testCandidate = new Date(year, month - 1, day);
+            if (
+              testCandidate.getFullYear() !== year ||
+              testCandidate.getMonth() !== month - 1 ||
+              testCandidate.getDate() !== day
+            ) {
+              invalidTokens.push(tok);
+              continue;
+            }
+            if (!dateMatch[3]) {
+              const candYmd = toLocalDateStr(testCandidate);
+              if (candYmd < todayYmd) {
+                year += 1;
+              }
+            }
+            const finalYmd = `${year}-${pad2(month)}-${pad2(day)}`;
+            deadline = { type: 'date', date: finalYmd, datetime: null };
+            continue;
+          }
+
+          // ~15p, ~30p, ~60p, ~120p, ~1h, ~2h, ~1.5h
+          const durMinMatch = lower.match(/^~(\d+)p$/);
+          const durHourMatch = lower.match(/^~(\d+(?:\.\d+)?)h$/);
+          if (durMinMatch) {
+            const mins = Number(durMinMatch[1]);
+            if (mins > 0 && mins <= 1440) {
+              durationMinutes = mins;
+              continue;
+            }
+            invalidTokens.push(tok);
+            continue;
+          }
+          if (durHourMatch) {
+            const hrs = Number(durHourMatch[1]);
+            const mins = Math.round(hrs * 60);
+            if (hrs > 0 && mins <= 1440) {
+              durationMinutes = mins;
+              continue;
+            }
+            invalidTokens.push(tok);
+            continue;
+          }
+
+          const repMap = { '*ngay': 'daily', '*tuan': 'weekly', '*thang': 'monthly' };
+          if (repMap[lower]) { repeat = repMap[lower]; continue; }
+
+          // @Assignee
+          if (tok.startsWith('@') && tok.length > 1) {
+            assignee = tok.slice(1);
+            continue;
+          }
+
+          // Catch malformed syntax tokens starting with !, #, ~, @
+          if (/^[!#~@]/.test(tok)) {
+            invalidTokens.push(tok);
+            continue;
+          }
+
+          titleParts.push(tok);
+        }
+
+        if (invalidTokens.length > 0) {
+          return {
+            ok: false,
+            error: `Ký hiệu chưa hợp lệ: ${invalidTokens.join(', ')} (giữ nguyên nội dung để bạn sửa).`,
+          };
+        }
+
+        const title = titleParts.join(' ').trim();
+        if (!title) {
+          return { ok: false, error: 'Thiếu tên công việc.' };
+        }
+
+        return {
+          ok: true,
+          taskData: {
+            title,
+            urgent,
+            important,
+            deadline,
+            durationMinutes,
+            assignee,
+            repeat,
+          },
+        };
+      }
+
+      
+      // --- Normalize Legacy & Current JSON Schema ---
+      function parseLegacyReminderTokens(arr) {
+        if (!Array.isArray(arr)) return [];
+        const mins = [];
+        for (const item of arr) {
+          if (typeof item === 'number' && item > 0) {
+            mins.push(item);
+          } else if (typeof item === 'string') {
+            const s = item.trim().toLowerCase();
+            if (s.endsWith('m')) {
+              const v = parseInt(s, 10);
+              if (v > 0) mins.push(v);
+            } else if (s.endsWith('h')) {
+              const v = parseFloat(s);
+              if (v > 0) mins.push(Math.round(v * 60));
+            } else if (s.endsWith('d')) {
+              const v = parseFloat(s);
+              if (v > 0) mins.push(Math.round(v * 1440));
+            } else {
+              const v = Number(s);
+              if (v > 0) mins.push(v);
+            }
+          }
+        }
+        return mins;
+      }
+
+      function normalizeImportedTask(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const nowIso = new Date().toISOString();
+
+        // Urgent / Important
+        const urgent = typeof raw.urgent === 'boolean' ? raw.urgent : Boolean(raw.isUrgent);
+        const important = typeof raw.important === 'boolean' ? raw.important : Boolean(raw.isImportant);
+
+        // Deadline
+        let deadline = { type: 'undetermined', date: null, datetime: null };
+        if (raw.deadline && typeof raw.deadline === 'object') {
+          deadline = {
+            type: raw.deadline.type === 'flexible' ? 'undetermined' : (raw.deadline.type || 'undetermined'),
+            date: raw.deadline.date || null,
+            datetime: raw.deadline.datetime || null,
+          };
+        } else if (raw.deadlineType) {
+          const dt = String(raw.deadlineType);
+          const val = raw.deadlineValue || null;
+          if (dt === 'none_flexible' || dt === 'flexible') {
+            deadline = { type: 'undetermined', date: null, datetime: null };
+          } else if (dt === 'none_undetermined' || dt === 'undetermined') {
+            deadline = { type: 'undetermined', date: null, datetime: null };
+          } else if (dt === 'date') {
+            deadline = { type: 'date', date: val ? String(val).slice(0, 10) : null, datetime: null };
+          } else if (dt === 'datetime') {
+            let isoDt = null;
+            if (val) {
+              const parsed = new Date(val);
+              isoDt = Number.isNaN(parsed.getTime()) ? String(val) : parsed.toISOString();
+            }
+            deadline = { type: 'datetime', date: null, datetime: isoDt };
+          }
+        }
+
+        // Duration
+        const durationMinutes = raw.durationMinutes != null
+          ? Number(raw.durationMinutes) || null
+          : (raw.duration != null ? Number(raw.duration) || null : null);
+
+        // Note & Reminders
+        const note = raw.note != null ? String(raw.note) : (raw.notes != null ? String(raw.notes) : '');
+        const reminderOffsets = Array.isArray(raw.reminderOffsets)
+          ? raw.reminderOffsets
+          : parseLegacyReminderTokens(raw.reminders);
+
+        const _c = { ...raw };
+        ['isUrgent','isImportant','deadlineType','deadlineValue','duration','notes','reminders','notifiedKeys','fieldUpdatedAt','isDemo'].forEach((k) => delete _c[k]);
+        return {
+          ..._c,
+          id: /^[\w-]{1,64}$/.test(String(raw.id || '')) ? String(raw.id) : generateId(),
+          repeat: ['daily', 'weekly', 'monthly'].includes(raw.repeat) ? raw.repeat : null,
+          reminded: Array.isArray(raw.reminded) ? raw.reminded : [],
+          title: String(raw.title || 'Không tiêu đề'),
+          urgent,
+          important,
+          status: raw.status || 'todo',
+          deadline,
+          durationMinutes,
+          assignee: String(raw.assignee || ''),
+          note,
+          reminderOffsets,
+          manualOrder: Number(raw.manualOrder) || 0,
+          createdAt: raw.createdAt || nowIso,
+          updatedAt: raw.updatedAt || nowIso,
+          completedAt: raw.completedAt || null,
+          archivedAt: raw.archivedAt || null,
+          deletedAt: raw.deletedAt || null,
+          snoozedUntil: raw.snoozedUntil || null,
+          lastRemindedAt: raw.lastRemindedAt || null,
+          revision: Number(raw.revision) || 1,
+          deviceId: raw.deviceId || state.deviceId,
+        };
+      }
+
+      function normalizeImportedSettings(rawSettings) {
+        if (!rawSettings || typeof rawSettings !== 'object') return {};
+        const mapped = { ...rawSettings };
+        if (rawSettings.windowMode && typeof rawSettings.compact !== 'boolean') {
+          mapped.compact = rawSettings.windowMode === 'compact';
+        }
+        if (rawSettings.compactCardLimit != null && rawSettings.maxVisiblePerQuadrant == null) {
+          mapped.maxVisiblePerQuadrant = Number(rawSettings.compactCardLimit) || 5;
+        }
+        if (typeof rawSettings.notifEnabled === 'boolean' && typeof rawSettings.notificationsEnabled !== 'boolean') {
+          mapped.notificationsEnabled = rawSettings.notifEnabled;
+        }
+        if (rawSettings.maxDailyNotif != null && rawSettings.maxDailyNotifications == null) {
+          mapped.maxDailyNotifications = Number(rawSettings.maxDailyNotif) || 12;
+        }
+        ['windowMode','compactCardLimit','notifEnabled','maxDailyNotif','deviceId','activeTab'].forEach((k) => delete mapped[k]);
+        return mapped;
+      }
+
+      // --- Storage (IndexedDB + localStorage fallback) ---
+      function generateId() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9);
+      }
+
+      function saveFallback() {
+        ghSchedule();
+        try {
+          localStorage.setItem(LS_FALLBACK_KEY, JSON.stringify({
+            tasks: state.tasks,
+            settings: state.settings,
+            reminderLogs: state.reminderLogs,
+            deviceId: state.deviceId,
+          }));
+        } catch (_) {}
+      }
+
+      function loadFallback() {
+        try {
+          const raw = localStorage.getItem(LS_FALLBACK_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function openIDB() {
+        return new Promise((resolve) => {
+          if (!('indexedDB' in window)) {
+            resolve(null);
+            return;
+          }
+          try {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const database = e.target.result;
+              if (!database.objectStoreNames.contains(STORE_TASKS)) {
+                database.createObjectStore(STORE_TASKS, { keyPath: 'id' });
+              }
+              if (!database.objectStoreNames.contains(STORE_META)) {
+                database.createObjectStore(STORE_META, { keyPath: 'key' });
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function persistTask(task) {
+        saveFallback();
+        if (!db) return;
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_TASKS, 'readwrite');
+            tx.objectStore(STORE_TASKS).put(task);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      async function persistAllTasks() {
+        saveFallback();
+        if (!db) return;
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_TASKS, 'readwrite');
+            const store = tx.objectStore(STORE_TASKS);
+            store.clear();
+            for (const t of state.tasks) store.put(t);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      async function persistMeta() {
+        saveFallback();
+        if (!db) return;
+        await new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_META, 'readwrite');
+            const store = tx.objectStore(STORE_META);
+            store.put({ key: 'settings', value: state.settings });
+            store.put({ key: 'reminderLogs', value: state.reminderLogs });
+            store.put({ key: 'deviceId', value: state.deviceId });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      function createSampleTasks() {
+        const now = new Date();
+        const nowIso = now.toISOString();
+        const today = toLocalDateStr(now);
+        const yesterday = addDaysYmd(today, -1);
+        const tomorrow = addDaysYmd(today, 1);
+        const in3Days = addDaysYmd(today, 3);
+
+        return [
+          {
+            id: generateId(),
+            title: 'Chốt phương án kiến trúc bản phát hành',
+            urgent: true,
+            important: true,
+            status: 'doing',
+            deadline: { type: 'date', date: today, datetime: null },
+            durationMinutes: 60,
+            assignee: '',
+            note: 'Rà soát danh sách kiểm thử trước khi đóng gói',
+            reminderOffsets: [60],
+            manualOrder: 0,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            completedAt: null,
+            archivedAt: null,
+            deletedAt: null,
+            snoozedUntil: null,
+            lastRemindedAt: null,
+            revision: 1,
+            deviceId: state.deviceId || 'local',
+          },
+          {
+            id: generateId(),
+            title: 'Gửi biên bản nghiệm thu cho đối tác',
+            urgent: true,
+            important: true,
+            status: 'todo',
+            deadline: { type: 'date', date: yesterday, datetime: null },
+            durationMinutes: 30,
+            assignee: '',
+            note: '',
+            reminderOffsets: [30],
+            manualOrder: 1,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            completedAt: null,
+            archivedAt: null,
+            deletedAt: null,
+            snoozedUntil: null,
+            lastRemindedAt: null,
+            revision: 1,
+            deviceId: state.deviceId || 'local',
+          },
+          {
+            id: generateId(),
+            title: 'Đọc tài liệu chuyên sâu về hiệu năng trình duyệt',
+            urgent: false,
+            important: true,
+            status: 'todo',
+            deadline: { type: 'undetermined', date: null, datetime: null },
+            durationMinutes: 120,
+            assignee: '',
+            note: 'Việc linh hoạt ưu tiên dài hạn',
+            reminderOffsets: [],
+            manualOrder: 0,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            completedAt: null,
+            archivedAt: null,
+            deletedAt: null,
+            snoozedUntil: null,
+            lastRemindedAt: null,
+            revision: 1,
+            deviceId: state.deviceId || 'local',
+          },
+          {
+            id: generateId(),
+            title: 'Chuẩn bị slide chia sẻ nội bộ tuần tới',
+            urgent: false,
+            important: true,
+            status: 'todo',
+            deadline: { type: 'date', date: in3Days, datetime: null },
+            durationMinutes: 60,
+            assignee: '',
+            note: '',
+            reminderOffsets: [60],
+            manualOrder: 0,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            completedAt: null,
+            archivedAt: null,
+            deletedAt: null,
+            snoozedUntil: null,
+            lastRemindedAt: null,
+            revision: 1,
+            deviceId: state.deviceId || 'local',
+          },
+          {
+            id: generateId(),
+            title: 'Xác nhận lịch họp nhanh đầu giờ',
+            urgent: true,
+            important: false,
+            status: 'waiting',
+            deadline: { type: 'date', date: today, datetime: null },
+            durationMinutes: 15,
+            assignee: 'Minh',
+            note: '',
+            reminderOffsets: [],
+            manualOrder: 0,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            completedAt: null,
+            archivedAt: null,
+            deletedAt: null,
+            snoozedUntil: null,
+            lastRemindedAt: null,
+            revision: 1,
+            deviceId: state.deviceId || 'local',
+          },
+          {
+            id: generateId(),
+            title: 'Dọn dẹp thư mục tải về trên máy',
+            urgent: false,
+            important: false,
+            status: 'todo',
+            deadline: { type: 'undetermined', date: null, datetime: null },
+            durationMinutes: 15,
+            assignee: '',
+            note: '',
+            reminderOffsets: [],
+            manualOrder: 0,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            completedAt: null,
+            archivedAt: null,
+            deletedAt: null,
+            snoozedUntil: null,
+            lastRemindedAt: null,
+            revision: 1,
+            deviceId: state.deviceId || 'local',
+          },
+          {
+            id: generateId(),
+            title: 'Cập nhật ghi chú cuộc gọi ngày mai',
+            urgent: false,
+            important: false,
+            status: 'todo',
+            deadline: { type: 'date', date: tomorrow, datetime: null },
+            durationMinutes: 30,
+            assignee: '',
+            note: '',
+            reminderOffsets: [],
+            manualOrder: 0,
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            completedAt: null,
+            archivedAt: null,
+            deletedAt: null,
+            snoozedUntil: null,
+            lastRemindedAt: null,
+            revision: 1,
+            deviceId: state.deviceId || 'local',
+          },
+        ];
+      }
+
+      async function initStorage() {
+        db = await openIDB();
+        let loadedTasks = null;
+        let loadedMeta = {};
+
+        if (db) {
+          await new Promise((resolve) => {
+            try {
+              const tx = db.transaction([STORE_TASKS, STORE_META], 'readonly');
+              const tReq = tx.objectStore(STORE_TASKS).getAll();
+              const mReq = tx.objectStore(STORE_META).getAll();
+              tx.oncomplete = () => {
+                loadedTasks = Array.isArray(tReq.result) ? tReq.result : [];
+                for (const row of (mReq.result || [])) {
+                  loadedMeta[row.key] = row.value;
+                }
+                resolve();
+              };
+              tx.onerror = () => resolve();
+            } catch (_) {
+              resolve();
+            }
+          });
+        }
+
+        const fb = loadFallback();
+        if ((!loadedTasks || loadedTasks.length === 0) && fb && Array.isArray(fb.tasks) && fb.tasks.length > 0) {
+          loadedTasks = fb.tasks;
+        }
+
+        state.deviceId = loadedMeta.deviceId || (fb && fb.deviceId) || ('dev-' + generateId().slice(0, 8));
+        state.settings = {
+          ...DEFAULT_SETTINGS,
+          ...(fb && fb.settings ? fb.settings : {}),
+          ...(loadedMeta.settings || {}),
+        };
+        state.reminderLogs = Array.isArray(loadedMeta.reminderLogs)
+          ? loadedMeta.reminderLogs
+          : (fb && Array.isArray(fb.reminderLogs) ? fb.reminderLogs : []);
+
+        if (!loadedTasks) {
+          loadedTasks = createSampleTasks();
+          state.tasks = loadedTasks;
+          await persistAllTasks();
+        } else {
+          state.tasks = loadedTasks;
+        }
+
+        state.settings = { ...DEFAULT_SETTINGS, ...normalizeImportedSettings(state.settings), activeTab: 'matrix' };
+        state.tasks = state.tasks.map((x) => normalizeImportedTask(x)).filter(Boolean);
+        await persistAllTasks();
+
+        if (!state.settings.calendarAnchorDate) {
+          state.settings.calendarAnchorDate = toLocalDateStr(new Date());
+        }
+
+        await persistMeta();
+      }
+
+      // --- Task Mutations ---
+      async function createTask({ title, urgent, important, deadline, durationMinutes, assignee, note, repeat }) {
+        const nowIso = new Date().toISOString();
+        const qId = getQuadrantId({ urgent, important });
+        const tempTask = { urgent, important, deadline: deadline || { type: 'undetermined', date: null, datetime: null } };
+        const grp = getDeadlineGroup(tempTask);
+        const sameGroupTasks = state.tasks.filter(
+          (t) => !['done', 'archived', 'trashed'].includes(t.status) && getQuadrantId(t) === qId && getDeadlineGroup(t) === grp
+        );
+        const maxOrder = sameGroupTasks.reduce((acc, t) => Math.max(acc, Number(t.manualOrder) || 0), -1);
+
+        const task = {
+          id: generateId(),
+          title: title.trim(),
+          urgent: Boolean(urgent),
+          important: Boolean(important),
+          status: 'todo',
+          deadline: deadline || { type: 'undetermined', date: null, datetime: null },
+          durationMinutes: durationMinutes ? Number(durationMinutes) : null,
+          assignee: (assignee || '').trim(),
+          note: (note || '').trim(),
+          reminderOffsets: [],
+          repeat: repeat || null,
+          reminded: [],
+          manualOrder: maxOrder + 1,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+          completedAt: null,
+          archivedAt: null,
+          deletedAt: null,
+          snoozedUntil: null,
+          lastRemindedAt: null,
+          revision: 1,
+          deviceId: state.deviceId,
+        };
+
+        state.tasks.unshift(task);
+        await persistTask(task);
+        return task;
+      }
+
+      async function updateTask(taskId, patch) {
+        const idx = state.tasks.findIndex((t) => t.id === taskId);
+        if (idx === -1) return null;
+        const current = state.tasks[idx];
+        const nowIso = new Date().toISOString();
+        const updated = {
+          ...current,
+          ...patch,
+          updatedAt: nowIso,
+          revision: (Number(current.revision) || 1) + 1,
+          deviceId: state.deviceId,
+        };
+        state.tasks[idx] = updated;
+        await persistTask(updated);
+        return updated;
+      }
+
+      let hoverTarget = null;
+      document.addEventListener('mouseover', (e) => {
+        const el = e.target.closest ? e.target.closest('[data-dur-task],[data-dl-task]') : null;
+        hoverTarget = el ? (el.dataset.durTask ? { kind: 'dur', id: el.dataset.durTask } : { kind: 'dl', id: el.dataset.dlTask }) : null;
+      });
+      document.addEventListener('keydown', async (e) => {
+        if (!hoverTarget || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+        if (/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
+        const modal = document.getElementById('detail-modal');
+        if (modal && !modal.classList.contains('hidden')) return;
+        const t = state.tasks.find((x) => x.id === hoverTarget.id);
+        if (!t) return;
+        e.preventDefault();
+        const dir = e.key === 'ArrowUp' ? 1 : -1;
+        let patch = null;
+        if (hoverTarget.kind === 'dur') {
+          const L = [0, 15, 30, 60, 120], cur = Number(t.durationMinutes) || 0;
+          const nx = dir > 0 ? (L.find((v) => v > cur) ?? 0) : ([...L].reverse().find((v) => v < cur) ?? 120);
+          patch = { durationMinutes: nx || null };
+        } else {
+          const dl = t.deadline || {}, today = toLocalDateStr(new Date());
+          const ymd = dl.type === 'date' ? dl.date : (dl.type === 'datetime' && dl.datetime ? toLocalDateStr(new Date(dl.datetime)) : null);
+          if (!ymd) { if (dir < 0) return; patch = { deadline: { type: 'date', date: today, datetime: null } }; }
+          else if (dir < 0 && ymd === today) patch = { deadline: { type: 'undetermined', date: null, datetime: null } };
+          else {
+            const nxt = addDaysYmd(ymd, dir);
+            if (dl.type === 'date') patch = { deadline: { type: 'date', date: nxt, datetime: null } };
+            else { const d = new Date(dl.datetime), [y, m, da] = nxt.split('-').map(Number); d.setFullYear(y, m - 1, da); patch = { deadline: { type: 'datetime', date: null, datetime: d.toISOString() } }; }
+          }
+        }
+        await updateTask(t.id, patch);
+        renderAll();
+      });
+
+      async function spawnNextRepeat(t) {
+        const step = (v) => { const x = new Date(v); if (t.repeat === 'daily') x.setDate(x.getDate() + 1); else if (t.repeat === 'weekly') x.setDate(x.getDate() + 7); else x.setMonth(x.getMonth() + 1); return x; };
+        const dl = { ...t.deadline };
+        let guard = 0;
+        do {
+          if (dl.type === 'date' && dl.date) dl.date = toLocalDateStr(step(parseLocalDate(dl.date)));
+          else if (dl.type === 'datetime' && dl.datetime) dl.datetime = step(dl.datetime).toISOString();
+          else break;
+        } while (isTaskOverdue({ status: 'todo', deadline: dl }) && guard++ < 400);
+        const n = await createTask({ title: t.title, urgent: t.urgent, important: t.important, deadline: dl, durationMinutes: t.durationMinutes, assignee: t.assignee, note: t.note, repeat: t.repeat });
+        if (n) await updateTask(n.id, { reminderOffsets: t.reminderOffsets || [] });
+      }
+
+      async function toggleCompleteTask(taskId) {
+        const t = state.tasks.find((x) => x.id === taskId);
+        if (!t) return;
+        const isDone = t.status === 'done';
+        await updateTask(taskId, {
+          status: isDone ? 'todo' : 'done',
+          completedAt: isDone ? null : new Date().toISOString(),
+          snoozedUntil: null,
+        });
+        if (!isDone && t.repeat) await spawnNextRepeat(t);
+        showToast(isDone ? `Đã đưa "${t.title}" trở lại` : `Đã hoàn thành "${t.title}"`);
+        renderAll();
+      }
+
+      async function moveTaskToTrash(taskId) {
+        const t = state.tasks.find((x) => x.id === taskId);
+        if (!t) return;
+        const prevStatus = t.status;
+        const prevDeletedAt = t.deletedAt;
+        await updateTask(taskId, {
+          status: 'trashed',
+          deletedAt: new Date().toISOString(),
+          snoozedUntil: null,
+        });
+        renderAll();
+        showToast(`Đã chuyển "${t.title}" vào Thùng rác`, {
+          actionLabel: 'Hoàn tác',
+          onAction: async () => {
+            await updateTask(taskId, {
+              status: prevStatus === 'trashed' ? 'todo' : prevStatus,
+              deletedAt: prevDeletedAt || null,
+            });
+            renderAll();
+          },
+        });
+      }
+
+      async function moveTaskToArchive(taskId) {
+        const t = state.tasks.find((x) => x.id === taskId);
+        if (!t) return;
+        await updateTask(taskId, {
+          status: 'archived',
+          archivedAt: new Date().toISOString(),
+          snoozedUntil: null,
+        });
+        showToast(`Đã lưu trữ "${t.title}"`);
+        renderAll();
+      }
+
+      async function restoreTask(taskId) {
+        const t = state.tasks.find((x) => x.id === taskId);
+        if (!t) return;
+        await updateTask(taskId, {
+          status: 'todo',
+          completedAt: null,
+          archivedAt: null,
+          deletedAt: null,
+          snoozedUntil: null,
+        });
+        showToast(`Đã khôi phục "${t.title}"`);
+        renderAll();
+      }
+
+      async function deleteTaskPermanently(taskId) {
+        const idx = state.tasks.findIndex((x) => x.id === taskId);
+        if (idx === -1) return;
+        const title = state.tasks[idx].title;
+        state.tasks.splice(idx, 1);
+        await persistAllTasks();
+        showToast(`Đã xóa vĩnh viễn "${title}"`);
+        renderAll();
+      }
+
+      async function cycleDuration(taskId, e) {
+        if (e) e.stopPropagation();
+        const t = state.tasks.find((x) => x.id === taskId);
+        if (!t) return;
+        const cycle = [null, 15, 30, 60, 120];
+        const cur = t.durationMinutes ? Number(t.durationMinutes) : null;
+        const pos = cycle.indexOf(cur);
+        const nextDur = pos === -1 ? 15 : cycle[(pos + 1) % cycle.length];
+        await updateTask(taskId, { durationMinutes: nextDur });
+        renderAll();
+      }
+
+      // --- Sorting & Filtering ---
+      function isActiveMatrixTask(t) {
+        return !['done', 'archived', 'trashed'].includes(t.status);
+      }
+
+      function matchesSearch(t) {
+        const q = state.searchQuery.trim().toLowerCase();
+        if (!q) return true;
+        return (
+          (t.title || '').toLowerCase().includes(q) ||
+          (t.assignee || '').toLowerCase().includes(q) ||
+          (t.note || '').toLowerCase().includes(q)
+        );
+      }
+
+      function getTaskSortTimestamp(task) {
+        const dl = task && task.deadline;
+        if (!dl) return null;
+        if (dl.type === 'datetime' && dl.datetime) {
+          const ms = new Date(dl.datetime).getTime();
+          return Number.isNaN(ms) ? null : ms;
+        }
+        if (dl.type === 'date' && dl.date) {
+          // Date-only task sorts on that day (end of day so timed tasks earlier that day appear first)
+          const d = parseLocalDate(dl.date);
+          if (!d) return null;
+          return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 23, 59, 59, 999).getTime();
+        }
+        return null;
+      }
+
+      function sortTasksByDateTime(tasks) {
+        return [...tasks].sort((a, b) => {
+          const ta = getTaskSortTimestamp(a);
+          const tb = getTaskSortTimestamp(b);
+
+          // Tasks with date/datetime come first, sorted chronologically (earliest first)
+          if (ta !== null && tb !== null) {
+            if (ta !== tb) return ta - tb;
+          } else if (ta !== null && tb === null) {
+            return -1;
+          } else if (ta === null && tb !== null) {
+            return 1;
+          } else {
+            // Both have no date/datetime: flexible before undetermined
+            const rankNoDate = (t) => (t.deadline && t.deadline.type === 'flexible' ? 0 : 1);
+            const ra = rankNoDate(a);
+            const rb = rankNoDate(b);
+            if (ra !== rb) return ra - rb;
+          }
+
+          const oa = Number(a.manualOrder) || 0;
+          const ob = Number(b.manualOrder) || 0;
+          if (oa !== ob) return oa - ob;
+          return (a.createdAt || '').localeCompare(b.createdAt || '');
+        });
+      }
+
+      function sortTasksWithinQuadrant(tasks) {
+        return sortTasksByDateTime(tasks);
+      }
+
+      // --- Toast & Reminders ---
+      function showToast(message, opts = {}) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'px-3 py-2 rounded-lg bg-slate-900 dark:bg-slate-800 text-white text-xs shadow-lg border border-slate-700/80 flex items-center justify-between gap-3';
+        const span = document.createElement('span');
+        span.textContent = message;
+        el.appendChild(span);
+
+        if (opts.actionLabel && typeof opts.onAction === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2 py-0.5 rounded bg-blue-500 hover:bg-blue-400 text-white font-semibold shrink-0';
+          btn.textContent = opts.actionLabel;
+          btn.addEventListener('click', () => {
+            opts.onAction();
+            el.remove();
+          });
+          el.appendChild(btn);
+        }
+
+        container.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.remove();
+        }, opts.duration || 3600);
+      }
+
+      function isInQuietHours(nowDate, settings) {
+        if (!settings.quietStart || !settings.quietEnd) return false;
+        const curMins = nowDate.getHours() * 60 + nowDate.getMinutes();
+        const [sh, sm] = settings.quietStart.split(':').map(Number);
+        const [eh, em] = settings.quietEnd.split(':').map(Number);
+        if ([sh, sm, eh, em].some(Number.isNaN)) return false;
+        const startMins = sh * 60 + sm;
+        const endMins = eh * 60 + em;
+        if (startMins === endMins) return false;
+        if (startMins < endMins) {
+          return curMins >= startMins && curMins < endMins;
+        }
+        // Overnight quiet window (e.g., 22:00 -> 07:00)
+        return curMins >= startMins || curMins < endMins;
+      }
+
+      function countTodayNotifications() {
+        const today = toLocalDateStr(new Date());
+        return state.reminderLogs.filter((r) => toLocalDateStr(new Date(r.at)) === today).length;
+      }
+
+      function pushReminderNotification(task, reasonText) {
+        const now = new Date();
+        const nowIso = now.toISOString();
+        const entry = {
+          id: generateId(),
+          taskId: task.id,
+          title: task.title,
+          reason: reasonText,
+          at: nowIso,
+          read: false,
+        };
+        state.reminderLogs.unshift(entry);
+        if (state.reminderLogs.length > 60) state.reminderLogs.length = 60;
+        persistMeta();
+        updateBellDot();
+
+        // Browser notification if permitted
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification('Eisenhower Flow — Nhắc việc', {
+              body: `${task.title} (${reasonText})`,
+              silent: false,
+            });
+          } catch (_) {}
+        }
+
+        // In-app interactive reminder toast with 3 quick actions: Hoàn thành / Nhắc lại 15p-1h / Mở công việc
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const card = document.createElement('div');
+        card.className = 'p-2.5 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-amber-300 dark:border-amber-700 shadow-xl text-xs space-y-2';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold text-amber-700 dark:text-amber-400">Nhắc việc · ${escapeHtml(reasonText)}</div>
+              <div class="font-semibold truncate mt-0.5">${escapeHtml(task.title)}</div>
+            </div>
+            <button type="button" class="dismiss-rem p-0.5 text-slate-400 hover:text-slate-600">✕</button>
+          </div>
+          <div class="flex items-center gap-1 flex-wrap">
+            <button type="button" class="act-done px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Hoàn thành</button>
+            <button type="button" class="act-s15 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">+15p</button>
+            <button type="button" class="act-s60 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">+1h</button>
+            <button type="button" class="act-open px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 dark:bg-blue-950 dark:hover:bg-blue-900 text-blue-700 dark:text-blue-300 font-medium">Mở việc</button>
+          </div>
+        `;
+
+        card.querySelector('.dismiss-rem').addEventListener('click', () => card.remove());
+        card.querySelector('.act-done').addEventListener('click', async () => {
+          await toggleCompleteTask(task.id);
+          card.remove();
+        });
+        card.querySelector('.act-s15').addEventListener('click', async () => {
+          await updateTask(task.id, { snoozedUntil: new Date(Date.now() + 15 * 60000).toISOString() });
+          card.remove();
+          showToast(`Đã nhắc lại "${task.title}" sau 15 phút`);
+        });
+        card.querySelector('.act-s60').addEventListener('click', async () => {
+          await updateTask(task.id, { snoozedUntil: new Date(Date.now() + 60 * 60000).toISOString() });
+          card.remove();
+          showToast(`Đã nhắc lại "${task.title}" sau 1 giờ`);
+        });
+        card.querySelector('.act-open').addEventListener('click', () => {
+          openDetailModal(task.id);
+          card.remove();
+        });
+
+        container.appendChild(card);
+      }
+
+      async function evaluateReminders() {
+        const s = state.settings;
+        if (!s.notificationsEnabled) return;
+        const now = new Date();
+        if (isInQuietHours(now, s)) return;
+        if (countTodayNotifications() >= (Number(s.maxDailyNotifications) || 12)) return;
+
+        const nowMs = now.getTime();
+        const todayYmd = toLocalDateStr(now);
+
+        for (const t of state.tasks) {
+          if (!isActiveMatrixTask(t) || t.status === 'paused') continue;
+          if (t.snoozedUntil && new Date(t.snoozedUntil).getTime() > nowMs) continue;
+
+          const dl = t.deadline;
+          if (!dl || dl.type === 'flexible' || dl.type === 'undetermined') continue;
+
+          const lastRemMs = t.lastRemindedAt ? new Date(t.lastRemindedAt).getTime() : 0;
+          const repeatIntervalMs = (Number(s.overdueRepeatHours) || 4) * 3600000;
+
+          if (isTaskOverdue(t, nowMs)) {
+            if (!lastRemMs || nowMs - lastRemMs >= repeatIntervalMs) {
+              await updateTask(t.id, { lastRemindedAt: now.toISOString(), snoozedUntil: null });
+              pushReminderNotification(t, 'Quá hạn');
+              break;
+            }
+          } else if (dl.type === 'datetime' && dl.datetime) {
+            const targetMs = new Date(dl.datetime).getTime();
+            if (!Number.isNaN(targetMs)) {
+              const offs = (Array.isArray(t.reminderOffsets) && t.reminderOffsets.length ? t.reminderOffsets : [Number(s.defaultEarlyMinutes) || 60]).map(Number).filter((x) => x >= 0);
+              const done = Array.isArray(t.reminded) ? t.reminded : [];
+              const keys = offs.filter((o) => nowMs >= targetMs - o * 60000 && nowMs <= targetMs + 60000).map((o) => `${o}@${dl.datetime}`);
+              if (keys.some((k) => !done.includes(k))) {
+                await updateTask(t.id, { lastRemindedAt: now.toISOString(), snoozedUntil: null, reminded: [...new Set([...done, ...keys])] });
+                pushReminderNotification(t, 'Sắp đến hạn');
+                break;
+              }
+            }
+          } else if (dl.type === 'date' && dl.date === todayYmd) {
+            const [dh, dm] = (s.defaultDateOnlyHour || '09:00').split(':').map(Number);
+            const triggerDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), dh || 9, dm || 0, 0);
+            if (nowMs >= triggerDate.getTime() && (!lastRemMs || toLocalDateStr(new Date(lastRemMs)) !== todayYmd)) {
+              await updateTask(t.id, { lastRemindedAt: now.toISOString(), snoozedUntil: null });
+              pushReminderNotification(t, 'Hôm nay');
+              break;
+            }
+          }
+        }
+      }
+
+      function updateBellDot() {
+        const dot = document.getElementById('bell-dot');
+        if (!dot) return;
+        const unread = state.reminderLogs.some((r) => !r.read);
+        dot.classList.toggle('hidden', !unread);
+      }
+
+      function openReminderDrawer() {
+        const modal = document.getElementById('reminder-modal');
+        const list = document.getElementById('reminder-log-list');
+        if (!modal || !list) return;
+
+        state.reminderLogs.forEach((r) => { r.read = true; });
+        persistMeta();
+        updateBellDot();
+
+        if (state.reminderLogs.length === 0) {
+          list.innerHTML = `<div class="py-8 text-center text-slate-400">Chưa có thông báo nhắc việc nào.</div>`;
+        } else {
+          list.innerHTML = state.reminderLogs.map((r) => `
+            <div class="p-2 rounded-lg bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-semibold truncate">${escapeHtml(r.title)}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(r.reason)} · ${formatFullDateTime(r.at)}</div>
+              </div>
+              <button type="button" data-open-task="${r.taskId}" class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 text-[11px] font-medium shrink-0">Mở</button>
+            </div>
+          `).join('');
+
+          list.querySelectorAll('[data-open-task]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              modal.classList.add('hidden');
+              openDetailModal(btn.getAttribute('data-open-task'));
+            });
+          });
+        }
+
+        modal.classList.remove('hidden');
+      }
+
+      // --- Rendering ---
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderTaskRowSingleLine(task, opts = {}) {
+        const nowMs = Date.now();
+        const dlBadge = formatDeadlineBadge(task, nowMs);
+        const durText = formatDuration(task.durationMinutes);
+        const isDoing = task.status === 'doing';
+        const isOverdue = isTaskOverdue(task, nowMs);
+
+        let dlClass = 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+        if (dlBadge.tone === 'overdue') {
+          dlClass = 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 font-semibold';
+        } else if (dlBadge.tone === 'today') {
+          dlClass = 'bg-amber-100 text-amber-800 dark:bg-amber-950/90 dark:text-amber-300 font-semibold';
+        } else if (dlBadge.tone === 'flex') {
+          dlClass = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+        } else if (dlBadge.tone === 'undetermined') {
+          dlClass = 'bg-slate-100/80 text-slate-400 dark:bg-slate-800/60 dark:text-slate-500';
+        }
+
+        const _dl = task.deadline || {};
+        const _ymd = _dl.type === 'date' ? _dl.date : (_dl.type === 'datetime' && _dl.datetime ? toLocalDateStr(new Date(_dl.datetime)) : null);
+        if (_ymd && !isOverdue) {
+          const _d = Math.round((parseLocalDate(_ymd) - parseLocalDate(toLocalDateStr(new Date(nowMs)))) / 864e5);
+          dlClass = _d <= 0 ? 'bg-orange-500 text-white font-bold dark:bg-orange-600'
+            : _d === 1 ? 'bg-amber-200 text-amber-900 font-semibold dark:bg-amber-800 dark:text-amber-100'
+            : _d <= 3 ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300'
+            : _d <= 7 ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+            : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+        }
+
+        const statusBadgeHtml = isDoing
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 shrink-0">Đang làm</span>`
+          : (task.status === 'waiting'
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 shrink-0">Chờ</span>`
+            : '');
+
+        const overdueBadgeHtml = isOverdue
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white shrink-0">Quá hạn</span>`
+          : '';
+
+        const assigneeHtml = task.assignee
+          ? `<span class="hidden sm:inline text-[10px] text-slate-500 dark:text-slate-400 shrink-0">@${escapeHtml(task.assignee)}</span>`
+          : '';
+
+        const durHtml = durText
+          ? `<button type="button" data-dur-task="${task.id}" title="Rê chuột + ↑/↓ để đổi thời lượng" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-100 hover:bg-sky-200 text-sky-800 dark:bg-sky-950 dark:hover:bg-sky-900 dark:text-sky-300 shrink-0">${escapeHtml(durText)}</button>`
+          : `<button type="button" data-dur-task="${task.id}" title="Đặt thời lượng" class="px-1 py-0.5 rounded text-[10px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">+p</button>`;
+
+        const qBadgeHtml = opts.showQuadrant
+          ? `<span class="px-1 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">${getQuadrantId(task).toUpperCase()}</span>`
+          : '';
+
+        return `
+          <div
+            class="task-row group h-7 px-2 rounded-md border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 flex items-center justify-between gap-1.5 cursor-pointer"
+            data-task-id="${task.id}"
+            data-group="${getDeadlineGroup(task, nowMs)}"
+            draggable="${opts.draggable === false ? 'false' : 'true'}"
+          >
+            <!-- Left: Checkbox + Single-line Task Title -->
+            <div class="flex items-center gap-1.5 min-w-0 flex-1">
+              <input
+                type="checkbox"
+                data-check-task="${task.id}"
+                class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500 shrink-0 cursor-pointer"
+              />
+              <span data-edit-task="${task.id}" class="text-xs font-medium truncate leading-none">${escapeHtml(task.title)}</span>
+            </div>
+
+            <!-- Right: Time, Duration, Doing, Overdue on same single row + Trash 'x' -->
+            <div class="flex items-center gap-1 shrink-0">
+              ${qBadgeHtml}
+              ${assigneeHtml}
+              ${statusBadgeHtml}
+              ${overdueBadgeHtml}
+              ${task.repeat ? '<span title="Lặp lại" class="text-[11px] text-slate-400 shrink-0">↻</span>' : ''}
+              <span data-dl-task="${task.id}" title="Rê chuột + ↑/↓ để đổi ngày" class="px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap shrink-0 ${dlClass}">${escapeHtml(dlBadge.text)}</span>
+              ${durHtml}
+              <button
+                type="button"
+                data-trash-task="${task.id}"
+                title="Xóa vào thùng rác"
+                class="w-4 h-4 rounded hover:bg-rose-100 dark:hover:bg-rose-950 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center text-xs font-bold leading-none shrink-0"
+              >×</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMatrixView() {
+        const container = document.getElementById('view-matrix');
+        if (!container) return;
+
+        const activeTasks = sortTasksByDateTime(state.tasks.filter((t) => isActiveMatrixTask(t) && matchesSearch(t)));
+        const maxPerQ = Number(state.settings.maxVisiblePerQuadrant) || 5;
+
+        if (state.settings.viewMode === 'priority') {
+          const sortedAll = sortTasksWithinQuadrant(activeTasks);
+          container.innerHTML = `
+            <div class="h-full w-full min-h-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 flex flex-col overflow-hidden">
+              <div class="px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex items-center justify-between shrink-0">
+                <span class="text-xs font-bold">Danh sách ưu tiên (${sortedAll.length} việc)</span>
+                <button type="button" id="priority-add-btn" class="h-6 px-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold flex items-center gap-1">
+                  <span>+ Thêm</span>
+                </button>
+              </div>
+              <div id="priority-inline-box" class="hidden px-2.5 py-1.5 border-b border-slate-200 dark:border-slate-800 bg-blue-50/50 dark:bg-blue-950/20 shrink-0">
+                <form id="priority-inline-form" class="flex items-center gap-1.5">
+                  <input id="priority-inline-input" type="text" placeholder="Tên việc (vd: Báo cáo #hn ~30p !g !qt @Nam)..." class="flex-1 h-7 px-2 text-xs rounded bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+                  <button type="submit" class="h-7 px-2.5 rounded bg-blue-600 text-white text-xs font-semibold">Lưu</button>
+                </form>
+                <div id="priority-inline-err" class="hidden text-[11px] text-rose-600 dark:text-rose-400 mt-1"></div>
+              </div>
+              <div class="flex-1 min-h-0 overflow-y-auto thin-scroll p-2 space-y-1">
+                ${sortedAll.length === 0
+                  ? `<div class="h-full flex items-center justify-center text-xs text-slate-400">Không có công việc phù hợp. Nhấn "+ Thêm" để tạo mới.</div>`
+                  : sortedAll.map((t) => renderTaskRowSingleLine(t, { showQuadrant: true, draggable: false })).join('')
+                }
+              </div>
+            </div>
+          `;
+
+          const pAddBtn = document.getElementById('priority-add-btn');
+          const pBox = document.getElementById('priority-inline-box');
+          const pForm = document.getElementById('priority-inline-form');
+          const pInput = document.getElementById('priority-inline-input');
+          const pErr = document.getElementById('priority-inline-err');
+
+          pAddBtn?.addEventListener('click', () => {
+            pBox.classList.toggle('hidden');
+            if (!pBox.classList.contains('hidden')) pInput.focus();
+          });
+
+          pForm?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const parsed = parseQuickInput(pInput.value, { urgent: true, important: true, id: 'q1' }, state.settings);
+            if (!parsed.ok) {
+              pErr.textContent = parsed.error;
+              pErr.classList.remove('hidden');
+              return;
+            }
+            pErr.classList.add('hidden');
+            await createTask(parsed.taskData);
+            pInput.value = '';
+            pBox.classList.add('hidden');
+            renderAll();
+          });
+
+          bindTaskRowEvents(container);
+          return;
+        }
+
+        const splitX = Math.min(82, Math.max(18, Number(state.settings.matrixSplitX) || 50));
+        const splitY = Math.min(82, Math.max(18, Number(state.settings.matrixSplitY) || 50));
+
+        const renderQuadrantCard = (q, gridAreaStyle) => {
+          const qTasks = sortTasksWithinQuadrant(activeTasks.filter((t) => getQuadrantId(t) === q.id));
+          const isAddingHere = state.inlineAddQuadrant === q.id;
+
+          return `
+            <div
+              data-quadrant-id="${q.id}"
+              style="${gridAreaStyle}"
+              class="quadrant-box min-h-0 min-w-0 rounded-xl border ${q.accentBorder} bg-white/85 dark:bg-slate-900/80 flex flex-col overflow-hidden"
+            >
+              <!-- Quadrant Header (Click '+' or double-click body to add directly) -->
+              <div class="px-2.5 py-1 border-b border-slate-200/70 dark:border-slate-800 ${q.headerBg} flex items-center justify-between gap-1 shrink-0">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${q.badgeBg}">${q.code}</span>
+                  <span class="text-xs font-bold truncate">${q.title}</span>
+                  <span class="hidden md:inline text-[10px] text-slate-500 dark:text-slate-400 truncate">· ${q.action}</span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${qTasks.length}</span>
+                  <button
+                    type="button"
+                    data-add-quadrant="${q.id}"
+                    title="Thêm việc vào ${q.code}"
+                    class="w-5 h-5 rounded-md bg-white/90 hover:bg-white dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-bold text-slate-700 dark:text-slate-200"
+                  >+</button>
+                </div>
+              </div>
+
+              <!-- Inline Quick Add inside Quadrant -->
+              ${isAddingHere ? `
+                <div class="px-2 py-1 border-b border-slate-200 dark:border-slate-800 bg-blue-50/60 dark:bg-blue-950/30 shrink-0">
+                  <form data-inline-form="${q.id}" class="flex items-center gap-1">
+                    <input
+                      data-inline-input="${q.id}"
+                      type="text"
+                      placeholder="Tên việc (#hn, #mn, #20/12, ~30p, ~1h, @Tên)..."
+                      class="flex-1 h-6 px-2 text-xs rounded bg-white dark:bg-slate-800 border border-blue-400 dark:border-blue-600 focus:outline-none"
+                    />
+                    <button type="submit" class="h-6 px-2 rounded bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold">Thêm</button>
+                    <button type="button" data-cancel-inline="${q.id}" class="h-6 px-1.5 rounded text-[11px] text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">✕</button>
+                  </form>
+                  ${state.inlineAddError ? `<div class="text-[10px] text-rose-600 dark:text-rose-400 mt-0.5">${escapeHtml(state.inlineAddError)}</div>` : ''}
+                </div>
+              ` : ''}
+
+              <!-- Task List: displays all tasks that fit current quadrant height + smooth vertical scroller for overflow -->
+              <div data-drop-zone="${q.id}" class="quadrant-body flex-1 min-h-0 overflow-y-auto thin-scroll p-1.5 space-y-1">
+                ${qTasks.length === 0
+                  ? `<div class="h-full min-h-[28px] flex items-center justify-center text-[11px] text-slate-400 dark:text-slate-500">Nhấn + hoặc nhấp đúp để thêm việc</div>`
+                  : qTasks.map((t) => renderTaskRowSingleLine(t, { draggable: true })).join('')
+                }
+              </div>
+            </div>
+          `;
+        };
+
+        // 2x2 Resizable Matrix Grid fitting 100vh without outer scroll
+        container.innerHTML = `
+          <div
+            id="matrix-split-grid"
+            style="grid-template-columns: calc(${splitX}% - 4px) 8px calc(${100 - splitX}% - 4px); grid-template-rows: calc(${splitY}% - 4px) 8px calc(${100 - splitY}% - 4px);"
+            class="h-full w-full min-h-0 grid overflow-hidden relative"
+          >
+            ${renderQuadrantCard(QUADRANTS[0], 'grid-column: 1; grid-row: 1;')}
+            ${renderQuadrantCard(QUADRANTS[1], 'grid-column: 3; grid-row: 1;')}
+            ${renderQuadrantCard(QUADRANTS[2], 'grid-column: 1; grid-row: 3;')}
+            ${renderQuadrantCard(QUADRANTS[3], 'grid-column: 3; grid-row: 3;')}
+
+            <!-- Vertical Splitter (Left <-> Right) -->
+            <div
+              id="matrix-resizer-v"
+              title="Kéo trái/phải để đổi độ rộng cột · Nhấp đúp để chia đều 50/50"
+              style="grid-column: 2; grid-row: 1 / 4;"
+              class="matrix-split-v flex items-center justify-center z-10 group"
+            >
+              <div class="split-bar w-[2px] h-full rounded-full bg-slate-200/80 dark:bg-slate-800 transition-colors"></div>
+            </div>
+
+            <!-- Horizontal Splitter (Top <-> Bottom) -->
+            <div
+              id="matrix-resizer-h"
+              title="Kéo lên/xuống để đổi chiều cao hàng · Nhấp đúp để chia đều 50/50"
+              style="grid-column: 1 / 4; grid-row: 2;"
+              class="matrix-split-h flex items-center justify-center z-10 group"
+            >
+              <div class="split-bar h-[2px] w-full rounded-full bg-slate-200/80 dark:bg-slate-800 transition-colors"></div>
+            </div>
+
+            <!-- Center 4-way Intersection Handle -->
+            <div
+              id="matrix-resizer-center"
+              title="Kéo tự do cả 4 ô · Nhấp đúp để đặt lại 50/50"
+              style="grid-column: 2; grid-row: 2;"
+              class="matrix-split-center z-20 flex items-center justify-center"
+            >
+              <div class="w-3.5 h-3.5 rounded-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shadow-sm hover:border-blue-500 hover:bg-blue-500 transition-colors"></div>
+            </div>
+          </div>
+        `;
+
+        // Bind '+' buttons
+        container.querySelectorAll('[data-add-quadrant]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const qId = btn.getAttribute('data-add-quadrant');
+            state.inlineAddQuadrant = state.inlineAddQuadrant === qId ? null : qId;
+            state.inlineAddError = '';
+            renderMatrixView();
+            if (state.inlineAddQuadrant === qId) {
+              const inp = container.querySelector(`[data-inline-input="${qId}"]`);
+              inp?.focus();
+            }
+          });
+        });
+
+        // Bind double-click on quadrant body to open inline add
+        container.querySelectorAll('.quadrant-body').forEach((body) => {
+          body.addEventListener('dblclick', (e) => {
+            if (e.target.closest('.task-row') || e.target.closest('button')) return;
+            const qId = body.getAttribute('data-drop-zone');
+            state.inlineAddQuadrant = qId;
+            state.inlineAddError = '';
+            renderMatrixView();
+            const inp = container.querySelector(`[data-inline-input="${qId}"]`);
+            inp?.focus();
+          });
+        });
+
+        // Bind inline form submit & cancel
+        container.querySelectorAll('[data-inline-form]').forEach((form) => {
+          const qId = form.getAttribute('data-inline-form');
+          const qObj = QUADRANTS.find((x) => x.id === qId);
+          const inp = form.querySelector(`[data-inline-input="${qId}"]`);
+
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const parsed = parseQuickInput(inp.value, qObj, state.settings);
+            if (!parsed.ok) {
+              state.inlineAddError = parsed.error;
+              renderMatrixView();
+              const reInp = container.querySelector(`[data-inline-input="${qId}"]`);
+              if (reInp) {
+                reInp.value = inp.value;
+                reInp.focus();
+              }
+              return;
+            }
+            state.inlineAddError = '';
+            state.inlineAddQuadrant = null;
+            await createTask(parsed.taskData);
+            renderAll();
+          });
+
+          form.querySelector('[data-cancel-inline]')?.addEventListener('click', () => {
+            state.inlineAddQuadrant = null;
+            state.inlineAddError = '';
+            renderMatrixView();
+          });
+        });
+
+        // Bind 2x2 Matrix Split Resizers (Vertical, Horizontal, and Center 4-way handle)
+        const gridEl = container.querySelector('#matrix-split-grid');
+        const resizerV = container.querySelector('#matrix-resizer-v');
+        const resizerH = container.querySelector('#matrix-resizer-h');
+        const resizerCenter = container.querySelector('#matrix-resizer-center');
+
+        const applyGridSplits = (xPct, yPct) => {
+          if (!gridEl) return;
+          gridEl.style.gridTemplateColumns = `calc(${xPct}% - 4px) 8px calc(${100 - xPct}% - 4px)`;
+          gridEl.style.gridTemplateRows = `calc(${yPct}% - 4px) 8px calc(${100 - yPct}% - 4px)`;
+        };
+
+        const startResize = (mode, startEvt) => {
+          if (!gridEl) return;
+          startEvt.preventDefault();
+          const rect = gridEl.getBoundingClientRect();
+          if (mode === 'v' || mode === 'both') resizerV?.classList.add('active');
+          if (mode === 'h' || mode === 'both') resizerH?.classList.add('active');
+          document.body.style.cursor = mode === 'v' ? 'col-resize' : (mode === 'h' ? 'row-resize' : 'move');
+
+          const onMove = (moveEvt) => {
+            const clientX = moveEvt.touches ? moveEvt.touches[0].clientX : moveEvt.clientX;
+            const clientY = moveEvt.touches ? moveEvt.touches[0].clientY : moveEvt.clientY;
+
+            if (mode === 'v' || mode === 'both') {
+              const rawX = ((clientX - rect.left) / rect.width) * 100;
+              state.settings.matrixSplitX = Math.round(Math.min(82, Math.max(18, rawX)) * 10) / 10;
+            }
+            if (mode === 'h' || mode === 'both') {
+              const rawY = ((clientY - rect.top) / rect.height) * 100;
+              state.settings.matrixSplitY = Math.round(Math.min(82, Math.max(18, rawY)) * 10) / 10;
+            }
+            applyGridSplits(state.settings.matrixSplitX, state.settings.matrixSplitY);
+          };
+
+          const onUp = async () => {
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            window.removeEventListener('touchmove', onMove);
+            window.removeEventListener('touchend', onUp);
+            resizerV?.classList.remove('active');
+            resizerH?.classList.remove('active');
+            document.body.style.cursor = '';
+            await persistMeta();
+          };
+
+          window.addEventListener('mousemove', onMove);
+          window.addEventListener('mouseup', onUp);
+          window.addEventListener('touchmove', onMove, { passive: false });
+          window.addEventListener('touchend', onUp);
+        };
+
+        resizerV?.addEventListener('mousedown', (e) => startResize('v', e));
+        resizerV?.addEventListener('touchstart', (e) => startResize('v', e), { passive: false });
+        resizerV?.addEventListener('dblclick', async () => {
+          state.settings.matrixSplitX = 50;
+          applyGridSplits(state.settings.matrixSplitX, state.settings.matrixSplitY);
+          await persistMeta();
+        });
+
+        resizerH?.addEventListener('mousedown', (e) => startResize('h', e));
+        resizerH?.addEventListener('touchstart', (e) => startResize('h', e), { passive: false });
+        resizerH?.addEventListener('dblclick', async () => {
+          state.settings.matrixSplitY = 50;
+          applyGridSplits(state.settings.matrixSplitX, state.settings.matrixSplitY);
+          await persistMeta();
+        });
+
+        resizerCenter?.addEventListener('mousedown', (e) => startResize('both', e));
+        resizerCenter?.addEventListener('touchstart', (e) => startResize('both', e), { passive: false });
+        resizerCenter?.addEventListener('dblclick', async () => {
+          state.settings.matrixSplitX = 50;
+          state.settings.matrixSplitY = 50;
+          applyGridSplits(50, 50);
+          await persistMeta();
+        });
+
+        bindTaskRowEvents(container);
+        bindDragAndDrop(container);
+      }
+
+      function bindTaskRowEvents(scopeEl) {
+        // Checkbox complete
+        scopeEl.querySelectorAll('[data-check-task]').forEach((cb) => {
+          cb.addEventListener('click', (e) => e.stopPropagation());
+          cb.addEventListener('change', async (e) => {
+            e.stopPropagation();
+            if (cb.checked) {
+              await toggleCompleteTask(cb.getAttribute('data-check-task'));
+            }
+          });
+        });
+
+        // Duration cycle
+        scopeEl.querySelectorAll('[data-dur-task]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cycleDuration(btn.getAttribute('data-dur-task'), e);
+          });
+        });
+
+        // Trash 'x' button
+        scopeEl.querySelectorAll('[data-trash-task]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            moveTaskToTrash(btn.getAttribute('data-trash-task'));
+          });
+        });
+
+        // Click row to open compact detail modal
+        scopeEl.querySelectorAll('.task-row').forEach((row) => {
+          row.addEventListener('click', (e) => {
+            if (
+              e.target.closest('[data-check-task]') ||
+              e.target.closest('[data-dur-task]') ||
+              e.target.closest('[data-trash-task]')
+            ) return;
+            const id = row.getAttribute('data-task-id');
+            openDetailModal(id);
+          });
+        });
+      }
+
+      // Drag & Drop rules:
+      // - Drag across quadrants changes urgent/important; keeps deadline
+      // - Drag within same quadrant changes manualOrder only within the SAME deadline group
+      function bindDragAndDrop(container) {
+        let draggedId = null;
+        let draggedGroup = null;
+        let draggedQuadrant = null;
+
+        container.querySelectorAll('.task-row[draggable="true"]').forEach((row) => {
+          row.addEventListener('dragstart', (e) => {
+            draggedId = row.getAttribute('data-task-id');
+            draggedGroup = row.getAttribute('data-group');
+            const qBox = row.closest('[data-quadrant-id]');
+            draggedQuadrant = qBox ? qBox.getAttribute('data-quadrant-id') : null;
+            row.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', draggedId); } catch (_) {}
+          });
+
+          row.addEventListener('dragend', () => {
+            row.classList.remove('dragging');
+            container.querySelectorAll('.quadrant-drop-active').forEach((el) => el.classList.remove('quadrant-drop-active'));
+            container.querySelectorAll('.drop-target-top, .drop-target-bottom').forEach((el) => {
+              el.classList.remove('drop-target-top', 'drop-target-bottom');
+            });
+            draggedId = null;
+            draggedGroup = null;
+            draggedQuadrant = null;
+          });
+
+          row.addEventListener('dragover', (e) => {
+            if (!draggedId) return;
+            const targetId = row.getAttribute('data-task-id');
+            if (targetId === draggedId) return;
+            const targetGroup = row.getAttribute('data-group');
+            const targetQ = row.closest('[data-quadrant-id]')?.getAttribute('data-quadrant-id');
+            if (targetQ === draggedQuadrant && targetGroup === draggedGroup) {
+              e.preventDefault();
+              const rect = row.getBoundingClientRect();
+              const before = e.clientY < rect.top + rect.height / 2;
+              row.classList.toggle('drop-target-top', before);
+              row.classList.toggle('drop-target-bottom', !before);
+            }
+          });
+
+          row.addEventListener('dragleave', () => {
+            row.classList.remove('drop-target-top', 'drop-target-bottom');
+          });
+
+          row.addEventListener('drop', async (e) => {
+            if (!draggedId) return;
+            const targetId = row.getAttribute('data-task-id');
+            if (!targetId || targetId === draggedId) return;
+            const targetGroup = row.getAttribute('data-group');
+            const targetQ = row.closest('[data-quadrant-id]')?.getAttribute('data-quadrant-id');
+            if (targetQ !== draggedQuadrant || targetGroup !== draggedGroup) return;
+
+            e.preventDefault();
+            e.stopPropagation();
+            const rect = row.getBoundingClientRect();
+            const insertBefore = e.clientY < rect.top + rect.height / 2;
+
+            const groupTasks = sortTasksWithinQuadrant(
+              state.tasks.filter(
+                (t) => isActiveMatrixTask(t) && getQuadrantId(t) === targetQ && getDeadlineGroup(t) === targetGroup
+              )
+            );
+            const movingTask = groupTasks.find((t) => t.id === draggedId);
+            const remaining = groupTasks.filter((t) => t.id !== draggedId);
+            const targetIndex = remaining.findIndex((t) => t.id === targetId);
+            if (!movingTask || targetIndex === -1) return;
+
+            const insertIdx = insertBefore ? targetIndex : targetIndex + 1;
+            remaining.splice(insertIdx, 0, movingTask);
+
+            const nowIso = new Date().toISOString();
+            for (let i = 0; i < remaining.length; i++) {
+              const item = remaining[i];
+              const idx = state.tasks.findIndex((x) => x.id === item.id);
+              if (idx !== -1) {
+                state.tasks[idx] = {
+                  ...state.tasks[idx],
+                  manualOrder: i,
+                  updatedAt: nowIso,
+                  revision: (Number(state.tasks[idx].revision) || 1) + 1,
+                  deviceId: state.deviceId,
+                };
+              }
+            }
+            await persistAllTasks();
+            renderMatrixView();
+          });
+        });
+
+        container.querySelectorAll('[data-drop-zone]').forEach((zone) => {
+          zone.addEventListener('dragover', (e) => {
+            if (!draggedId) return;
+            const targetQ = zone.getAttribute('data-drop-zone');
+            if (targetQ !== draggedQuadrant) {
+              e.preventDefault();
+              zone.closest('.quadrant-box')?.classList.add('quadrant-drop-active');
+            }
+          });
+
+          zone.addEventListener('dragleave', (e) => {
+            if (!zone.contains(e.relatedTarget)) {
+              zone.closest('.quadrant-box')?.classList.remove('quadrant-drop-active');
+            }
+          });
+
+          zone.addEventListener('drop', async (e) => {
+            if (!draggedId) return;
+            const targetQ = zone.getAttribute('data-drop-zone');
+            zone.closest('.quadrant-box')?.classList.remove('quadrant-drop-active');
+            if (!targetQ || targetQ === draggedQuadrant) return;
+
+            e.preventDefault();
+            const qObj = QUADRANTS.find((x) => x.id === targetQ);
+            if (!qObj) return;
+
+            // Change quadrant attributes ONLY; preserve deadline
+            await updateTask(draggedId, {
+              urgent: qObj.urgent,
+              important: qObj.important,
+            });
+            renderAll();
+          });
+        });
+      }
+
+      // --- Calendar View (Today / Week with Tall Flexible Column / Month) ---
+      function renderCalendarView() {
+        const container = document.getElementById('view-calendar');
+        if (!container) return;
+
+        const mode = state.settings.calendarMode || 'week';
+        const anchorYmd = state.settings.calendarAnchorDate || toLocalDateStr(new Date());
+        const anchorDate = parseLocalDate(anchorYmd) || new Date();
+        const todayYmd = toLocalDateStr(new Date());
+
+        const activeTasks = state.tasks.filter((t) => isActiveMatrixTask(t) && matchesSearch(t));
+        const flexOrUndetTasks = activeTasks.filter((t) => {
+          const g = getDeadlineGroup(t);
+          return g === 'flexible' || g === 'undetermined';
+        });
+
+        // Compute Monday-Sunday for week mode
+        const dayOfWeek = anchorDate.getDay(); // 0=Sun..6=Sat
+        const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+        const mondayYmd = addDaysYmd(anchorYmd, diffToMon);
+        const weekDays = Array.from({ length: 7 }, (_, i) => {
+          const ymd = addDaysYmd(mondayYmd, i);
+          const d = parseLocalDate(ymd);
+          const vnNames = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+          return { ymd, label: `${vnNames[d.getDay()]} ${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}` };
+        });
+
+        let bodyHtml = '';
+        if (mode === 'today') {
+          const dayTasks = activeTasks.filter((t) => getDeadlineDateYmd(t) === anchorYmd);
+          bodyHtml = `
+            <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-4 gap-2 overflow-hidden">
+              <div class="lg:col-span-3 min-h-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-2.5 flex flex-col overflow-hidden">
+                <div class="text-xs font-bold mb-2 shrink-0">Công việc ngày ${formatShortDate(anchorYmd)} (${dayTasks.length})</div>
+                <div class="flex-1 min-h-0 overflow-y-auto thin-scroll space-y-1">
+                  ${dayTasks.length === 0
+                    ? `<div class="text-xs text-slate-400 py-6 text-center">Không có việc có ngày cụ thể trong ngày này.</div>`
+                    : dayTasks.map((t) => renderTaskRowSingleLine(t, { showQuadrant: true, draggable: false })).join('')
+                  }
+                </div>
+              </div>
+              <!-- Tall Flexible / No-date Column -->
+              <div class="min-h-0 rounded-xl border border-emerald-300/80 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 p-2.5 flex flex-col overflow-hidden">
+                <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-2 shrink-0">Linh hoạt / Chưa rõ ngày (${flexOrUndetTasks.length})</div>
+                <div class="flex-1 min-h-0 overflow-y-auto thin-scroll space-y-1">
+                  ${flexOrUndetTasks.map((t) => renderTaskRowSingleLine(t, { showQuadrant: true, draggable: false })).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (mode === 'week') {
+          // 7 day columns (Mon..Sun) + 1 tall column after Sunday for flexible/undetermined tasks
+          bodyHtml = `
+            <div class="flex-1 min-h-0 grid grid-cols-1 md:grid-cols-8 gap-1.5 overflow-hidden">
+              ${weekDays.map((wd) => {
+                const items = activeTasks.filter((t) => getDeadlineDateYmd(t) === wd.ymd);
+                const isToday = wd.ymd === todayYmd;
+                return `
+                  <div class="min-h-0 rounded-xl border ${isToday ? 'border-blue-400 dark:border-blue-600' : 'border-slate-200 dark:border-slate-800'} bg-white/85 dark:bg-slate-900/80 flex flex-col overflow-hidden">
+                    <div class="px-2 py-1 border-b border-slate-200/80 dark:border-slate-800 ${isToday ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300' : 'bg-slate-50 dark:bg-slate-900'} text-[11px] font-bold flex items-center justify-between shrink-0">
+                      <span>${wd.label}</span>
+                      <span class="text-[10px] opacity-75">${items.length}</span>
+                    </div>
+                    <div class="flex-1 min-h-0 overflow-y-auto thin-scroll p-1 space-y-1">
+                      ${items.map((t) => `
+                        <div data-cal-task="${t.id}" class="p-1.5 rounded border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-400 cursor-pointer text-[11px]">
+                          <div class="font-semibold truncate">${escapeHtml(t.title)}</div>
+                          <div class="flex items-center justify-between gap-1 mt-0.5 text-[10px] text-slate-500">
+                            <span>${getQuadrantId(t).toUpperCase()}</span>
+                            <span>${formatDuration(t.durationMinutes) || '—'}</span>
+                          </div>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+
+              <!-- Tall column right after Sunday for Flexible / No specific date -->
+              <div class="min-h-0 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/25 flex flex-col overflow-hidden">
+                <div class="px-2 py-1 border-b border-emerald-200 dark:border-emerald-800 bg-emerald-100/70 dark:bg-emerald-950/70 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-between shrink-0">
+                  <span class="truncate">Linh hoạt / Chưa ngày</span>
+                  <span class="text-[10px]">${flexOrUndetTasks.length}</span>
+                </div>
+                <div class="flex-1 min-h-0 overflow-y-auto thin-scroll p-1 space-y-1">
+                  ${flexOrUndetTasks.map((t) => `
+                    <div data-cal-task="${t.id}" class="p-1.5 rounded border border-emerald-200/80 dark:border-emerald-900 bg-white dark:bg-slate-900 hover:border-emerald-500 cursor-pointer text-[11px]">
+                      <div class="font-semibold truncate">${escapeHtml(t.title)}</div>
+                      <div class="flex items-center justify-between gap-1 mt-0.5 text-[10px] text-emerald-700 dark:text-emerald-400">
+                        <span>${getDeadlineGroup(t) === 'flexible' ? 'Linh hoạt' : 'Chưa rõ'}</span>
+                        <span>${formatDuration(t.durationMinutes) || '—'}</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          // Month mode + side flexible column
+          const year = anchorDate.getFullYear();
+          const month = anchorDate.getMonth();
+          const firstDay = new Date(year, month, 1);
+          const startOffset = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+          const daysInMonth = new Date(year, month + 1, 0).getDate();
+          const cells = [];
+          for (let i = 0; i < startOffset; i++) cells.push(null);
+          for (let d = 1; d <= daysInMonth; d++) {
+            cells.push(`${year}-${pad2(month + 1)}-${pad2(d)}`);
+          }
+
+          bodyHtml = `
+            <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-5 gap-2 overflow-hidden">
+              <div class="lg:col-span-4 min-h-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/80 p-2 flex flex-col overflow-hidden">
+                <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-500 pb-1 shrink-0">
+                  <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+                </div>
+                <div class="flex-1 min-h-0 grid grid-cols-7 gap-1 overflow-y-auto thin-scroll">
+                  ${cells.map((ymd) => {
+                    if (!ymd) return `<div class="rounded bg-slate-50/50 dark:bg-slate-900/40"></div>`;
+                    const dayNum = Number(ymd.split('-')[2]);
+                    const items = activeTasks.filter((t) => getDeadlineDateYmd(t) === ymd);
+                    const isToday = ymd === todayYmd;
+                    return `
+                      <div class="min-h-[58px] p-1 rounded border ${isToday ? 'border-blue-400 bg-blue-50/40 dark:bg-blue-950/30' : 'border-slate-200/80 dark:border-slate-800'} flex flex-col overflow-hidden">
+                        <div class="text-[10px] font-bold flex justify-between">
+                          <span>${dayNum}</span>
+                          ${items.length ? `<span class="text-blue-600 dark:text-blue-400">${items.length}</span>` : ''}
+                        </div>
+                        <div class="mt-0.5 space-y-0.5 overflow-y-auto thin-scroll">
+                          ${items.slice(0, 2).map((t) => `
+                            <div data-cal-task="${t.id}" class="px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] truncate cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900/50">${escapeHtml(t.title)}</div>
+                          `).join('')}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="min-h-0 rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/25 p-2 flex flex-col overflow-hidden">
+                <div class="text-xs font-bold text-emerald-800 dark:text-emerald-300 mb-1.5 shrink-0">Linh hoạt / Chưa ngày (${flexOrUndetTasks.length})</div>
+                <div class="flex-1 min-h-0 overflow-y-auto thin-scroll space-y-1">
+                  ${flexOrUndetTasks.map((t) => `
+                    <div data-cal-task="${t.id}" class="p-1.5 rounded border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 cursor-pointer text-[11px]">
+                      <div class="font-semibold truncate">${escapeHtml(t.title)}</div>
+                      <div class="text-[10px] text-slate-500">${getQuadrantId(t).toUpperCase()} · ${formatDuration(t.durationMinutes) || '—'}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="h-full w-full min-h-0 flex flex-col gap-1.5 overflow-hidden">
+            <div class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="cal-prev-btn" class="h-6 px-2 rounded bg-slate-100 dark:bg-slate-800 text-xs font-bold">‹</button>
+                <button type="button" id="cal-today-btn" class="h-6 px-2 rounded bg-slate-100 dark:bg-slate-800 text-xs font-semibold">Hôm nay</button>
+                <button type="button" id="cal-next-btn" class="h-6 px-2 rounded bg-slate-100 dark:bg-slate-800 text-xs font-bold">›</button>
+                <span class="text-xs font-bold ml-1">${mode === 'month' ? `${pad2(anchorDate.getMonth() + 1)}/${anchorDate.getFullYear()}` : `Tuần / Ngày mốc: ${formatShortDate(anchorYmd)}`}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-cal-mode="today" class="h-6 px-2.5 rounded text-xs font-semibold ${mode === 'today' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">Hôm nay</button>
+                <button type="button" data-cal-mode="week" class="h-6 px-2.5 rounded text-xs font-semibold ${mode === 'week' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">Tuần</button>
+                <button type="button" data-cal-mode="month" class="h-6 px-2.5 rounded text-xs font-semibold ${mode === 'month' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-800'}">Tháng</button>
+              </div>
+            </div>
+            ${bodyHtml}
+          </div>
+        `;
+
+        container.querySelectorAll('[data-cal-mode]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            state.settings.calendarMode = btn.getAttribute('data-cal-mode');
+            await persistMeta();
+            renderCalendarView();
+          });
+        });
+
+        const stepDays = mode === 'today' ? 1 : (mode === 'week' ? 7 : 30);
+        container.querySelector('#cal-prev-btn')?.addEventListener('click', async () => {
+          state.settings.calendarAnchorDate = addDaysYmd(anchorYmd, -stepDays);
+          await persistMeta();
+          renderCalendarView();
+        });
+        container.querySelector('#cal-next-btn')?.addEventListener('click', async () => {
+          state.settings.calendarAnchorDate = addDaysYmd(anchorYmd, stepDays);
+          await persistMeta();
+          renderCalendarView();
+        });
+        container.querySelector('#cal-today-btn')?.addEventListener('click', async () => {
+          state.settings.calendarAnchorDate = toLocalDateStr(new Date());
+          await persistMeta();
+          renderCalendarView();
+        });
+
+        container.querySelectorAll('[data-cal-task]').forEach((el) => {
+          el.addEventListener('click', () => openDetailModal(el.getAttribute('data-cal-task')));
+        });
+        bindTaskRowEvents(container);
+      }
+
+      // --- Completed View ---
+      function renderCompletedView() {
+        const container = document.getElementById('view-completed');
+        if (!container) return;
+        const doneTasks = sortTasksByDateTime(state.tasks.filter((t) => t.status === 'done' && matchesSearch(t)));
+
+        container.innerHTML = `
+          <div class="h-full w-full min-h-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/80 flex flex-col overflow-hidden">
+            <div class="px-3 py-2 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+              <span class="text-xs font-bold">Đã hoàn thành (${doneTasks.length})</span>
+              <span class="text-[11px] text-slate-500">Không tự động xóa</span>
+            </div>
+            <div class="flex-1 min-h-0 overflow-y-auto thin-scroll p-2 space-y-1">
+              ${doneTasks.length === 0
+                ? `<div class="py-10 text-center text-xs text-slate-400">Chưa có công việc nào hoàn thành.</div>`
+                : doneTasks.map((t) => `
+                  <div class="h-8 px-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="text-emerald-600 font-bold">✓</span>
+                      <span class="line-through text-slate-500 truncate">${escapeHtml(t.title)}</span>
+                      <span class="text-[10px] text-slate-400 shrink-0">${t.completedAt ? formatFullDateTime(t.completedAt) : ''}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" data-restore-id="${t.id}" class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[11px] font-medium">Khôi phục</button>
+                      <button type="button" data-trash-id="${t.id}" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-rose-600 text-xs font-bold">×</button>
+                    </div>
+                  </div>
+                `).join('')
+              }
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('[data-restore-id]').forEach((b) => {
+          b.addEventListener('click', () => restoreTask(b.getAttribute('data-restore-id')));
+        });
+        container.querySelectorAll('[data-trash-id]').forEach((b) => {
+          b.addEventListener('click', () => moveTaskToTrash(b.getAttribute('data-trash-id')));
+        });
+      }
+
+      // --- Archive & Trash View ---
+      function renderArchiveTrashView() {
+        const container = document.getElementById('view-archive_trash');
+        if (!container) return;
+        const archived = sortTasksByDateTime(state.tasks.filter((t) => t.status === 'archived' && matchesSearch(t)));
+        const trashed = sortTasksByDateTime(state.tasks.filter((t) => t.status === 'trashed' && matchesSearch(t)));
+
+        container.innerHTML = `
+          <div class="h-full w-full min-h-0 grid grid-cols-1 md:grid-cols-2 gap-2 overflow-hidden">
+            <!-- Archived -->
+            <div class="min-h-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/80 flex flex-col overflow-hidden">
+              <div class="px-3 py-1.5 border-b border-slate-200 dark:border-slate-800 text-xs font-bold shrink-0">Lưu trữ (${archived.length})</div>
+              <div class="flex-1 min-h-0 overflow-y-auto thin-scroll p-2 space-y-1">
+                ${archived.length === 0
+                  ? `<div class="py-8 text-center text-xs text-slate-400">Trống</div>`
+                  : archived.map((t) => `
+                    <div class="h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+                      <span class="truncate">${escapeHtml(t.title)}</span>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" data-restore-at="${t.id}" class="px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-[11px] font-medium">Khôi phục</button>
+                        <button type="button" data-to-trash="${t.id}" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-rose-600 text-xs font-bold">×</button>
+                      </div>
+                    </div>
+                  `).join('')
+                }
+              </div>
+            </div>
+
+            <!-- Trash -->
+            <div class="min-h-0 rounded-xl border border-rose-200 dark:border-rose-900/70 bg-white/85 dark:bg-slate-900/80 flex flex-col overflow-hidden">
+              <div class="px-3 py-1.5 border-b border-rose-200 dark:border-rose-900/70 flex items-center justify-between shrink-0">
+                <span class="text-xs font-bold text-rose-700 dark:text-rose-400">Thùng rác (${trashed.length})</span>
+                ${trashed.length > 0 ? `<button type="button" id="empty-trash-btn" class="text-[11px] font-semibold text-rose-600 hover:underline">Xóa vĩnh viễn tất cả</button>` : ''}
+              </div>
+              <div class="flex-1 min-h-0 overflow-y-auto thin-scroll p-2 space-y-1">
+                ${trashed.length === 0
+                  ? `<div class="py-8 text-center text-xs text-slate-400">Thùng rác trống</div>`
+                  : trashed.map((t) => `
+                    <div class="h-8 px-2 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-xs">
+                      <span class="truncate text-slate-500">${escapeHtml(t.title)}</span>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" data-restore-at="${t.id}" class="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium">Khôi phục</button>
+                        <button type="button" data-perm-del="${t.id}" class="px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-[11px] font-medium">Xóa hẳn</button>
+                      </div>
+                    </div>
+                  `).join('')
+                }
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.querySelectorAll('[data-restore-at]').forEach((b) => {
+          b.addEventListener('click', () => restoreTask(b.getAttribute('data-restore-at')));
+        });
+        container.querySelectorAll('[data-to-trash]').forEach((b) => {
+          b.addEventListener('click', () => moveTaskToTrash(b.getAttribute('data-to-trash')));
+        });
+        container.querySelectorAll('[data-perm-del]').forEach((b) => {
+          b.addEventListener('click', () => deleteTaskPermanently(b.getAttribute('data-perm-del')));
+        });
+        container.querySelector('#empty-trash-btn')?.addEventListener('click', async () => {
+          state.tasks = state.tasks.filter((t) => t.status !== 'trashed');
+          await persistAllTasks();
+          showToast('Đã dọn sạch thùng rác');
+          renderAll();
+        });
+      }
+
+      // --- Settings & JSON Backup ---
+      function renderSettingsView() {
+        const container = document.getElementById('view-settings');
+        if (!container) return;
+        const s = state.settings;
+
+        container.innerHTML = `
+          <div class="h-full w-full min-h-0 overflow-y-auto thin-scroll rounded-xl border border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/80 p-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Display & Defaults -->
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div class="font-bold text-slate-700 dark:text-slate-200">Hiển thị &amp; Mặc định</div>
+                <div class="flex items-center justify-between">
+                  <span>Tỉ lệ chia ma trận (Ngang × Dọc)</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-mono text-[11px] text-slate-600 dark:text-slate-300">${Math.round(Number(s.matrixSplitX) || 50)}% × ${Math.round(Number(s.matrixSplitY) || 50)}%</span>
+                    <button type="button" id="reset-split-btn" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-medium">50/50</button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>Nhắc sớm mặc định (phút)</span>
+                  <input id="set-early-min" type="number" min="5" max="1440" value="${Number(s.defaultEarlyMinutes) || 60}" class="w-16 h-7 px-2 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right" />
+                </div>
+                <div class="flex items-center justify-between">
+                  <span>Giới hạn thông báo / ngày</span>
+                  <input id="set-max-notif" type="number" min="1" max="100" value="${Number(s.maxDailyNotifications) || 12}" class="w-16 h-7 px-2 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right" />
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span>Khung giờ yên lặng</span>
+                  <div class="flex items-center gap-1">
+                    <input id="set-quiet-start" type="time" value="${s.quietStart || '22:00'}" class="h-7 px-1.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                    <span>–</span>
+                    <input id="set-quiet-end" type="time" value="${s.quietEnd || '07:00'}" class="h-7 px-1.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <label class="flex items-center gap-1.5 cursor-pointer">
+                    <input id="set-notif-enabled" type="checkbox" ${s.notificationsEnabled ? 'checked' : ''} />
+                    <span>Bật nhắc việc</span>
+                  </label>
+                  <button type="button" id="request-notif-perm-btn" class="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">
+                    Quyền thông báo trình duyệt
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+                <div class="font-bold text-slate-700 dark:text-slate-200">Đồng bộ GitHub</div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">Mọi thay đổi tự lưu vào file JSON trong repo (sau ~3 giây). Token chỉ lưu trên thiết bị này, không nằm trong file JSON.</p>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <input id="gh-owner" placeholder="Tài khoản GitHub" value="${escapeHtml((GH.cfg || {}).owner || '')}" class="h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  <input id="gh-repo" placeholder="Tên repo" value="${escapeHtml((GH.cfg || {}).repo || '')}" class="h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  <input id="gh-branch" placeholder="Nhánh (main)" value="${escapeHtml((GH.cfg || {}).branch || '')}" class="h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                  <input id="gh-path" placeholder="eisenhower-flow-data.json" value="${escapeHtml((GH.cfg || {}).path || '')}" class="h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                </div>
+                <input id="gh-token" type="password" autocomplete="off" placeholder="${ghOn() ? 'Token đã lưu (để trống nếu giữ nguyên)' : 'Fine-grained token (Contents: Read and write)'}" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" id="gh-save-btn" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Lưu &amp; kết nối</button>
+                  <button type="button" id="gh-now-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">Đồng bộ ngay</button>
+                  <button type="button" id="gh-off-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300">Ngắt kết nối</button>
+                </div>
+              </div>
+
+              <!-- Backup & Sample Data -->
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2.5 flex flex-col justify-between">
+                <div class="space-y-2">
+                  <div class="font-bold text-slate-700 dark:text-slate-200">Sao lưu JSON &amp; Dữ liệu mẫu</div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                    Lưu trữ cục bộ (IndexedDB) · Thiết bị: <span class="font-mono">${escapeHtml(state.deviceId)}</span> · Tổng bản ghi: <strong>${state.tasks.length}</strong>
+                  </p>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    <button type="button" id="export-json-btn" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Xuất JSON</button>
+                    <button type="button" id="import-json-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-semibold">Nhập JSON</button>
+                    <input id="import-json-file" type="file" accept="application/json,.json" class="hidden" />
+                    <button type="button" id="load-sample-btn" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-semibold">Nạp dữ liệu mẫu</button>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                  <button type="button" id="save-settings-btn" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Lưu cài đặt</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+          container.querySelector('#reset-split-btn')?.addEventListener('click', async () => {
+          state.settings.matrixSplitX = 50;
+          state.settings.matrixSplitY = 50;
+          await persistMeta();
+          renderSettingsView();
+          showToast('Đã đặt lại tỉ lệ 4 nhóm về 50% × 50%');
+        });
+
+        container.querySelector('#save-settings-btn')?.addEventListener('click', async () => {
+
+          state.settings.defaultEarlyMinutes = Math.max(1, Number(container.querySelector('#set-early-min').value) || 60);
+          state.settings.maxDailyNotifications = Math.max(1, Number(container.querySelector('#set-max-notif').value) || 12);
+          state.settings.quietStart = container.querySelector('#set-quiet-start').value || '22:00';
+          state.settings.quietEnd = container.querySelector('#set-quiet-end').value || '07:00';
+          state.settings.notificationsEnabled = container.querySelector('#set-notif-enabled').checked;
+          await persistMeta();
+          showToast('Đã lưu cài đặt');
+          renderAll();
+        });
+
+        container.querySelector('#request-notif-perm-btn')?.addEventListener('click', async () => {
+          if (!('Notification' in window)) {
+            showToast('Trình duyệt không hỗ trợ Web Notification');
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          showToast(`Quyền thông báo: ${perm}`);
+        });
+
+        const ghv = (id) => container.querySelector('#' + id).value.trim();
+        container.querySelector('#gh-save-btn')?.addEventListener('click', async () => {
+          const tok = ghv('gh-token') || (GH.cfg && GH.cfg.token) || '';
+          GH.cfg = { owner: ghv('gh-owner'), repo: ghv('gh-repo'), branch: ghv('gh-branch') || 'main', path: ghv('gh-path') || 'eisenhower-flow-data.json', token: tok };
+          if (!ghOn()) { showToast('Nhập đủ tài khoản, repo và token'); return; }
+          localStorage.setItem(GH_KEY, JSON.stringify(GH.cfg));
+          GH.sha = null; GH.sig = '';
+          await ghInit();
+          showToast(GH.status === 'ok' ? 'Đã kết nối GitHub' : 'Kiểm tra biểu tượng ☁ để xem trạng thái');
+        });
+        container.querySelector('#gh-now-btn')?.addEventListener('click', () => { GH.last = 0; ghInit(); });
+        container.querySelector('#gh-off-btn')?.addEventListener('click', () => { localStorage.removeItem(GH_KEY); GH.cfg = null; ghSetStatus('off'); renderAll(); showToast('Đã ngắt kết nối GitHub'); });
+
+        container.querySelector('#export-json-btn')?.addEventListener('click', () => {
+          const payload = buildPayload();
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `eisenhower-flow-${toLocalDateStr(new Date())}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Đã xuất file sao lưu JSON');
+        });
+
+        const fileInp = container.querySelector('#import-json-file');
+        container.querySelector('#import-json-btn')?.addEventListener('click', () => fileInp?.click());
+        fileInp?.addEventListener('change', async () => {
+          const file = fileInp.files && fileInp.files[0];
+          if (!file) return;
+          try {
+            const text = await file.text();
+            const data = JSON.parse(text);
+            if (!Array.isArray(data.tasks)) {
+              showToast('File JSON không hợp lệ (thiếu danh sách tasks)');
+              return;
+            }
+            try { localStorage.setItem('eisenhower-flow-backup', JSON.stringify({ at: new Date().toISOString(), tasks: state.tasks, settings: state.settings })); } catch (_) {}
+            state.tasks = data.tasks.map((x) => normalizeImportedTask(x)).filter(Boolean);
+            if (data.settings) {
+              state.settings = { ...DEFAULT_SETTINGS, ...normalizeImportedSettings(data.settings) };
+              if (data.settings.deviceId) {
+                state.deviceId = data.settings.deviceId;
+              }
+            }
+            if (Array.isArray(data.reminderLogs)) {
+              state.reminderLogs = data.reminderLogs;
+            }
+            await persistAllTasks();
+            await persistMeta();
+            applyTheme();
+            applyCompactMode();
+            showToast(`Đã nhập ${state.tasks.length} công việc từ JSON`);
+            renderAll();
+          } catch (_) {
+            showToast('Không thể đọc file JSON');
+          }
+          fileInp.value = '';
+        });
+
+        container.querySelector('#load-sample-btn')?.addEventListener('click', async () => {
+          const samples = createSampleTasks();
+          state.tasks = [...samples, ...state.tasks];
+          await persistAllTasks();
+          showToast('Đã thêm dữ liệu mẫu');
+          renderAll();
+        });
+      }
+
+      // --- Detail Modal Logic ---
+      function openDetailModal(taskId) {
+        const t = state.tasks.find((x) => x.id === taskId);
+        if (!t) return;
+
+        document.getElementById('edit-task-id').value = t.id;
+        document.getElementById('edit-title').value = t.title || '';
+        document.getElementById('edit-quadrant').value = `${t.urgent ? 1 : 0}${t.important ? 1 : 0}`;
+
+        const dl = t.deadline || {};
+        const dObj = dl.type === 'datetime' && dl.datetime ? new Date(dl.datetime) : null;
+        document.getElementById('edit-deadline-date').value = dl.type === 'date' ? (dl.date || '') : (dObj ? toLocalDateStr(dObj) : '');
+        document.getElementById('edit-deadline-time').value = dObj ? `${pad2(dObj.getHours())}:${pad2(dObj.getMinutes())}` : '';
+
+        const dur = t.durationMinutes ? Number(t.durationMinutes) : null;
+        const durSel = document.getElementById('edit-duration-preset');
+        const durCustom = document.getElementById('edit-duration-custom');
+        if (!dur) {
+          durSel.value = '';
+          durCustom.classList.add('hidden');
+          durCustom.value = '';
+        } else if (DURATION_PRESETS.includes(dur)) {
+          durSel.value = String(dur);
+          durCustom.classList.add('hidden');
+          durCustom.value = '';
+        } else {
+          durSel.value = 'custom';
+          durCustom.classList.remove('hidden');
+          durCustom.value = String(dur);
+        }
+
+        document.getElementById('edit-status').value = t.status || 'todo';
+        document.getElementById('edit-assignee').value = t.assignee || '';
+        document.getElementById('edit-reminder-offsets').value = Array.isArray(t.reminderOffsets) ? t.reminderOffsets.join(', ') : '';
+        document.getElementById('edit-note').value = t.note || '';
+
+        document.getElementById('detail-modal').classList.remove('hidden');
+      }
+
+      function syncDeadlineInputVisibility() {}
+
+      function closeDetailModal() {
+        document.getElementById('detail-modal').classList.add('hidden');
+      }
+
+      function bindGlobalEvents() {
+        // Tab navigation
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            state.settings.activeTab = btn.getAttribute('data-tab');
+            await persistMeta();
+            renderAll();
+          });
+        });
+
+        // Search input
+        const searchInp = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        searchInp?.addEventListener('input', () => {
+          state.searchQuery = searchInp.value;
+          clearSearchBtn?.classList.toggle('hidden', !state.searchQuery);
+          renderActiveTabView();
+        });
+        clearSearchBtn?.addEventListener('click', () => {
+          searchInp.value = '';
+          state.searchQuery = '';
+          clearSearchBtn.classList.add('hidden');
+          renderActiveTabView();
+        });
+
+        // View mode toggle (2x2 Matrix vs Priority List)
+        document.getElementById('toggle-view-mode-btn')?.addEventListener('click', async () => {
+          state.settings.viewMode = state.settings.viewMode === 'matrix' ? 'priority' : 'matrix';
+          await persistMeta();
+          updateHeaderButtons();
+          renderAll();
+        });
+
+        // Compact (450px) vs Expanded toggle
+        document.getElementById('toggle-compact-btn')?.addEventListener('click', async () => {
+          state.settings.compact = !state.settings.compact;
+          await persistMeta();
+          applyCompactMode();
+          updateHeaderButtons();
+        });
+
+        // Theme toggle
+        document.getElementById('toggle-theme-btn')?.addEventListener('click', async () => {
+          state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
+          await persistMeta();
+          applyTheme();
+          updateHeaderButtons();
+        });
+
+        // Reminder modal
+        document.getElementById('toggle-reminders-btn')?.addEventListener('click', openReminderDrawer);
+        document.getElementById('close-reminder-btn')?.addEventListener('click', () => {
+          document.getElementById('reminder-modal').classList.add('hidden');
+        });
+
+        // Detail modal controls (including Escape key to close)
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const detailModal = document.getElementById('detail-modal');
+            if (detailModal && !detailModal.classList.contains('hidden')) {
+              e.preventDefault();
+              closeDetailModal();
+            }
+          }
+        });
+        document.getElementById('close-detail-btn')?.addEventListener('click', closeDetailModal);
+        document.getElementById('cancel-detail-btn')?.addEventListener('click', closeDetailModal);
+        document.getElementById('edit-deadline-type')?.addEventListener('change', syncDeadlineInputVisibility);
+        document.getElementById('edit-duration-preset')?.addEventListener('change', (e) => {
+          const customInp = document.getElementById('edit-duration-custom');
+          customInp.classList.toggle('hidden', e.target.value !== 'custom');
+        });
+
+        document.getElementById('detail-archive-btn')?.addEventListener('click', async () => {
+          const id = document.getElementById('edit-task-id').value;
+          closeDetailModal();
+          await moveTaskToArchive(id);
+        });
+
+        document.getElementById('detail-trash-btn')?.addEventListener('click', async () => {
+          const id = document.getElementById('edit-task-id').value;
+          closeDetailModal();
+          await moveTaskToTrash(id);
+        });
+
+        document.getElementById('detail-form')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id = document.getElementById('edit-task-id').value;
+          const title = document.getElementById('edit-title').value.trim();
+          if (!title) return;
+
+          const _cur = state.tasks.find((x) => x.id === id) || {};
+          const _q = document.getElementById('edit-quadrant').value;
+          const urgent = _q ? _q[0] === '1' : Boolean(_cur.urgent);
+          const important = _q ? _q[1] === '1' : Boolean(_cur.important);
+
+          const dateVal = document.getElementById('edit-deadline-date').value;
+          const timeVal = document.getElementById('edit-deadline-time').value;
+          let deadline = { type: 'undetermined', date: null, datetime: null };
+          if (dateVal && timeVal) deadline = { type: 'datetime', date: null, datetime: new Date(`${dateVal}T${timeVal}`).toISOString() };
+          else if (dateVal) deadline = { type: 'date', date: dateVal, datetime: null };
+
+          const durPreset = document.getElementById('edit-duration-preset').value;
+          const durCustomVal = Number(document.getElementById('edit-duration-custom').value);
+          let durationMinutes = null;
+          if (durPreset === 'custom') {
+            durationMinutes = durCustomVal > 0 ? durCustomVal : null;
+          } else if (durPreset) {
+            durationMinutes = Number(durPreset);
+          }
+
+          const status = document.getElementById('edit-status').value;
+          const assignee = document.getElementById('edit-assignee').value.trim();
+          const note = document.getElementById('edit-note').value.trim();
+          const offsetsRaw = document.getElementById('edit-reminder-offsets').value;
+          const reminderOffsets = offsetsRaw
+            .split(',')
+            .map((s) => Number(s.trim()))
+            .filter((n) => Number.isFinite(n) && n > 0);
+
+          await updateTask(id, {
+            title,
+            urgent,
+            important,
+            deadline,
+            durationMinutes,
+            status,
+            completedAt: status === 'done' ? new Date().toISOString() : null,
+            assignee,
+            note,
+            reminderOffsets,
+          });
+
+          closeDetailModal();
+          renderAll();
+        });
+      }
+
+      function applyTheme() {
+        const isDark = state.settings.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+      }
+
+      function applyCompactMode() {
+        const frame = document.getElementById('workspace-frame');
+        if (!frame) return;
+        if (state.settings.compact) {
+          frame.style.maxWidth = '450px';
+        } else {
+          frame.style.maxWidth = '100%';
+        }
+      }
+
+      function updateHeaderButtons() {
+        const activeTab = state.settings.activeTab || 'matrix';
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const isCur = btn.getAttribute('data-tab') === activeTab;
+          btn.classList.toggle('bg-blue-600', isCur);
+          btn.classList.toggle('text-white', isCur);
+          btn.classList.toggle('font-semibold', isCur);
+          btn.classList.toggle('text-slate-600', !isCur);
+          btn.classList.toggle('dark:text-slate-300', !isCur);
+          btn.classList.toggle('hover:bg-slate-100', !isCur);
+          btn.classList.toggle('dark:hover:bg-slate-800', !isCur);
+        });
+
+        const doneCount = state.tasks.filter((t) => t.status === 'done').length;
+        const trashCount = state.tasks.filter((t) => t.status === 'trashed').length;
+        const bDone = document.getElementById('badge-completed');
+        const bTrash = document.getElementById('badge-trash');
+        if (bDone) bDone.textContent = String(doneCount);
+        if (bTrash) bTrash.textContent = String(trashCount);
+
+        const isPriority = state.settings.viewMode === 'priority';
+        const vLabel = document.getElementById('view-mode-label');
+        const vIcon = document.getElementById('view-mode-icon');
+        if (vLabel) vLabel.textContent = isPriority ? 'Ưu tiên' : '2×2';
+        if (vIcon) vIcon.setAttribute('data-lucide', isPriority ? 'list-ordered' : 'columns-2');
+
+        const isCompact = Boolean(state.settings.compact);
+        const cLabel = document.getElementById('compact-label');
+        const cIcon = document.getElementById('compact-icon');
+        if (cLabel) cLabel.textContent = isCompact ? 'Gọn 450px' : 'Mở rộng';
+        if (cIcon) cIcon.setAttribute('data-lucide', isCompact ? 'maximize-2' : 'minimize-2');
+
+        const isDark = state.settings.theme === 'dark';
+        const tIcon = document.getElementById('theme-icon');
+        if (tIcon) tIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+
+        updateBellDot();
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function renderActiveTabView() {
+        const tab = state.settings.activeTab || 'matrix';
+        const views = {
+          matrix: document.getElementById('view-matrix'),
+          calendar: document.getElementById('view-calendar'),
+          completed: document.getElementById('view-completed'),
+          archive_trash: document.getElementById('view-archive_trash'),
+          settings: document.getElementById('view-settings'),
+        };
+
+        Object.entries(views).forEach(([k, el]) => {
+          if (!el) return;
+          el.classList.toggle('hidden', k !== tab);
+          el.classList.toggle('flex', k === tab);
+        });
+
+        if (tab === 'matrix') renderMatrixView();
+        else if (tab === 'calendar') renderCalendarView();
+        else if (tab === 'completed') renderCompletedView();
+        else if (tab === 'archive_trash') renderArchiveTrashView();
+        else if (tab === 'settings') renderSettingsView();
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function renderAll() {
+        updateHeaderButtons();
+        renderActiveTabView();
+      }
+
+      // --- GitHub sync ---
+      const GH_KEY = 'ef-gh';
+      const GH = { cfg: null, sha: null, timer: null, busy: false, sig: '', status: 'off', last: 0 };
+      try { GH.cfg = JSON.parse(localStorage.getItem(GH_KEY) || 'null'); } catch (_) {}
+      const ghOn = () => Boolean(GH.cfg && GH.cfg.owner && GH.cfg.repo && GH.cfg.token);
+      function ghSetStatus(s, msg) {
+        GH.status = s;
+        const b = document.getElementById('gh-status-btn');
+        if (!b) return;
+        b.style.color = { off: '#94a3b8', sync: '#3b82f6', ok: '#16a34a', err: '#dc2626' }[s];
+        b.title = msg || { off: 'Chưa bật đồng bộ GitHub', sync: 'Đang đồng bộ…', ok: 'Đã đồng bộ GitHub', err: 'Lỗi đồng bộ' }[s];
+      }
+      function buildPayload() {
+        const { activeTab, ...settings } = state.settings;
+        return { version: '2.0', schemaVersion: 2, exportedAt: new Date().toISOString(), deviceId: state.deviceId, settings, tasks: state.tasks, reminderLogs: state.reminderLogs };
+      }
+      function ghSig() { const { activeTab, calendarAnchorDate, ...s } = state.settings; return JSON.stringify([state.tasks, s]); }
+      function b64e(s) { const b = new TextEncoder().encode(s); let r = ''; for (let i = 0; i < b.length; i += 8192) r += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(r); }
+      function b64d(s) { return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), (c) => c.charCodeAt(0))); }
+      function ghReq(method, body) {
+        const c = GH.cfg;
+        const url = `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${c.path.split('/').map(encodeURIComponent).join('/')}`;
+        return fetch(method === 'GET' ? `${url}?ref=${encodeURIComponent(c.branch)}&t=${Date.now()}` : url, {
+          method, cache: 'no-store',
+          headers: { Authorization: `Bearer ${c.token}`, Accept: 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
+          body: body ? JSON.stringify(body) : undefined,
+        });
+      }
+      async function ghPull() {
+        const r = await ghReq('GET');
+        if (r.status === 404) { GH.sha = null; return null; }
+        if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Token sai hoặc thiếu quyền Contents' : `GitHub lỗi ${r.status}`);
+        const j = await r.json();
+        GH.sha = j.sha;
+        return JSON.parse(b64d(j.content));
+      }
+      // Gộp theo id, bản có updatedAt mới hơn thắng. Trả về true nếu máy này còn dữ liệu cần đẩy lên.
+      function ghMerge(remote, useSettings) {
+        const rIds = new Map();
+        const local = new Map(state.tasks.map((t) => [t.id, t]));
+        for (const raw of remote.tasks || []) {
+          const rt = normalizeImportedTask(raw);
+          if (!rt) continue;
+          rIds.set(rt.id, rt);
+          const lt = local.get(rt.id);
+          if (!lt || new Date(rt.updatedAt) > new Date(lt.updatedAt)) local.set(rt.id, rt);
+        }
+        state.tasks = [...local.values()];
+        if (useSettings && remote.settings) state.settings = { ...DEFAULT_SETTINGS, ...normalizeImportedSettings(remote.settings), activeTab: 'matrix' };
+        return state.tasks.some((t) => !rIds.has(t.id) || new Date(t.updatedAt) > new Date(rIds.get(t.id).updatedAt));
+      }
+      function ghSchedule() {
+        if (!ghOn()) return;
+        clearTimeout(GH.timer);
+        GH.timer = setTimeout(() => ghPush(), 2500);
+      }
+      async function ghPush(retry = true) {
+        if (!ghOn()) return;
+        if (GH.busy) { ghSchedule(); return; }
+        const sig = ghSig();
+        if (sig === GH.sig) { ghSetStatus('ok'); return; }
+        GH.busy = true;
+        ghSetStatus('sync');
+        try {
+          const body = { message: `Cập nhật ${new Date().toLocaleString('vi-VN')}`, content: b64e(JSON.stringify(buildPayload(), null, 2)), branch: GH.cfg.branch };
+          if (GH.sha) body.sha = GH.sha;
+          const r = await ghReq('PUT', body);
+          if ((r.status === 409 || r.status === 422) && retry) {
+            GH.busy = false;
+            const rem = await ghPull();
+            if (rem) { ghMerge(rem, false); await persistAllTasks(); renderAll(); }
+            return ghPush(false);
+          }
+          if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Token sai hoặc thiếu quyền Contents' : `GitHub lỗi ${r.status}`);
+          GH.sha = (await r.json()).content.sha;
+          GH.sig = sig;
+          ghSetStatus('ok');
+        } catch (e) { ghSetStatus('err', e.message); } finally { GH.busy = false; }
+      }
+      async function ghInit() {
+        if (!ghOn()) { ghSetStatus('off'); return; }
+        if (GH.busy || Date.now() - GH.last < 20000) return;
+        GH.last = Date.now();
+        ghSetStatus('sync');
+        try {
+          const rem = await ghPull();
+          const first = !localStorage.getItem('ef-gh-synced');
+          let needPush = true;
+          if (rem && Array.isArray(rem.tasks)) {
+            needPush = ghMerge(rem, first && state.tasks.length === 0);
+            await persistAllTasks(); await persistMeta();
+            applyTheme(); applyCompactMode(); renderAll();
+          }
+          localStorage.setItem('ef-gh-synced', '1');
+          if (needPush) ghSchedule(); else { GH.sig = ghSig(); ghSetStatus('ok'); }
+        } catch (e) { ghSetStatus('err', e.message); }
+      }
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) ghInit(); });
+      document.getElementById('gh-status-btn')?.addEventListener('click', () => { const t = document.querySelector('[data-tab="settings"]'); if (t) t.click(); });
+
+      // --- Boot ---
+      (async function boot() {
+        await initStorage();
+        if (window.innerWidth < 640 && !localStorage.getItem('ef-mobile-init')) { state.settings.viewMode = 'priority'; localStorage.setItem('ef-mobile-init', '1'); }
+        applyTheme();
+        applyCompactMode();
+        bindGlobalEvents();
+        renderAll();
+        ghSetStatus('off');
+        ghInit();
+        evaluateReminders();
+        setInterval(evaluateReminders, 30000);
+      })();
+    })();
+  </script>
+</body>
+</html>
