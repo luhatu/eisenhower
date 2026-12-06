@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-06T14:52:26.573Z",
+  "exportedAt": "2026-12-06T15:57:19.784Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -238,7 +238,7 @@
         "date": "2026-12-07",
         "datetime": null
       },
-      "durationMinutes": 60,
+      "durationMinutes": null,
       "assignee": "Tôm",
       "note": "",
       "reminderOffsets": [],
@@ -246,14 +246,14 @@
       "reminded": [],
       "manualOrder": 2,
       "createdAt": "2026-12-04T09:09:40.013Z",
-      "updatedAt": "2026-12-06T14:09:36.612Z",
+      "updatedAt": "2026-12-06T15:57:17.268Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-06T04:15:03.589Z",
-      "revision": 7,
-      "deviceId": "dev-cc1629ba"
+      "revision": 9,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "63030dfe-42e0-4633-bde8-fc9048349f90",
