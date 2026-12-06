@@ -1,22 +1,22 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-06T14:09:58.040Z",
-  "deviceId": "dev-cc1629ba",
+  "exportedAt": "2026-12-06T14:41:55.282Z",
+  "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "month",
-    "calendarAnchorDate": "2026-12-04",
-    "matrixSplitX": 49.4,
-    "matrixSplitY": 61.4,
-    "maxVisiblePerQuadrant": 4,
+    "calendarMode": "week",
+    "calendarAnchorDate": "2026-12-06",
+    "matrixSplitX": 50,
+    "matrixSplitY": 50,
+    "maxVisiblePerQuadrant": 5,
     "defaultUrgent": false,
     "defaultImportant": false,
     "notificationsEnabled": true,
     "quietStart": "22:00",
-    "quietEnd": "07:30",
+    "quietEnd": "07:00",
     "maxDailyNotifications": 12,
     "defaultEarlyMinutes": 60,
     "defaultDateOnlyHour": "09:00",
@@ -620,126 +620,5 @@
       "deviceId": "dev-cc1629ba"
     }
   ],
-  "reminderLogs": [
-    {
-      "id": "740ef83a-d5d1-46d3-bb9c-cba394f956ff",
-      "taskId": "ebc34820-6603-4003-b336-1b228c88d09e",
-      "title": "Sửa AB",
-      "reason": "Hôm nay",
-      "at": "2026-12-06T04:19:33.583Z",
-      "read": false
-    },
-    {
-      "id": "3fdab443-b427-42a5-9394-ebecbb2e72f7",
-      "taskId": "00351554-749b-456f-b733-19896f31c130",
-      "title": "Nova",
-      "reason": "Hôm nay",
-      "at": "2026-12-06T04:17:03.591Z",
-      "read": false
-    },
-    {
-      "id": "e390ff35-be7f-4733-bb5d-721e1c9cddb7",
-      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
-      "title": "Lên kế hoạch tuần sau",
-      "reason": "Quá hạn",
-      "at": "2026-12-06T04:16:33.584Z",
-      "read": false
-    },
-    {
-      "id": "3b2057a2-3fb0-4b64-9317-1b8daaa53e8c",
-      "taskId": "74434e21-c6b4-4569-a3d3-e1e669d4f59c",
-      "title": "Soạn giấy tờ",
-      "reason": "Quá hạn",
-      "at": "2026-12-06T04:16:03.591Z",
-      "read": false
-    },
-    {
-      "id": "5bf6381a-e967-44cf-9d2a-3f19b7c523e8",
-      "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
-      "title": "Tôm học app tiếng Anh",
-      "reason": "Quá hạn",
-      "at": "2026-12-06T04:15:33.581Z",
-      "read": false
-    },
-    {
-      "id": "498c8655-b2c6-43ba-b694-434becda1edf",
-      "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
-      "title": "Tôm app KHTN",
-      "reason": "Quá hạn",
-      "at": "2026-12-06T04:15:03.591Z",
-      "read": false
-    },
-    {
-      "id": "746c2d5e-349d-486c-8d10-87c5c7827e2e",
-      "taskId": "234a6c15-42b2-42b1-9e57-752d468ad1d4",
-      "title": "Kun piano",
-      "reason": "Quá hạn",
-      "at": "2026-12-06T04:14:33.585Z",
-      "read": false
-    },
-    {
-      "id": "1c157763-1709-4e2c-91a6-f4480483556d",
-      "taskId": "1a26494a-f989-4013-a60e-d9d5b52b7033",
-      "title": "Bảo trì xe",
-      "reason": "Sắp đến hạn",
-      "at": "2026-12-04T10:17:59.513Z",
-      "read": true
-    },
-    {
-      "id": "9c1586ed-d7cc-4f29-8856-5dd49c41f2ed",
-      "taskId": "00351554-749b-456f-b733-19896f31c130",
-      "title": "Nova",
-      "reason": "Sắp đến hạn",
-      "at": "2026-12-04T10:17:30.282Z",
-      "read": true
-    },
-    {
-      "id": "1c416736-dcf4-4343-9a43-0dbd0ca93f4b",
-      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
-      "title": "Lên kế hoạch tuần sau",
-      "reason": "Hôm nay",
-      "at": "2026-12-04T09:07:09.389Z",
-      "read": true
-    },
-    {
-      "id": "388c410b-4b6a-4add-b77a-ac48cf5e55a7",
-      "taskId": "234a6c15-42b2-42b1-9e57-752d468ad1d4",
-      "title": "Kun piano",
-      "reason": "Hôm nay",
-      "at": "2026-12-04T08:53:07.654Z",
-      "read": true
-    },
-    {
-      "id": "5cbc3c30-9d15-4283-a0c6-d8138ff5b742",
-      "taskId": "1a26494a-f989-4013-a60e-d9d5b52b7033",
-      "title": "Bảo trì xe",
-      "reason": "Sắp đến hạn",
-      "at": "2026-12-04T08:50:07.641Z",
-      "read": true
-    },
-    {
-      "id": "62bb1730-12d4-412a-8750-ff3dc1530311",
-      "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
-      "title": "Tôm học app tiếng Anh",
-      "reason": "Hôm nay",
-      "at": "2026-12-04T08:49:07.651Z",
-      "read": true
-    },
-    {
-      "id": "67d166cb-9d60-4837-8db5-acd413032d40",
-      "taskId": "1a26494a-f989-4013-a60e-d9d5b52b7033",
-      "title": "Bảo trì xe",
-      "reason": "Sắp đến hạn",
-      "at": "2026-12-04T08:19:37.656Z",
-      "read": true
-    },
-    {
-      "id": "979d4907-9d8b-4359-8ee1-55d48d1471f0",
-      "taskId": "00351554-749b-456f-b733-19896f31c130",
-      "title": "Nova",
-      "reason": "Sắp đến hạn",
-      "at": "2026-12-04T08:19:07.650Z",
-      "read": true
-    }
-  ]
+  "reminderLogs": []
 }
