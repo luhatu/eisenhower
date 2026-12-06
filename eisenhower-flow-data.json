@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-06T15:57:19.784Z",
+  "exportedAt": "2026-12-06T15:57:43.237Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -148,7 +148,7 @@
         "date": "2026-12-07",
         "datetime": null
       },
-      "durationMinutes": 120,
+      "durationMinutes": null,
       "assignee": "Tôm",
       "note": "",
       "reminderOffsets": [],
@@ -156,14 +156,14 @@
       "reminded": [],
       "manualOrder": 4,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T14:09:38.231Z",
+      "updatedAt": "2026-12-06T15:57:22.523Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-06T04:15:33.579Z",
-      "revision": 15,
-      "deviceId": "dev-cc1629ba"
+      "revision": 16,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
@@ -322,7 +322,7 @@
         "date": "2026-12-08",
         "datetime": null
       },
-      "durationMinutes": 15,
+      "durationMinutes": null,
       "assignee": "",
       "note": "",
       "reminderOffsets": [],
@@ -330,14 +330,14 @@
       "reminded": [],
       "manualOrder": 7,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T04:16:30.022Z",
+      "updatedAt": "2026-12-06T15:57:30.543Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-06T04:16:03.590Z",
-      "revision": 10,
-      "deviceId": "dev-fda62bb3"
+      "revision": 14,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "744bae6a-0a54-4085-84be-b8a45245f68a",
@@ -462,7 +462,7 @@
         "date": "2026-12-08",
         "datetime": null
       },
-      "durationMinutes": 15,
+      "durationMinutes": null,
       "assignee": "",
       "note": "Cần rà soát lại điều khoản thanh toán đợt 2 trước khi gửi email.",
       "reminderOffsets": [],
@@ -470,14 +470,14 @@
       "reminded": [],
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T04:16:25.463Z",
+      "updatedAt": "2026-12-06T15:57:27.006Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": null,
-      "revision": 6,
-      "deviceId": "dev-fda62bb3"
+      "revision": 10,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "c1b0bf11-a4e0-4c0d-906d-d7eaf4cebb65",
@@ -490,7 +490,7 @@
         "date": "2026-12-08",
         "datetime": null
       },
-      "durationMinutes": 120,
+      "durationMinutes": null,
       "assignee": "",
       "note": "",
       "reminderOffsets": [],
@@ -498,14 +498,14 @@
       "reminded": [],
       "manualOrder": 18,
       "createdAt": "2026-12-04T04:08:58.891Z",
-      "updatedAt": "2026-12-06T04:17:13.408Z",
+      "updatedAt": "2026-12-06T15:57:40.734Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": null,
-      "revision": 9,
-      "deviceId": "dev-fda62bb3"
+      "revision": 20,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "c71cb293-fd11-490c-8b28-07b5d63edbc1",
