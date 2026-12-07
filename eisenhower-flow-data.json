@@ -1,13 +1,13 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-07T05:23:44.026Z",
+  "exportedAt": "2026-12-07T05:24:18.666Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "month",
+    "calendarMode": "week",
     "calendarAnchorDate": "2026-12-06",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
@@ -627,7 +627,7 @@
       "title": "BHTN",
       "reason": "Quá hạn",
       "at": "2026-12-07T05:21:46.286Z",
-      "read": false
+      "read": true
     },
     {
       "id": "051f0d58-b793-4941-afeb-44fef2491fe7",
@@ -635,7 +635,7 @@
       "title": "Lên kế hoạch tuần sau",
       "reason": "Quá hạn",
       "at": "2026-12-07T05:21:16.285Z",
-      "read": false
+      "read": true
     },
     {
       "id": "5ee2f807-40d8-4160-85b9-97210ff64e07",
@@ -643,7 +643,7 @@
       "title": "Nova",
       "reason": "Hôm nay",
       "at": "2026-12-07T05:20:46.341Z",
-      "read": false
+      "read": true
     }
   ]
 }
