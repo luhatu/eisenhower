@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-07T10:08:17.699Z",
+  "exportedAt": "2026-12-07T10:08:47.693Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -474,14 +474,14 @@
       "reminded": [],
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-07T05:23:18.385Z",
+      "updatedAt": "2026-12-07T10:08:45.186Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-07T05:21:46.281Z",
-      "revision": 14,
-      "deviceId": "dev-8c4c6bd2"
+      "lastRemindedAt": "2026-12-07T10:08:45.185Z",
+      "revision": 15,
+      "deviceId": "dev-d37c1f87"
     },
     {
       "id": "c1b0bf11-a4e0-4c0d-906d-d7eaf4cebb65",
@@ -625,6 +625,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "4da1d100-1fe2-4964-8a59-6138ea3b1a7e",
+      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
+      "title": "BHTN",
+      "reason": "Quá hạn",
+      "at": "2026-12-07T10:08:45.190Z",
+      "read": false
+    },
     {
       "id": "67cc6d0f-46ce-4c19-b31d-43714b0b47b6",
       "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
