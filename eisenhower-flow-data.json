@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-06T16:07:40.702Z",
+  "exportedAt": "2026-12-07T05:20:49.492Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -42,14 +42,14 @@
       "reminded": [],
       "manualOrder": 19,
       "createdAt": "2026-12-04T04:13:21.781Z",
-      "updatedAt": "2026-12-06T14:09:31.493Z",
+      "updatedAt": "2026-12-07T05:20:46.279Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-06T04:17:03.589Z",
-      "revision": 13,
-      "deviceId": "dev-cc1629ba"
+      "lastRemindedAt": "2026-12-07T05:20:46.279Z",
+      "revision": 14,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
@@ -620,5 +620,14 @@
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
     }
   ],
-  "reminderLogs": []
+  "reminderLogs": [
+    {
+      "id": "5ee2f807-40d8-4160-85b9-97210ff64e07",
+      "taskId": "00351554-749b-456f-b733-19896f31c130",
+      "title": "Nova",
+      "reason": "Hôm nay",
+      "at": "2026-12-07T05:20:46.341Z",
+      "read": false
+    }
+  ]
 }
