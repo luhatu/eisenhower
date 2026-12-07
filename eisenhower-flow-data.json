@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-07T10:07:17.701Z",
+  "exportedAt": "2026-12-07T10:07:47.689Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -245,17 +245,19 @@
       "note": "",
       "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
+      "reminded": [
+        "60@2026-12-07T11:00:00.000Z"
+      ],
       "manualOrder": 2,
       "createdAt": "2026-12-04T09:09:40.013Z",
-      "updatedAt": "2026-12-06T15:58:11.537Z",
+      "updatedAt": "2026-12-07T10:07:45.185Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-06T04:15:03.589Z",
-      "revision": 10,
-      "deviceId": "dev-8c4c6bd2"
+      "lastRemindedAt": "2026-12-07T10:07:45.185Z",
+      "revision": 11,
+      "deviceId": "dev-d37c1f87"
     },
     {
       "id": "63030dfe-42e0-4633-bde8-fc9048349f90",
@@ -623,6 +625,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "e8f74ff9-968b-44b0-a74e-4437b9a1c38f",
+      "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
+      "title": "Tôm app KHTN",
+      "reason": "Sắp đến hạn",
+      "at": "2026-12-07T10:07:45.186Z",
+      "read": false
+    },
     {
       "id": "e991e8f6-fe46-418f-b05a-15e88226b9eb",
       "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
