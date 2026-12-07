@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-07T05:20:49.492Z",
+  "exportedAt": "2026-12-07T05:21:18.788Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -56,7 +56,7 @@
       "title": "Kiểm định xe",
       "urgent": true,
       "important": true,
-      "status": "todo",
+      "status": "done",
       "deadline": {
         "type": "datetime",
         "date": null,
@@ -72,13 +72,13 @@
       ],
       "manualOrder": 6,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T15:58:47.033Z",
-      "completedAt": null,
+      "updatedAt": "2026-12-07T05:21:14.899Z",
+      "completedAt": "2026-12-07T05:21:14.899Z",
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-04T10:17:59.511Z",
-      "revision": 22,
+      "revision": 23,
       "deviceId": "dev-8c4c6bd2"
     },
     {
@@ -358,13 +358,13 @@
       "reminded": [],
       "manualOrder": 16,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-06T15:59:05.230Z",
+      "updatedAt": "2026-12-07T05:21:16.281Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-06T04:16:33.581Z",
-      "revision": 14,
+      "lastRemindedAt": "2026-12-07T05:21:16.281Z",
+      "revision": 15,
       "deviceId": "dev-8c4c6bd2"
     },
     {
@@ -621,6 +621,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "051f0d58-b793-4941-afeb-44fef2491fe7",
+      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
+      "title": "Lên kế hoạch tuần sau",
+      "reason": "Quá hạn",
+      "at": "2026-12-07T05:21:16.285Z",
+      "read": false
+    },
     {
       "id": "5ee2f807-40d8-4160-85b9-97210ff64e07",
       "taskId": "00351554-749b-456f-b733-19896f31c130",
