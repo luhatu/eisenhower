@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-07T05:21:18.788Z",
+  "exportedAt": "2026-12-07T05:21:48.789Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -348,7 +348,7 @@
       "deadline": {
         "type": "datetime",
         "date": null,
-        "datetime": "2026-12-07T01:00:00.000Z"
+        "datetime": "2026-12-07T07:00:00.000Z"
       },
       "durationMinutes": null,
       "assignee": "",
@@ -358,13 +358,13 @@
       "reminded": [],
       "manualOrder": 16,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-07T05:21:16.281Z",
+      "updatedAt": "2026-12-07T05:21:45.523Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-07T05:21:16.281Z",
-      "revision": 15,
+      "revision": 16,
       "deviceId": "dev-8c4c6bd2"
     },
     {
@@ -470,13 +470,13 @@
       "reminded": [],
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T16:07:17.044Z",
+      "updatedAt": "2026-12-07T05:21:46.282Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": null,
-      "revision": 12,
+      "lastRemindedAt": "2026-12-07T05:21:46.281Z",
+      "revision": 13,
       "deviceId": "dev-8c4c6bd2"
     },
     {
@@ -621,6 +621,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "cdb790a1-fc52-4698-bbca-9a08400ef51d",
+      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
+      "title": "BHTN",
+      "reason": "Quá hạn",
+      "at": "2026-12-07T05:21:46.286Z",
+      "read": false
+    },
     {
       "id": "051f0d58-b793-4941-afeb-44fef2491fe7",
       "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
