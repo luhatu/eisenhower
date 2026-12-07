@@ -1,26 +1,22 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-07T10:37:51.944Z",
-  "deviceId": "dev-d37c1f87",
+  "exportedAt": "2026-12-07T10:50:29.059Z",
+  "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "week",
-    "calendarAnchorDate": "2026-12-06",
+    "calendarMode": "today",
+    "calendarAnchorDate": "2026-12-07",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
     "maxVisiblePerQuadrant": 5,
     "defaultUrgent": false,
     "defaultImportant": false,
     "notificationsEnabled": true,
-    "quietStart": "22:00",
-    "quietEnd": "07:00",
     "maxDailyNotifications": 12,
-    "defaultEarlyMinutes": 60,
-    "defaultDateOnlyHour": "09:00",
-    "overdueRepeatHours": 4
+    "defaultDateOnlyHour": "09:00"
   },
   "tasks": [
     {
@@ -34,12 +30,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 19,
       "createdAt": "2026-12-04T04:13:21.781Z",
       "updatedAt": "2026-12-07T10:29:21.295Z",
@@ -49,7 +41,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-07T10:06:45.179Z",
       "revision": 17,
-      "deviceId": "dev-d37c1f87"
+      "deviceId": "dev-d37c1f87",
+      "effort": null
     },
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
@@ -58,18 +51,12 @@
       "important": true,
       "status": "done",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-07T00:30:00.000Z"
+        "type": "date",
+        "date": "2026-12-07",
+        "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [
-        "1440@2026-12-05T01:00:00.000Z"
-      ],
       "manualOrder": 6,
       "createdAt": "2026-12-04T03:40:40.503Z",
       "updatedAt": "2026-12-07T05:21:14.899Z",
@@ -79,7 +66,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-04T10:17:59.511Z",
       "revision": 23,
-      "deviceId": "dev-8c4c6bd2"
+      "deviceId": "dev-8c4c6bd2",
+      "effort": null
     },
     {
       "id": "234a6c15-42b2-42b1-9e57-752d468ad1d4",
@@ -88,16 +76,12 @@
       "important": true,
       "status": "done",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-04T12:00:00.000Z"
+        "type": "date",
+        "date": "2026-12-04",
+        "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "Kun",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 1,
       "createdAt": "2026-12-04T08:52:30.488Z",
       "updatedAt": "2026-12-06T04:15:26.999Z",
@@ -107,7 +91,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-06T04:14:33.581Z",
       "revision": 8,
-      "deviceId": "dev-fda62bb3"
+      "deviceId": "dev-fda62bb3",
+      "effort": null
     },
     {
       "id": "37c22fdb-62ed-45f0-8a7b-6a83049ea723",
@@ -116,16 +101,12 @@
       "important": true,
       "status": "done",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-04T00:00:00.000Z"
+        "type": "date",
+        "date": "2026-12-04",
+        "datetime": null
       },
-      "durationMinutes": 30,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 17,
       "createdAt": "2026-12-04T03:54:29.134Z",
       "updatedAt": "2026-12-04T08:19:29.117Z",
@@ -135,7 +116,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 10,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": "medium"
     },
     {
       "id": "3a74456c-24ce-4941-9687-a522d8a68fe4",
@@ -144,28 +126,23 @@
       "important": false,
       "status": "todo",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-07T11:00:00.000Z"
+        "type": "date",
+        "date": "2026-12-07",
+        "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "Tôm",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [
-        "60@2026-12-07T11:00:00.000Z"
-      ],
       "manualOrder": 4,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-07T10:07:15.185Z",
+      "updatedAt": "2026-12-07T10:50:19.492Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-07T10:07:15.185Z",
+      "lastRemindedAt": "2026-12-07T10:50:19.492Z",
       "revision": 18,
-      "deviceId": "dev-d37c1f87"
+      "deviceId": "dev-8c4c6bd2",
+      "effort": null
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
@@ -174,22 +151,12 @@
       "important": true,
       "status": "trashed",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-04T04:25:00.000Z"
+        "type": "date",
+        "date": "2026-12-04",
+        "datetime": null
       },
-      "durationMinutes": 45,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [
-        15,
-        60
-      ],
       "repeat": null,
-      "reminded": [
-        "15@2026-12-04T04:25:00.000Z",
-        "60@2026-12-04T04:25:00.000Z"
-      ],
       "manualOrder": 3,
       "createdAt": "2026-12-04T03:40:40.503Z",
       "updatedAt": "2026-12-04T04:08:06.569Z",
@@ -199,7 +166,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 4,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": "medium"
     },
     {
       "id": "5e1c7a43-ba51-46e6-8c0a-df10d0f10740",
@@ -212,12 +180,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 13,
       "createdAt": "2026-12-04T03:40:40.504Z",
       "updatedAt": "2026-12-07T10:37:49.433Z",
@@ -227,7 +191,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 5,
-      "deviceId": "dev-d37c1f87"
+      "deviceId": "dev-d37c1f87",
+      "effort": null
     },
     {
       "id": "5fa673b6-b2d3-4cf6-bc06-409618648426",
@@ -236,18 +201,12 @@
       "important": false,
       "status": "todo",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-07T11:00:00.000Z"
+        "type": "date",
+        "date": "2026-12-07",
+        "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "Tôm",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [
-        "60@2026-12-07T11:00:00.000Z"
-      ],
       "manualOrder": 2,
       "createdAt": "2026-12-04T09:09:40.013Z",
       "updatedAt": "2026-12-07T10:07:45.185Z",
@@ -257,7 +216,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-07T10:07:45.185Z",
       "revision": 11,
-      "deviceId": "dev-d37c1f87"
+      "deviceId": "dev-d37c1f87",
+      "effort": null
     },
     {
       "id": "63030dfe-42e0-4633-bde8-fc9048349f90",
@@ -270,12 +230,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 12,
       "createdAt": "2026-12-04T10:30:05.822Z",
       "updatedAt": "2026-12-04T10:30:05.822Z",
@@ -285,7 +241,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": null
     },
     {
       "id": "6c140961-282d-4c62-8295-73a5fe8602db",
@@ -298,12 +255,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 15,
       "createdAt": "2026-12-04T10:18:36.474Z",
       "updatedAt": "2026-12-06T04:20:06.821Z",
@@ -313,7 +266,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 2,
-      "deviceId": "dev-fda62bb3"
+      "deviceId": "dev-fda62bb3",
+      "effort": null
     },
     {
       "id": "74434e21-c6b4-4569-a3d3-e1e669d4f59c",
@@ -326,12 +280,8 @@
         "date": "2026-12-08",
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 7,
       "createdAt": "2026-12-04T03:40:40.503Z",
       "updatedAt": "2026-12-06T15:57:30.543Z",
@@ -341,7 +291,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-06T04:16:03.590Z",
       "revision": 14,
-      "deviceId": "dev-8c4c6bd2"
+      "deviceId": "dev-8c4c6bd2",
+      "effort": null
     },
     {
       "id": "744bae6a-0a54-4085-84be-b8a45245f68a",
@@ -350,16 +301,12 @@
       "important": true,
       "status": "todo",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-07T07:00:00.000Z"
+        "type": "date",
+        "date": "2026-12-07",
+        "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 16,
       "createdAt": "2026-12-04T03:40:40.504Z",
       "updatedAt": "2026-12-07T10:08:15.193Z",
@@ -369,7 +316,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-07T10:08:15.192Z",
       "revision": 17,
-      "deviceId": "dev-d37c1f87"
+      "deviceId": "dev-d37c1f87",
+      "effort": null
     },
     {
       "id": "7ae56121-02b3-41d3-bf39-cfdc27565cf4",
@@ -382,12 +330,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 9,
       "createdAt": "2026-12-04T10:18:53.003Z",
       "updatedAt": "2026-12-04T10:18:53.003Z",
@@ -397,7 +341,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": null
     },
     {
       "id": "8bb2bb33-8060-404f-9f83-77b08e2a46a6",
@@ -410,12 +355,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 14,
       "createdAt": "2026-12-04T10:18:28.003Z",
       "updatedAt": "2026-12-04T10:18:28.003Z",
@@ -425,7 +366,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": null
     },
     {
       "id": "99c5959c-2648-48fb-be67-117570056349",
@@ -438,12 +380,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "Tranh thủ đọc 30 phút mỗi buổi tối.",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 8,
       "createdAt": "2026-12-04T03:40:40.504Z",
       "updatedAt": "2026-12-06T04:17:25.961Z",
@@ -453,7 +391,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 4,
-      "deviceId": "dev-fda62bb3"
+      "deviceId": "dev-fda62bb3",
+      "effort": null
     },
     {
       "id": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
@@ -462,16 +401,12 @@
       "important": true,
       "status": "todo",
       "deadline": {
-        "type": "datetime",
-        "date": null,
-        "datetime": "2026-12-07T07:00:00.000Z"
+        "type": "date",
+        "date": "2026-12-07",
+        "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "Cần rà soát lại điều khoản thanh toán đợt 2 trước khi gửi email.",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
       "updatedAt": "2026-12-07T10:08:45.186Z",
@@ -481,7 +416,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-07T10:08:45.185Z",
       "revision": 15,
-      "deviceId": "dev-d37c1f87"
+      "deviceId": "dev-d37c1f87",
+      "effort": null
     },
     {
       "id": "c1b0bf11-a4e0-4c0d-906d-d7eaf4cebb65",
@@ -494,12 +430,8 @@
         "date": "2026-12-13",
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 18,
       "createdAt": "2026-12-04T04:08:58.891Z",
       "updatedAt": "2026-12-06T15:59:40.897Z",
@@ -509,7 +441,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 21,
-      "deviceId": "dev-8c4c6bd2"
+      "deviceId": "dev-8c4c6bd2",
+      "effort": null
     },
     {
       "id": "c71cb293-fd11-490c-8b28-07b5d63edbc1",
@@ -522,12 +455,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 10,
       "createdAt": "2026-12-04T10:19:08.975Z",
       "updatedAt": "2026-12-06T04:20:04.955Z",
@@ -537,7 +466,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 3,
-      "deviceId": "dev-fda62bb3"
+      "deviceId": "dev-fda62bb3",
+      "effort": null
     },
     {
       "id": "d510e82d-d5ab-4045-8658-dbc6f3ee26d6",
@@ -550,12 +480,8 @@
         "date": "2026-12-07",
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 0,
       "createdAt": "2026-12-06T14:07:12.225Z",
       "updatedAt": "2026-12-07T10:29:45.182Z",
@@ -565,7 +491,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-07T10:29:45.181Z",
       "revision": 3,
-      "deviceId": "dev-d37c1f87"
+      "deviceId": "dev-d37c1f87",
+      "effort": null
     },
     {
       "id": "ebc34820-6603-4003-b336-1b228c88d09e",
@@ -578,12 +505,8 @@
         "date": "2026-12-06",
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 0,
       "createdAt": "2026-12-06T04:19:20.678Z",
       "updatedAt": "2026-12-06T14:09:16.596Z",
@@ -593,7 +516,8 @@
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-06T04:19:33.580Z",
       "revision": 4,
-      "deviceId": "dev-cc1629ba"
+      "deviceId": "dev-cc1629ba",
+      "effort": null
     },
     {
       "id": "f04fdca5-8c6c-4dd3-8040-dba0f36d4e46",
@@ -606,12 +530,8 @@
         "date": null,
         "datetime": null
       },
-      "durationMinutes": null,
-      "assignee": "",
       "note": "",
-      "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
       "manualOrder": 11,
       "createdAt": "2026-12-04T10:20:00.648Z",
       "updatedAt": "2026-12-04T10:20:00.648Z",
@@ -621,57 +541,42 @@
       "snoozedUntil": null,
       "lastRemindedAt": null,
       "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": null
     }
   ],
   "reminderLogs": [
     {
-      "id": "c6038301-412f-4e49-938f-26480c995d0a",
-      "taskId": "d510e82d-d5ab-4045-8658-dbc6f3ee26d6",
-      "title": "sfdsdf",
-      "reason": "Hôm nay",
-      "at": "2026-12-07T10:29:45.185Z",
-      "read": false
-    },
-    {
-      "id": "4da1d100-1fe2-4964-8a59-6138ea3b1a7e",
-      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
-      "title": "BHTN",
-      "reason": "Quá hạn",
-      "at": "2026-12-07T10:08:45.190Z",
-      "read": false
-    },
-    {
-      "id": "67cc6d0f-46ce-4c19-b31d-43714b0b47b6",
-      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
-      "title": "Lên kế hoạch tuần sau",
-      "reason": "Quá hạn",
-      "at": "2026-12-07T10:08:15.198Z",
-      "read": false
-    },
-    {
-      "id": "e8f74ff9-968b-44b0-a74e-4437b9a1c38f",
-      "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
-      "title": "Tôm app KHTN",
-      "reason": "Sắp đến hạn",
-      "at": "2026-12-07T10:07:45.186Z",
-      "read": false
-    },
-    {
-      "id": "e991e8f6-fe46-418f-b05a-15e88226b9eb",
+      "id": "023a8757-1292-45d1-bd9a-2a1e14264647",
       "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
       "title": "Tôm học app tiếng Anh",
       "reason": "Sắp đến hạn",
-      "at": "2026-12-07T10:07:15.187Z",
+      "at": "2026-12-07T10:50:19.551Z",
       "read": false
     },
     {
-      "id": "b6569551-46ff-4d67-828f-717ca8974b84",
+      "id": "cdb790a1-fc52-4698-bbca-9a08400ef51d",
+      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
+      "title": "BHTN",
+      "reason": "Quá hạn",
+      "at": "2026-12-07T05:21:46.286Z",
+      "read": true
+    },
+    {
+      "id": "051f0d58-b793-4941-afeb-44fef2491fe7",
+      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
+      "title": "Lên kế hoạch tuần sau",
+      "reason": "Quá hạn",
+      "at": "2026-12-07T05:21:16.285Z",
+      "read": true
+    },
+    {
+      "id": "5ee2f807-40d8-4160-85b9-97210ff64e07",
       "taskId": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
       "reason": "Hôm nay",
-      "at": "2026-12-07T10:06:45.251Z",
-      "read": false
+      "at": "2026-12-07T05:20:46.341Z",
+      "read": true
     }
   ]
 }
