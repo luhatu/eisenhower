@@ -99,33 +99,56 @@
     }
   
     body{user-select:text} #app{height:100dvh} body{height:100dvh}
-    .task-row{user-select:none;height:auto!important;min-height:28px;padding-top:1px;padding-bottom:1px}
-    .task-row + .task-row{margin-top:-2px!important}
-    .task-row [data-edit-task]{font-size:13px}
-    
+    html:not(.dark) .text-slate-400{color:#64748b}
+    :focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+    body{-webkit-text-size-adjust:100%} #app{padding-bottom:env(safe-area-inset-bottom)}
+
+    /* ---- Task row: sửa trực tiếp tại từng dòng ---- */
+    .task-row{user-select:none;display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;min-height:30px;padding:3px 6px}
+    .task-row + .task-row{margin-top:4px}
+    .row-main{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 150px}
+    .row-title{font-size:13px;font-weight:500;line-height:1.3;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:text}
+    .row-title-input{flex:1;min-width:0;height:24px;padding:0 6px;border-radius:6px;border:1px solid #3b82f6;background:#fff;color:#0f172a;font-size:13px;user-select:text;-webkit-user-select:text}
+    .dark .row-title-input{background:#0f172a;color:#f1f5f9}
+    .row-chips{display:flex;align-items:center;gap:4px;flex-shrink:0}
+    .row-note{flex:1 1 100%;height:26px;padding:0 8px;border-radius:6px;border:1px solid #e2e8f0;background:#f8fafc;font-size:12px;user-select:text;-webkit-user-select:text}
+    .dark .row-note{background:#0f172a;border-color:#334155;color:#e2e8f0}
+    .chip{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 8px;border-radius:6px;font-size:11px;white-space:nowrap;border:0;cursor:pointer}
+    .chip-wrap{position:relative;display:inline-flex}
+    .chip-overlay{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+    .date-hidden{position:absolute;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+    .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;border:0;background:transparent;color:#94a3b8;cursor:pointer;flex-shrink:0}
+    .icon-btn:hover{background:#f1f5f9;color:#334155}
+    .dark .icon-btn:hover{background:#1e293b;color:#e2e8f0}
+    .icon-btn.has-note{color:#2563eb}
+    .icon-btn.trash:hover{background:#ffe4e6;color:#e11d48}
+    .mobile-q-only{display:none}
+    .task-flash{animation:taskflash 1.6s ease}
+    @keyframes taskflash{0%,60%{box-shadow:0 0 0 3px rgba(59,130,246,.55)}100%{box-shadow:0 0 0 0 rgba(59,130,246,0)}}
+
     .task-row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:9999px;border:1.5px solid #94a3b8;background:#fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat!important;cursor:pointer;flex-shrink:0}
     .task-row input[type=checkbox]:hover{border-color:#16a34a;background-color:#dcfce7!important;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='%2316a34a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important}
     .task-row input[type=checkbox]:checked{border-color:#16a34a;background-color:#16a34a!important;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")!important}
     .dark .task-row input[type=checkbox]:not(:checked):not(:hover){background-color:#0f172a!important;border-color:#64748b}
-    .task-row [data-trash-task]{width:22px;height:22px;font-size:16px}
-    .task-row span.bg-rose-600{display:none}
-    html:not(.dark) .text-slate-400{color:#64748b}
-    :focus-visible{outline:2px solid #3b82f6;outline-offset:2px}
-    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  
-    body{-webkit-text-size-adjust:100%} #app{padding-bottom:env(safe-area-inset-bottom)}
-    .mobile-only{display:none}
-    @media (max-width:640px),(hover:none){.mobile-only{display:block}}
+
+    @media (max-width:640px),(hover:none){.mobile-q-only{display:inline-flex}}
     @media (max-width:640px){
       header{height:auto!important;flex-wrap:wrap;row-gap:4px;padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important;padding-bottom:4px!important}
       #nav-tabs{width:100%} header>div:last-child{width:100%;justify-content:space-between}
       header .relative.w-44{flex:1;width:auto} #toggle-compact-btn{display:none}
       input,select,textarea{font-size:16px!important}
-      .task-row{min-height:40px!important} .task-row + .task-row{margin-top:2px!important}
-      .task-row [data-trash-task]{width:32px;height:32px} .task-row input[type=checkbox]{width:22px;height:22px}
-      .task-row [data-dur-task]{min-width:32px;min-height:28px}
-      #detail-modal{align-items:flex-end;padding:0}
-      #detail-modal>div{max-width:none;border-radius:16px 16px 0 0;max-height:92dvh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom)}
+      .task-row{padding:6px 8px;gap:6px}
+      .task-row + .task-row{margin-top:6px}
+      .row-main{flex:1 1 100%}
+      .row-title{white-space:normal;overflow:visible;font-size:15px;line-height:1.35;word-break:break-word}
+      .row-title-input{height:34px;font-size:16px!important}
+      .row-chips{flex:1 1 100%;flex-wrap:wrap;gap:6px;padding-left:24px}
+      .row-chips .icon-btn:first-of-type{margin-left:auto}
+      .chip{height:30px;padding:0 12px;font-size:13px}
+      .icon-btn{width:32px;height:32px}
+      .task-row input[type=checkbox]{width:22px;height:22px}
+      .row-note{height:34px}
     }
   </style>
 </head>
@@ -238,153 +261,6 @@
     </main>
   </div>
 
-  <!-- Compact Task Detail Modal -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-[1px] flex items-center justify-center p-3">
-    <div class="w-full max-w-md rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-      <div class="px-3.5 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chi tiết công việc</span>
-        <button id="close-detail-btn" class="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form id="detail-form" class="p-3.5 space-y-2.5 text-xs">
-        <input type="hidden" id="edit-task-id" />
-
-        <!-- Title -->
-        <div>
-          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Tên công việc</label>
-          <input
-            id="edit-title"
-            type="text"
-            required
-            class="w-full h-8 px-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium focus:outline-none focus:ring-1 focus:ring-blue-500"
-          />
-        </div>
-
-        <div class="mobile-only">
-          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nhóm</label>
-          <select id="edit-quadrant" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-            <option value="11">1 · Gấp &amp; Quan trọng</option><option value="01">2 · Quan trọng, không gấp</option>
-            <option value="10">3 · Gấp, không quan trọng</option><option value="00">4 · Không gấp, không quan trọng</option>
-          </select>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Ngày (để trống = chưa xác định)</label>
-            <input id="edit-deadline-date" type="date" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Giờ (tùy chọn)</label>
-            <input id="edit-deadline-time" type="time" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-          </div>
-        </div>
-        <div class="hidden">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Loại thời hạn</label>
-            <select id="edit-deadline-type" class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-              <option value="flexible">Linh hoạt</option>
-              <option value="undetermined">Chưa xác định</option>
-              <option value="date">Ngày cụ thể</option>
-              <option value="datetime">Ngày &amp; giờ cụ thể</option>
-            </select>
-          </div>
-          <div id="edit-deadline-input-wrap">
-            <label id="edit-deadline-label" class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Ngày / Giờ</label>
-            <input id="edit-deadline-date-old" type="date" class="hidden" />
-            <input id="edit-deadline-datetime" type="datetime-local" class="hidden w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-          </div>
-        </div>
-
-        <!-- Compact 2-Column Row 1: Duration + Status/Assignee -->
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Thời lượng dự kiến</label>
-            <div class="flex gap-1">
-              <select id="edit-duration-preset" class="flex-1 h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <option value="">Không đặt</option>
-                <option value="15">15 phút</option>
-                <option value="30">30 phút</option>
-                <option value="60">1 giờ</option>
-                <option value="120">2 giờ</option>
-                <option value="custom">Tùy chỉnh (phút)</option>
-              </select>
-              <input
-                id="edit-duration-custom"
-                type="number"
-                min="1"
-                max="1440"
-                placeholder="Phút"
-                class="hidden w-16 h-8 px-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Trạng thái &amp; Người nhận</label>
-            <div class="flex gap-1">
-              <select id="edit-status" class="w-1/2 h-8 px-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <option value="todo">Chưa làm</option>
-                <option value="doing">Đang làm</option>
-                <option value="waiting">Đang chờ</option>
-                <option value="paused">Tạm hoãn</option>
-                <option value="done">Hoàn thành</option>
-              </select>
-              <input
-                id="edit-assignee"
-                type="text"
-                placeholder="@Người nhận"
-                class="w-1/2 h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
-              />
-            </div>
-          </div>
-        </div>
-
-        <!-- Compact 2-Column Row 2: Early Reminder + Note -->
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nhắc sớm (phút)</label>
-            <input
-              id="edit-reminder-offsets"
-              type="text"
-              placeholder="vd: 15, 60 (trống = mặc định)"
-              class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
-            />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Ghi chú</label>
-            <input
-              id="edit-note"
-              type="text"
-              placeholder="Ghi chú ngắn..."
-              class="w-full h-8 px-2 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"
-            />
-          </div>
-        </div>
-
-        <!-- Footer Actions -->
-        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="detail-archive-btn" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">
-              Lưu trữ
-            </button>
-            <button type="button" id="detail-trash-btn" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900/60 text-rose-600 dark:text-rose-400 font-medium">
-              Xóa vào rác
-            </button>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button type="button" id="cancel-detail-btn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 font-medium">
-              Hủy
-            </button>
-            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">
-              Lưu
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <!-- Reminder Drawer / Modal -->
   <div id="reminder-modal" class="hidden fixed inset-0 z-40 bg-slate-950/40 flex items-start justify-end p-2 pt-12">
     <div class="w-full max-w-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
@@ -479,19 +355,15 @@
         viewMode: 'matrix', // 'matrix' | 'priority'
         activeTab: 'matrix', // 'matrix' | 'calendar' | 'completed' | 'archive_trash' | 'settings'
         calendarMode: 'week', // 'today' | 'week' | 'month'
-        calendarAnchorDate: null, // ISO date string YYYY-MM-DD
-        matrixSplitX: 50, // Left column % (20..80)
-        matrixSplitY: 50, // Top row % (20..80)
+        calendarAnchorDate: null,
+        matrixSplitX: 50,
+        matrixSplitY: 50,
         maxVisiblePerQuadrant: 5,
         defaultUrgent: false,
         defaultImportant: false,
         notificationsEnabled: true,
-        quietStart: '22:00',
-        quietEnd: '07:00',
         maxDailyNotifications: 12,
-        defaultEarlyMinutes: 60,
-        defaultDateOnlyHour: '09:00',
-        overdueRepeatHours: 4,
+        defaultDateOnlyHour: '09:00', // giờ nhắc trong ngày (nhắc theo NGÀY, không theo giờ của việc)
       };
 
       let db = null;
@@ -505,6 +377,7 @@
         inlineAddQuadrant: null,
         inlineAddError: '',
         dragState: null,
+        openNotes: {},
       };
 
       // --- Date & Time Helpers ---
@@ -543,98 +416,59 @@
         return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
       }
 
-      function formatDuration(mins) {
-        const m = Number(mins);
-        if (!m || m <= 0) return '';
-        if (m < 60) return `${m}p`;
-        const h = Math.floor(m / 60);
-        const rem = m % 60;
-        return rem === 0 ? `${h}h` : `${h}h${rem}p`;
+      const EFFORTS = [
+        { key: 'quick', label: 'Nhanh' },
+        { key: 'medium', label: 'Vừa' },
+        { key: 'long', label: 'Lâu' },
+      ];
+      function effortLabel(k) {
+        const e = EFFORTS.find((x) => x.key === k);
+        return e ? e.label : '';
+      }
+      function effortFromMinutes(m) {
+        m = Number(m);
+        if (!m || m <= 0) return null;
+        if (m <= 15) return 'quick';
+        if (m <= 60) return 'medium';
+        return 'long';
       }
 
-      // Deadline rules:
-      // - date-only ('date'): overdue only AFTER the day ends (i.e. todayYmd > deadlineDate)
-      // - datetime ('datetime'): overdue right after exact timestamp
+      // Hạn chỉ theo NGÀY: quá hạn khi hôm nay > ngày hạn.
       function isTaskOverdue(task, nowMs = Date.now()) {
-        if (!task || task.status === 'done' || task.status === 'archived' || task.status === 'trashed') return false;
+        if (!task || ['done', 'archived', 'trashed'].includes(task.status)) return false;
         const dl = task.deadline;
-        if (!dl || !dl.type) return false;
-        const todayStr = toLocalDateStr(new Date(nowMs));
-        if (dl.type === 'date') {
-          if (!dl.date) return false;
-          return todayStr > dl.date;
-        }
-        if (dl.type === 'datetime') {
-          if (!dl.datetime) return false;
-          const targetMs = new Date(dl.datetime).getTime();
-          return !Number.isNaN(targetMs) && nowMs > targetMs;
-        }
-        return false;
+        if (!dl || dl.type !== 'date' || !dl.date) return false;
+        return toLocalDateStr(new Date(nowMs)) > dl.date;
       }
 
       function getDeadlineDateYmd(task) {
-        const dl = task.deadline;
-        if (!dl) return null;
-        if (dl.type === 'date') return dl.date || null;
-        if (dl.type === 'datetime' && dl.datetime) {
-          const d = new Date(dl.datetime);
-          if (!Number.isNaN(d.getTime())) return toLocalDateStr(d);
-        }
-        return null;
+        const dl = task && task.deadline;
+        return dl && dl.type === 'date' && dl.date ? dl.date : null;
       }
 
       function getDeadlineGroup(task, nowMs = Date.now()) {
-        const dl = task.deadline;
-        if (!dl || dl.type === 'flexible') return 'flexible';
-        if (dl.type === 'undetermined') return 'undetermined';
+        const ymd = getDeadlineDateYmd(task);
+        if (!ymd) return 'undetermined';
         if (isTaskOverdue(task, nowMs)) return 'overdue';
-
-        const dlYmd = getDeadlineDateYmd(task);
-        if (!dlYmd) return 'undetermined';
-
         const todayYmd = toLocalDateStr(new Date(nowMs));
         const tomorrowYmd = addDaysYmd(todayYmd, 1);
         const day7Ymd = addDaysYmd(todayYmd, 7);
-
-        if (dlYmd === todayYmd) return 'today';
-        if (dlYmd === tomorrowYmd) return 'tomorrow';
-        if (dlYmd > tomorrowYmd && dlYmd <= day7Ymd) return 'next7';
+        if (ymd === todayYmd) return 'today';
+        if (ymd === tomorrowYmd) return 'tomorrow';
+        if (ymd > tomorrowYmd && ymd <= day7Ymd) return 'next7';
         return 'later';
       }
 
       function formatDeadlineBadge(task, nowMs = Date.now()) {
-        const dl = task.deadline;
-        if (!dl || dl.type === 'flexible') {
-          return { text: 'Chưa rõ hạn', tone: 'undetermined' };
-        }
-        if (dl.type === 'undetermined') {
-          return { text: 'Chưa rõ hạn', tone: 'undetermined' };
-        }
+        const ymd = getDeadlineDateYmd(task);
+        if (!ymd) return { text: 'Chưa rõ hạn', tone: 'undetermined' };
         const overdue = isTaskOverdue(task, nowMs);
         const todayYmd = toLocalDateStr(new Date(nowMs));
         const tomorrowYmd = addDaysYmd(todayYmd, 1);
-
-        if (dl.type === 'date') {
-          const ymd = dl.date;
-          let label = formatShortDate(ymd);
-          if (ymd === todayYmd) label = 'Hôm nay';
-          else if (ymd === tomorrowYmd) label = 'Ngày mai';
-          return { text: overdue ? `Quá hạn · ${label}` : label, tone: overdue ? 'overdue' : (ymd === todayYmd ? 'today' : 'normal') };
-        }
-
-        if (dl.type === 'datetime' && dl.datetime) {
-          const d = new Date(dl.datetime);
-          if (Number.isNaN(d.getTime())) return { text: 'Chưa rõ hạn', tone: 'undetermined' };
-          const ymd = toLocalDateStr(d);
-          const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-          let prefix = formatShortDate(ymd);
-          if (ymd === todayYmd) prefix = 'Hôm nay';
-          else if (ymd === tomorrowYmd) prefix = 'Ngày mai';
-          const text = `${overdue ? 'Quá hạn · ' : ''}${prefix} ${hm}`;
-          return { text, tone: overdue ? 'overdue' : (ymd === todayYmd ? 'today' : 'normal') };
-        }
-
-        return { text: 'Chưa rõ hạn', tone: 'undetermined' };
+        let label = formatShortDate(ymd);
+        if (ymd === todayYmd) label = 'Hôm nay';
+        else if (ymd === tomorrowYmd) label = 'Ngày mai';
+        return { text: overdue ? `Quá hạn · ${label}` : label, tone: overdue ? 'overdue' : (ymd === todayYmd ? 'today' : 'normal') };
       }
 
       function getQuadrantId(task) {
@@ -658,243 +492,118 @@
         }
       }
 
-      // --- Quick Syntax Parser (No 5p or 45p) ---
+      // --- Quick Syntax Parser ---
+      // !g gấp · !qt quan trọng · #hn hôm nay · #mn ngày mai · #tuan +7 ngày · #dd/mm(/yyyy) · #cxd chưa rõ hạn
+      // ~n nhanh · ~v vừa · ~l lâu · *ngay/*tuan/*thang lặp lại. Người nhận: ghi thẳng vào tên việc.
       function parseQuickInput(rawText, baseQuadrant, settings) {
         const original = rawText.trim();
-        if (!original) {
-          return { ok: false, error: 'Vui lòng nhập tên công việc.' };
-        }
+        if (!original) return { ok: false, error: 'Vui lòng nhập tên công việc.' };
 
         const tokens = original.split(/\s+/);
         let urgent = baseQuadrant ? baseQuadrant.urgent : Boolean(settings.defaultUrgent);
         let important = baseQuadrant ? baseQuadrant.important : Boolean(settings.defaultImportant);
-        let deadline = baseQuadrant && baseQuadrant.id === 'q2'
-          ? { type: 'undetermined', date: null, datetime: null }
-          : { type: 'undetermined', date: null, datetime: null };
-        let durationMinutes = null;
-        let assignee = '';
+        let deadline = { type: 'undetermined', date: null, datetime: null };
+        let effort = null;
         let repeat = null;
         const titleParts = [];
         const invalidTokens = [];
-
         const now = new Date();
         const todayYmd = toLocalDateStr(now);
+        const effortMap = { '~n': 'quick', '~nhanh': 'quick', '~v': 'medium', '~vua': 'medium', '~vừa': 'medium', '~l': 'long', '~lau': 'long', '~lâu': 'long' };
+        const repMap = { '*ngay': 'daily', '*tuan': 'weekly', '*thang': 'monthly' };
 
         for (const tok of tokens) {
           const lower = tok.toLowerCase();
+          if (lower === '!g') { urgent = true; continue; }
+          if (lower === '!qt') { important = true; continue; }
+          if (lower === '#hn') { deadline = { type: 'date', date: todayYmd, datetime: null }; continue; }
+          if (lower === '#mn') { deadline = { type: 'date', date: addDaysYmd(todayYmd, 1), datetime: null }; continue; }
+          if (lower === '#tuan') { deadline = { type: 'date', date: addDaysYmd(todayYmd, 7), datetime: null }; continue; }
+          if (lower === '#lh' || lower === '#cxd') { deadline = { type: 'undetermined', date: null, datetime: null }; continue; }
 
-          if (lower === '!g') {
-            urgent = true;
-            continue;
-          }
-          if (lower === '!qt') {
-            important = true;
-            continue;
-          }
-          if (lower === '#hn') {
-            deadline = { type: 'date', date: todayYmd, datetime: null };
-            continue;
-          }
-          if (lower === '#mn') {
-            deadline = { type: 'date', date: addDaysYmd(todayYmd, 1), datetime: null };
-            continue;
-          }
-          if (lower === '#tuan') {
-            deadline = { type: 'date', date: addDaysYmd(todayYmd, 7), datetime: null };
-            continue;
-          }
-          if (lower === '#lh') {
-            deadline = { type: 'undetermined', date: null, datetime: null };
-            continue;
-          }
-          if (lower === '#cxd') {
-            deadline = { type: 'undetermined', date: null, datetime: null };
-            continue;
-          }
-
-          // #dd/mm or #dd/mm/yyyy
           const dateMatch = tok.match(/^#(\d{1,2})\/(\d{1,2})(?:\/(\d{4}))?$/);
           if (dateMatch) {
             const day = Number(dateMatch[1]);
             const month = Number(dateMatch[2]);
             let year = dateMatch[3] ? Number(dateMatch[3]) : now.getFullYear();
-            const testCandidate = new Date(year, month - 1, day);
-            if (
-              testCandidate.getFullYear() !== year ||
-              testCandidate.getMonth() !== month - 1 ||
-              testCandidate.getDate() !== day
-            ) {
-              invalidTokens.push(tok);
-              continue;
-            }
-            if (!dateMatch[3]) {
-              const candYmd = toLocalDateStr(testCandidate);
-              if (candYmd < todayYmd) {
-                year += 1;
-              }
-            }
-            const finalYmd = `${year}-${pad2(month)}-${pad2(day)}`;
-            deadline = { type: 'date', date: finalYmd, datetime: null };
+            const cand = new Date(year, month - 1, day);
+            if (cand.getFullYear() !== year || cand.getMonth() !== month - 1 || cand.getDate() !== day) { invalidTokens.push(tok); continue; }
+            if (!dateMatch[3] && toLocalDateStr(cand) < todayYmd) year += 1;
+            deadline = { type: 'date', date: `${year}-${pad2(month)}-${pad2(day)}`, datetime: null };
             continue;
           }
 
-          // ~15p, ~30p, ~60p, ~120p, ~1h, ~2h, ~1.5h
-          const durMinMatch = lower.match(/^~(\d+)p$/);
-          const durHourMatch = lower.match(/^~(\d+(?:\.\d+)?)h$/);
-          if (durMinMatch) {
-            const mins = Number(durMinMatch[1]);
-            if (mins > 0 && mins <= 1440) {
-              durationMinutes = mins;
-              continue;
-            }
-            invalidTokens.push(tok);
-            continue;
-          }
-          if (durHourMatch) {
-            const hrs = Number(durHourMatch[1]);
-            const mins = Math.round(hrs * 60);
-            if (hrs > 0 && mins <= 1440) {
-              durationMinutes = mins;
-              continue;
-            }
-            invalidTokens.push(tok);
-            continue;
-          }
-
-          const repMap = { '*ngay': 'daily', '*tuan': 'weekly', '*thang': 'monthly' };
+          if (effortMap[lower]) { effort = effortMap[lower]; continue; }
+          const minM = lower.match(/^~(\d+)p$/);
+          const hrM = lower.match(/^~(\d+(?:\.\d+)?)h$/);
+          if (minM) { effort = effortFromMinutes(Number(minM[1])); continue; }
+          if (hrM) { effort = effortFromMinutes(Math.round(Number(hrM[1]) * 60)); continue; }
           if (repMap[lower]) { repeat = repMap[lower]; continue; }
 
-          // @Assignee
-          if (tok.startsWith('@') && tok.length > 1) {
-            assignee = tok.slice(1);
-            continue;
-          }
-
-          // Catch malformed syntax tokens starting with !, #, ~, @
-          if (/^[!#~@]/.test(tok)) {
-            invalidTokens.push(tok);
-            continue;
-          }
-
+          if (/^[!#~]/.test(tok)) { invalidTokens.push(tok); continue; }
           titleParts.push(tok);
         }
 
         if (invalidTokens.length > 0) {
-          return {
-            ok: false,
-            error: `Ký hiệu chưa hợp lệ: ${invalidTokens.join(', ')} (giữ nguyên nội dung để bạn sửa).`,
-          };
+          return { ok: false, error: `Ký hiệu chưa hợp lệ: ${invalidTokens.join(', ')} (giữ nguyên nội dung để bạn sửa).` };
         }
-
         const title = titleParts.join(' ').trim();
-        if (!title) {
-          return { ok: false, error: 'Thiếu tên công việc.' };
-        }
-
-        return {
-          ok: true,
-          taskData: {
-            title,
-            urgent,
-            important,
-            deadline,
-            durationMinutes,
-            assignee,
-            repeat,
-          },
-        };
+        if (!title) return { ok: false, error: 'Thiếu tên công việc.' };
+        return { ok: true, taskData: { title, urgent, important, deadline, effort, repeat } };
       }
 
-      
       // --- Normalize Legacy & Current JSON Schema ---
-      function parseLegacyReminderTokens(arr) {
-        if (!Array.isArray(arr)) return [];
-        const mins = [];
-        for (const item of arr) {
-          if (typeof item === 'number' && item > 0) {
-            mins.push(item);
-          } else if (typeof item === 'string') {
-            const s = item.trim().toLowerCase();
-            if (s.endsWith('m')) {
-              const v = parseInt(s, 10);
-              if (v > 0) mins.push(v);
-            } else if (s.endsWith('h')) {
-              const v = parseFloat(s);
-              if (v > 0) mins.push(Math.round(v * 60));
-            } else if (s.endsWith('d')) {
-              const v = parseFloat(s);
-              if (v > 0) mins.push(Math.round(v * 1440));
-            } else {
-              const v = Number(s);
-              if (v > 0) mins.push(v);
-            }
-          }
-        }
-        return mins;
-      }
-
       function normalizeImportedTask(raw) {
         if (!raw || typeof raw !== 'object') return null;
         const nowIso = new Date().toISOString();
 
-        // Urgent / Important
         const urgent = typeof raw.urgent === 'boolean' ? raw.urgent : Boolean(raw.isUrgent);
         const important = typeof raw.important === 'boolean' ? raw.important : Boolean(raw.isImportant);
 
-        // Deadline
+        // Hạn: chỉ giữ theo ngày. Việc cũ có giờ -> đổi sang ngày (theo giờ địa phương).
         let deadline = { type: 'undetermined', date: null, datetime: null };
-        if (raw.deadline && typeof raw.deadline === 'object') {
-          deadline = {
-            type: raw.deadline.type === 'flexible' ? 'undetermined' : (raw.deadline.type || 'undetermined'),
-            date: raw.deadline.date || null,
-            datetime: raw.deadline.datetime || null,
-          };
-        } else if (raw.deadlineType) {
-          const dt = String(raw.deadlineType);
-          const val = raw.deadlineValue || null;
-          if (dt === 'none_flexible' || dt === 'flexible') {
-            deadline = { type: 'undetermined', date: null, datetime: null };
-          } else if (dt === 'none_undetermined' || dt === 'undetermined') {
-            deadline = { type: 'undetermined', date: null, datetime: null };
-          } else if (dt === 'date') {
-            deadline = { type: 'date', date: val ? String(val).slice(0, 10) : null, datetime: null };
-          } else if (dt === 'datetime') {
-            let isoDt = null;
-            if (val) {
-              const parsed = new Date(val);
-              isoDt = Number.isNaN(parsed.getTime()) ? String(val) : parsed.toISOString();
-            }
-            deadline = { type: 'datetime', date: null, datetime: isoDt };
+        const rd = raw.deadline;
+        if (rd && typeof rd === 'object') {
+          if (rd.type === 'date' && rd.date) {
+            deadline = { type: 'date', date: String(rd.date).slice(0, 10), datetime: null };
+          } else if (rd.type === 'datetime' && rd.datetime) {
+            const d = new Date(rd.datetime);
+            if (!Number.isNaN(d.getTime())) deadline = { type: 'date', date: toLocalDateStr(d), datetime: null };
           }
+        } else if (raw.deadlineType === 'date' && raw.deadlineValue) {
+          deadline = { type: 'date', date: String(raw.deadlineValue).slice(0, 10), datetime: null };
+        } else if (raw.deadlineType === 'datetime' && raw.deadlineValue) {
+          const d = new Date(raw.deadlineValue);
+          if (!Number.isNaN(d.getTime())) deadline = { type: 'date', date: toLocalDateStr(d), datetime: null };
         }
 
-        // Duration
-        const durationMinutes = raw.durationMinutes != null
-          ? Number(raw.durationMinutes) || null
-          : (raw.duration != null ? Number(raw.duration) || null : null);
+        // Thời lượng -> Nhanh / Vừa / Lâu
+        const effort = EFFORTS.some((e) => e.key === raw.effort)
+          ? raw.effort
+          : effortFromMinutes(raw.durationMinutes != null ? raw.durationMinutes : raw.duration);
 
-        // Note & Reminders
+        // Người nhận cũ -> gộp vào tên việc nếu chưa có
+        let title = String(raw.title || 'Không tiêu đề');
+        const asg = String(raw.assignee || '').trim();
+        if (asg && !title.toLowerCase().includes(asg.toLowerCase())) title = `${title} (${asg})`;
+
         const note = raw.note != null ? String(raw.note) : (raw.notes != null ? String(raw.notes) : '');
-        const reminderOffsets = Array.isArray(raw.reminderOffsets)
-          ? raw.reminderOffsets
-          : parseLegacyReminderTokens(raw.reminders);
+        const status = ['done', 'archived', 'trashed'].includes(raw.status) ? raw.status : 'todo';
 
         const _c = { ...raw };
-        ['isUrgent','isImportant','deadlineType','deadlineValue','duration','notes','reminders','notifiedKeys','fieldUpdatedAt','isDemo'].forEach((k) => delete _c[k]);
+        ['isUrgent', 'isImportant', 'deadlineType', 'deadlineValue', 'duration', 'durationMinutes', 'notes', 'reminders',
+          'reminderOffsets', 'reminded', 'assignee', 'notifiedKeys', 'fieldUpdatedAt', 'isDemo'].forEach((k) => delete _c[k]);
         return {
           ..._c,
           id: /^[\w-]{1,64}$/.test(String(raw.id || '')) ? String(raw.id) : generateId(),
           repeat: ['daily', 'weekly', 'monthly'].includes(raw.repeat) ? raw.repeat : null,
-          reminded: Array.isArray(raw.reminded) ? raw.reminded : [],
-          title: String(raw.title || 'Không tiêu đề'),
+          title,
           urgent,
           important,
-          status: raw.status || 'todo',
+          status,
           deadline,
-          durationMinutes,
-          assignee: String(raw.assignee || ''),
+          effort,
           note,
-          reminderOffsets,
           manualOrder: Number(raw.manualOrder) || 0,
           createdAt: raw.createdAt || nowIso,
           updatedAt: raw.updatedAt || nowIso,
@@ -911,19 +620,12 @@
       function normalizeImportedSettings(rawSettings) {
         if (!rawSettings || typeof rawSettings !== 'object') return {};
         const mapped = { ...rawSettings };
-        if (rawSettings.windowMode && typeof rawSettings.compact !== 'boolean') {
-          mapped.compact = rawSettings.windowMode === 'compact';
-        }
-        if (rawSettings.compactCardLimit != null && rawSettings.maxVisiblePerQuadrant == null) {
-          mapped.maxVisiblePerQuadrant = Number(rawSettings.compactCardLimit) || 5;
-        }
-        if (typeof rawSettings.notifEnabled === 'boolean' && typeof rawSettings.notificationsEnabled !== 'boolean') {
-          mapped.notificationsEnabled = rawSettings.notifEnabled;
-        }
-        if (rawSettings.maxDailyNotif != null && rawSettings.maxDailyNotifications == null) {
-          mapped.maxDailyNotifications = Number(rawSettings.maxDailyNotif) || 12;
-        }
-        ['windowMode','compactCardLimit','notifEnabled','maxDailyNotif','deviceId','activeTab'].forEach((k) => delete mapped[k]);
+        if (rawSettings.windowMode && typeof rawSettings.compact !== 'boolean') mapped.compact = rawSettings.windowMode === 'compact';
+        if (rawSettings.compactCardLimit != null && rawSettings.maxVisiblePerQuadrant == null) mapped.maxVisiblePerQuadrant = Number(rawSettings.compactCardLimit) || 5;
+        if (typeof rawSettings.notifEnabled === 'boolean' && typeof rawSettings.notificationsEnabled !== 'boolean') mapped.notificationsEnabled = rawSettings.notifEnabled;
+        if (rawSettings.maxDailyNotif != null && rawSettings.maxDailyNotifications == null) mapped.maxDailyNotifications = Number(rawSettings.maxDailyNotif) || 12;
+        ['windowMode', 'compactCardLimit', 'notifEnabled', 'maxDailyNotif', 'deviceId', 'activeTab',
+          'defaultEarlyMinutes', 'quietStart', 'quietEnd', 'overdueRepeatHours'].forEach((k) => delete mapped[k]);
         return mapped;
       }
 
@@ -1033,168 +735,22 @@
       }
 
       function createSampleTasks() {
-        const now = new Date();
-        const nowIso = now.toISOString();
-        const today = toLocalDateStr(now);
-        const yesterday = addDaysYmd(today, -1);
-        const tomorrow = addDaysYmd(today, 1);
-        const in3Days = addDaysYmd(today, 3);
-
+        const nowIso = new Date().toISOString();
+        const today = toLocalDateStr(new Date());
+        const mk = (i, title, urgent, important, date, effort, note = '') => ({
+          id: generateId(), title, urgent, important, status: 'todo',
+          deadline: date ? { type: 'date', date, datetime: null } : { type: 'undetermined', date: null, datetime: null },
+          effort, note, repeat: null, manualOrder: i,
+          createdAt: nowIso, updatedAt: nowIso, completedAt: null, archivedAt: null, deletedAt: null,
+          snoozedUntil: null, lastRemindedAt: null, revision: 1, deviceId: state.deviceId || 'local',
+        });
         return [
-          {
-            id: generateId(),
-            title: 'Chốt phương án kiến trúc bản phát hành',
-            urgent: true,
-            important: true,
-            status: 'doing',
-            deadline: { type: 'date', date: today, datetime: null },
-            durationMinutes: 60,
-            assignee: '',
-            note: 'Rà soát danh sách kiểm thử trước khi đóng gói',
-            reminderOffsets: [60],
-            manualOrder: 0,
-            createdAt: nowIso,
-            updatedAt: nowIso,
-            completedAt: null,
-            archivedAt: null,
-            deletedAt: null,
-            snoozedUntil: null,
-            lastRemindedAt: null,
-            revision: 1,
-            deviceId: state.deviceId || 'local',
-          },
-          {
-            id: generateId(),
-            title: 'Gửi biên bản nghiệm thu cho đối tác',
-            urgent: true,
-            important: true,
-            status: 'todo',
-            deadline: { type: 'date', date: yesterday, datetime: null },
-            durationMinutes: 30,
-            assignee: '',
-            note: '',
-            reminderOffsets: [30],
-            manualOrder: 1,
-            createdAt: nowIso,
-            updatedAt: nowIso,
-            completedAt: null,
-            archivedAt: null,
-            deletedAt: null,
-            snoozedUntil: null,
-            lastRemindedAt: null,
-            revision: 1,
-            deviceId: state.deviceId || 'local',
-          },
-          {
-            id: generateId(),
-            title: 'Đọc tài liệu chuyên sâu về hiệu năng trình duyệt',
-            urgent: false,
-            important: true,
-            status: 'todo',
-            deadline: { type: 'undetermined', date: null, datetime: null },
-            durationMinutes: 120,
-            assignee: '',
-            note: 'Việc linh hoạt ưu tiên dài hạn',
-            reminderOffsets: [],
-            manualOrder: 0,
-            createdAt: nowIso,
-            updatedAt: nowIso,
-            completedAt: null,
-            archivedAt: null,
-            deletedAt: null,
-            snoozedUntil: null,
-            lastRemindedAt: null,
-            revision: 1,
-            deviceId: state.deviceId || 'local',
-          },
-          {
-            id: generateId(),
-            title: 'Chuẩn bị slide chia sẻ nội bộ tuần tới',
-            urgent: false,
-            important: true,
-            status: 'todo',
-            deadline: { type: 'date', date: in3Days, datetime: null },
-            durationMinutes: 60,
-            assignee: '',
-            note: '',
-            reminderOffsets: [60],
-            manualOrder: 0,
-            createdAt: nowIso,
-            updatedAt: nowIso,
-            completedAt: null,
-            archivedAt: null,
-            deletedAt: null,
-            snoozedUntil: null,
-            lastRemindedAt: null,
-            revision: 1,
-            deviceId: state.deviceId || 'local',
-          },
-          {
-            id: generateId(),
-            title: 'Xác nhận lịch họp nhanh đầu giờ',
-            urgent: true,
-            important: false,
-            status: 'waiting',
-            deadline: { type: 'date', date: today, datetime: null },
-            durationMinutes: 15,
-            assignee: 'Minh',
-            note: '',
-            reminderOffsets: [],
-            manualOrder: 0,
-            createdAt: nowIso,
-            updatedAt: nowIso,
-            completedAt: null,
-            archivedAt: null,
-            deletedAt: null,
-            snoozedUntil: null,
-            lastRemindedAt: null,
-            revision: 1,
-            deviceId: state.deviceId || 'local',
-          },
-          {
-            id: generateId(),
-            title: 'Dọn dẹp thư mục tải về trên máy',
-            urgent: false,
-            important: false,
-            status: 'todo',
-            deadline: { type: 'undetermined', date: null, datetime: null },
-            durationMinutes: 15,
-            assignee: '',
-            note: '',
-            reminderOffsets: [],
-            manualOrder: 0,
-            createdAt: nowIso,
-            updatedAt: nowIso,
-            completedAt: null,
-            archivedAt: null,
-            deletedAt: null,
-            snoozedUntil: null,
-            lastRemindedAt: null,
-            revision: 1,
-            deviceId: state.deviceId || 'local',
-          },
-          {
-            id: generateId(),
-            title: 'Cập nhật ghi chú cuộc gọi ngày mai',
-            urgent: false,
-            important: false,
-            status: 'todo',
-            deadline: { type: 'date', date: tomorrow, datetime: null },
-            durationMinutes: 30,
-            assignee: '',
-            note: '',
-            reminderOffsets: [],
-            manualOrder: 0,
-            createdAt: nowIso,
-            updatedAt: nowIso,
-            completedAt: null,
-            archivedAt: null,
-            deletedAt: null,
-            snoozedUntil: null,
-            lastRemindedAt: null,
-            revision: 1,
-            deviceId: state.deviceId || 'local',
-          },
+          mk(0, 'Chốt phương án bản phát hành', true, true, today, 'medium', 'Rà soát danh sách kiểm thử'),
+          mk(1, 'Gửi biên bản nghiệm thu cho đối tác', true, true, addDaysYmd(today, -1), 'quick'),
+          mk(2, 'Đọc tài liệu chuyên sâu', false, true, null, 'long'),
+          mk(3, 'Chuẩn bị slide chia sẻ tuần tới', false, true, addDaysYmd(today, 3), 'medium'),
+          mk(4, 'Xác nhận lịch họp với Minh', true, false, today, 'quick'),
+          mk(5, 'Dọn thư mục tải về', false, false, null, 'quick'),
         ];
       }
 
@@ -1258,11 +814,11 @@
       }
 
       // --- Task Mutations ---
-      async function createTask({ title, urgent, important, deadline, durationMinutes, assignee, note, repeat }) {
+      async function createTask({ title, urgent, important, deadline, effort, note, repeat }) {
         const nowIso = new Date().toISOString();
         const qId = getQuadrantId({ urgent, important });
-        const tempTask = { urgent, important, deadline: deadline || { type: 'undetermined', date: null, datetime: null } };
-        const grp = getDeadlineGroup(tempTask);
+        const dl = deadline || { type: 'undetermined', date: null, datetime: null };
+        const grp = getDeadlineGroup({ urgent, important, deadline: dl, status: 'todo' });
         const sameGroupTasks = state.tasks.filter(
           (t) => !['done', 'archived', 'trashed'].includes(t.status) && getQuadrantId(t) === qId && getDeadlineGroup(t) === grp
         );
@@ -1274,13 +830,10 @@
           urgent: Boolean(urgent),
           important: Boolean(important),
           status: 'todo',
-          deadline: deadline || { type: 'undetermined', date: null, datetime: null },
-          durationMinutes: durationMinutes ? Number(durationMinutes) : null,
-          assignee: (assignee || '').trim(),
+          deadline: dl,
+          effort: effort || null,
           note: (note || '').trim(),
-          reminderOffsets: [],
           repeat: repeat || null,
-          reminded: [],
           manualOrder: maxOrder + 1,
           createdAt: nowIso,
           updatedAt: nowIso,
@@ -1292,7 +845,6 @@
           revision: 1,
           deviceId: state.deviceId,
         };
-
         state.tasks.unshift(task);
         await persistTask(task);
         return task;
@@ -1320,29 +872,29 @@
         const el = e.target.closest ? e.target.closest('[data-dur-task],[data-dl-task]') : null;
         hoverTarget = el ? (el.dataset.durTask ? { kind: 'dur', id: el.dataset.durTask } : { kind: 'dl', id: el.dataset.dlTask }) : null;
       });
+      // Rê chuột lên ô Hạn / Thời lượng rồi bấm ↑ ↓ để đổi nhanh
       document.addEventListener('keydown', async (e) => {
         if (!hoverTarget || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
         if (/INPUT|SELECT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
-        const modal = document.getElementById('detail-modal');
-        if (modal && !modal.classList.contains('hidden')) return;
         const t = state.tasks.find((x) => x.id === hoverTarget.id);
         if (!t) return;
         e.preventDefault();
         const dir = e.key === 'ArrowUp' ? 1 : -1;
         let patch = null;
         if (hoverTarget.kind === 'dur') {
-          const L = [0, 15, 30, 60, 120], cur = Number(t.durationMinutes) || 0;
-          const nx = dir > 0 ? (L.find((v) => v > cur) ?? 0) : ([...L].reverse().find((v) => v < cur) ?? 120);
-          patch = { durationMinutes: nx || null };
+          const L = [null, 'quick', 'medium', 'long'];
+          const i = L.indexOf(t.effort || null);
+          patch = { effort: L[(i + dir + L.length) % L.length] };
         } else {
-          const dl = t.deadline || {}, today = toLocalDateStr(new Date());
-          const ymd = dl.type === 'date' ? dl.date : (dl.type === 'datetime' && dl.datetime ? toLocalDateStr(new Date(dl.datetime)) : null);
-          if (!ymd) { if (dir < 0) return; patch = { deadline: { type: 'date', date: today, datetime: null } }; }
-          else if (dir < 0 && ymd === today) patch = { deadline: { type: 'undetermined', date: null, datetime: null } };
-          else {
-            const nxt = addDaysYmd(ymd, dir);
-            if (dl.type === 'date') patch = { deadline: { type: 'date', date: nxt, datetime: null } };
-            else { const d = new Date(dl.datetime), [y, m, da] = nxt.split('-').map(Number); d.setFullYear(y, m - 1, da); patch = { deadline: { type: 'datetime', date: null, datetime: d.toISOString() } }; }
+          const today = toLocalDateStr(new Date());
+          const ymd = getDeadlineDateYmd(t);
+          if (!ymd) {
+            if (dir < 0) return;
+            patch = { deadline: { type: 'date', date: today, datetime: null } };
+          } else if (dir < 0 && ymd === today) {
+            patch = { deadline: { type: 'undetermined', date: null, datetime: null } };
+          } else {
+            patch = { deadline: { type: 'date', date: addDaysYmd(ymd, dir), datetime: null } };
           }
         }
         await updateTask(t.id, patch);
@@ -1350,16 +902,21 @@
       });
 
       async function spawnNextRepeat(t) {
-        const step = (v) => { const x = new Date(v); if (t.repeat === 'daily') x.setDate(x.getDate() + 1); else if (t.repeat === 'weekly') x.setDate(x.getDate() + 7); else x.setMonth(x.getMonth() + 1); return x; };
-        const dl = { ...t.deadline };
-        let guard = 0;
-        do {
-          if (dl.type === 'date' && dl.date) dl.date = toLocalDateStr(step(parseLocalDate(dl.date)));
-          else if (dl.type === 'datetime' && dl.datetime) dl.datetime = step(dl.datetime).toISOString();
-          else break;
-        } while (isTaskOverdue({ status: 'todo', deadline: dl }) && guard++ < 400);
-        const n = await createTask({ title: t.title, urgent: t.urgent, important: t.important, deadline: dl, durationMinutes: t.durationMinutes, assignee: t.assignee, note: t.note, repeat: t.repeat });
-        if (n) await updateTask(n.id, { reminderOffsets: t.reminderOffsets || [] });
+        const dl = { type: 'undetermined', date: null, datetime: null };
+        const base = getDeadlineDateYmd(t);
+        if (base) {
+          dl.type = 'date';
+          dl.date = base;
+          let guard = 0;
+          do {
+            const d = parseLocalDate(dl.date);
+            if (t.repeat === 'daily') d.setDate(d.getDate() + 1);
+            else if (t.repeat === 'weekly') d.setDate(d.getDate() + 7);
+            else d.setMonth(d.getMonth() + 1);
+            dl.date = toLocalDateStr(d);
+          } while (isTaskOverdue({ status: 'todo', deadline: dl }) && guard++ < 400);
+        }
+        await createTask({ title: t.title, urgent: t.urgent, important: t.important, deadline: dl, effort: t.effort, note: t.note, repeat: t.repeat });
       }
 
       async function toggleCompleteTask(taskId) {
@@ -1435,16 +992,38 @@
         renderAll();
       }
 
-      async function cycleDuration(taskId, e) {
-        if (e) e.stopPropagation();
+      async function cycleEffort(taskId) {
         const t = state.tasks.find((x) => x.id === taskId);
         if (!t) return;
-        const cycle = [null, 15, 30, 60, 120];
-        const cur = t.durationMinutes ? Number(t.durationMinutes) : null;
-        const pos = cycle.indexOf(cur);
-        const nextDur = pos === -1 ? 15 : cycle[(pos + 1) % cycle.length];
-        await updateTask(taskId, { durationMinutes: nextDur });
+        const L = [null, 'quick', 'medium', 'long'];
+        const i = L.indexOf(t.effort || null);
+        await updateTask(taskId, { effort: L[(i + 1) % L.length] });
         renderAll();
+      }
+
+      async function setTaskDate(taskId, ymdOrNull) {
+        await updateTask(taskId, {
+          deadline: ymdOrNull ? { type: 'date', date: ymdOrNull, datetime: null } : { type: 'undetermined', date: null, datetime: null },
+          snoozedUntil: null,
+        });
+        renderAll();
+      }
+
+      // Chuyển tới Ma trận và nháy sáng dòng việc (dùng cho Lịch / Nhắc việc)
+      async function focusTask(taskId) {
+        state.settings.activeTab = 'matrix';
+        state.searchQuery = '';
+        const si = document.getElementById('search-input');
+        if (si) si.value = '';
+        document.getElementById('clear-search-btn')?.classList.add('hidden');
+        await persistMeta();
+        renderAll();
+        const row = document.querySelector(`#view-matrix [data-task-id="${taskId}"]`);
+        if (row) {
+          row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          row.classList.add('task-flash');
+          setTimeout(() => row.classList.remove('task-flash'), 1800);
+        }
       }
 
       // --- Sorting & Filtering ---
@@ -1457,7 +1036,6 @@
         if (!q) return true;
         return (
           (t.title || '').toLowerCase().includes(q) ||
-          (t.assignee || '').toLowerCase().includes(q) ||
           (t.note || '').toLowerCase().includes(q)
         );
       }
@@ -1537,54 +1115,22 @@
         }, opts.duration || 3600);
       }
 
-      function isInQuietHours(nowDate, settings) {
-        if (!settings.quietStart || !settings.quietEnd) return false;
-        const curMins = nowDate.getHours() * 60 + nowDate.getMinutes();
-        const [sh, sm] = settings.quietStart.split(':').map(Number);
-        const [eh, em] = settings.quietEnd.split(':').map(Number);
-        if ([sh, sm, eh, em].some(Number.isNaN)) return false;
-        const startMins = sh * 60 + sm;
-        const endMins = eh * 60 + em;
-        if (startMins === endMins) return false;
-        if (startMins < endMins) {
-          return curMins >= startMins && curMins < endMins;
-        }
-        // Overnight quiet window (e.g., 22:00 -> 07:00)
-        return curMins >= startMins || curMins < endMins;
-      }
-
       function countTodayNotifications() {
         const today = toLocalDateStr(new Date());
         return state.reminderLogs.filter((r) => toLocalDateStr(new Date(r.at)) === today).length;
       }
 
       function pushReminderNotification(task, reasonText) {
-        const now = new Date();
-        const nowIso = now.toISOString();
-        const entry = {
-          id: generateId(),
-          taskId: task.id,
-          title: task.title,
-          reason: reasonText,
-          at: nowIso,
-          read: false,
-        };
-        state.reminderLogs.unshift(entry);
+        const nowIso = new Date().toISOString();
+        state.reminderLogs.unshift({ id: generateId(), taskId: task.id, title: task.title, reason: reasonText, at: nowIso, read: false });
         if (state.reminderLogs.length > 60) state.reminderLogs.length = 60;
         persistMeta();
         updateBellDot();
 
-        // Browser notification if permitted
         if ('Notification' in window && Notification.permission === 'granted') {
-          try {
-            new Notification('Eisenhower Flow — Nhắc việc', {
-              body: `${task.title} (${reasonText})`,
-              silent: false,
-            });
-          } catch (_) {}
+          try { new Notification('Eisenhower Flow — Nhắc việc', { body: `${task.title} (${reasonText})`, silent: false }); } catch (_) {}
         }
 
-        // In-app interactive reminder toast with 3 quick actions: Hoàn thành / Nhắc lại 15p-1h / Mở công việc
         const container = document.getElementById('toast-container');
         if (!container) return;
         const card = document.createElement('div');
@@ -1593,88 +1139,48 @@
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <div class="font-bold text-amber-700 dark:text-amber-400">Nhắc việc · ${escapeHtml(reasonText)}</div>
-              <div class="font-semibold truncate mt-0.5">${escapeHtml(task.title)}</div>
+              <div class="font-semibold mt-0.5">${escapeHtml(task.title)}</div>
             </div>
             <button type="button" class="dismiss-rem p-0.5 text-slate-400 hover:text-slate-600">✕</button>
           </div>
           <div class="flex items-center gap-1 flex-wrap">
             <button type="button" class="act-done px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">Hoàn thành</button>
-            <button type="button" class="act-s15 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">+15p</button>
-            <button type="button" class="act-s60 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">+1h</button>
-            <button type="button" class="act-open px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 dark:bg-blue-950 dark:hover:bg-blue-900 text-blue-700 dark:text-blue-300 font-medium">Mở việc</button>
+            <button type="button" class="act-tomorrow px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-medium">Dời sang mai</button>
+            <button type="button" class="act-open px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 dark:bg-blue-950 dark:hover:bg-blue-900 text-blue-700 dark:text-blue-300 font-medium">Xem việc</button>
           </div>
         `;
-
         card.querySelector('.dismiss-rem').addEventListener('click', () => card.remove());
-        card.querySelector('.act-done').addEventListener('click', async () => {
-          await toggleCompleteTask(task.id);
+        card.querySelector('.act-done').addEventListener('click', async () => { await toggleCompleteTask(task.id); card.remove(); });
+        card.querySelector('.act-tomorrow').addEventListener('click', async () => {
+          await setTaskDate(task.id, addDaysYmd(toLocalDateStr(new Date()), 1));
           card.remove();
+          showToast(`Đã dời "${task.title}" sang ngày mai`);
         });
-        card.querySelector('.act-s15').addEventListener('click', async () => {
-          await updateTask(task.id, { snoozedUntil: new Date(Date.now() + 15 * 60000).toISOString() });
-          card.remove();
-          showToast(`Đã nhắc lại "${task.title}" sau 15 phút`);
-        });
-        card.querySelector('.act-s60').addEventListener('click', async () => {
-          await updateTask(task.id, { snoozedUntil: new Date(Date.now() + 60 * 60000).toISOString() });
-          card.remove();
-          showToast(`Đã nhắc lại "${task.title}" sau 1 giờ`);
-        });
-        card.querySelector('.act-open').addEventListener('click', () => {
-          openDetailModal(task.id);
-          card.remove();
-        });
-
+        card.querySelector('.act-open').addEventListener('click', () => { focusTask(task.id); card.remove(); });
         container.appendChild(card);
       }
 
+      // Mỗi việc nhắc tối đa 1 lần/ngày vào giờ nhắc đã đặt, khi hạn là hôm nay hoặc đã quá hạn.
       async function evaluateReminders() {
         const s = state.settings;
         if (!s.notificationsEnabled) return;
         const now = new Date();
-        if (isInQuietHours(now, s)) return;
+        const [dh, dm] = String(s.defaultDateOnlyHour || '09:00').split(':').map(Number);
+        if (now.getTime() < new Date(now.getFullYear(), now.getMonth(), now.getDate(), dh || 0, dm || 0, 0).getTime()) return;
         if (countTodayNotifications() >= (Number(s.maxDailyNotifications) || 12)) return;
 
         const nowMs = now.getTime();
         const todayYmd = toLocalDateStr(now);
-
         for (const t of state.tasks) {
-          if (!isActiveMatrixTask(t) || t.status === 'paused') continue;
+          if (!isActiveMatrixTask(t)) continue;
           if (t.snoozedUntil && new Date(t.snoozedUntil).getTime() > nowMs) continue;
-
-          const dl = t.deadline;
-          if (!dl || dl.type === 'flexible' || dl.type === 'undetermined') continue;
-
-          const lastRemMs = t.lastRemindedAt ? new Date(t.lastRemindedAt).getTime() : 0;
-          const repeatIntervalMs = (Number(s.overdueRepeatHours) || 4) * 3600000;
-
-          if (isTaskOverdue(t, nowMs)) {
-            if (!lastRemMs || nowMs - lastRemMs >= repeatIntervalMs) {
-              await updateTask(t.id, { lastRemindedAt: now.toISOString(), snoozedUntil: null });
-              pushReminderNotification(t, 'Quá hạn');
-              break;
-            }
-          } else if (dl.type === 'datetime' && dl.datetime) {
-            const targetMs = new Date(dl.datetime).getTime();
-            if (!Number.isNaN(targetMs)) {
-              const offs = (Array.isArray(t.reminderOffsets) && t.reminderOffsets.length ? t.reminderOffsets : [Number(s.defaultEarlyMinutes) || 60]).map(Number).filter((x) => x >= 0);
-              const done = Array.isArray(t.reminded) ? t.reminded : [];
-              const keys = offs.filter((o) => nowMs >= targetMs - o * 60000 && nowMs <= targetMs + 60000).map((o) => `${o}@${dl.datetime}`);
-              if (keys.some((k) => !done.includes(k))) {
-                await updateTask(t.id, { lastRemindedAt: now.toISOString(), snoozedUntil: null, reminded: [...new Set([...done, ...keys])] });
-                pushReminderNotification(t, 'Sắp đến hạn');
-                break;
-              }
-            }
-          } else if (dl.type === 'date' && dl.date === todayYmd) {
-            const [dh, dm] = (s.defaultDateOnlyHour || '09:00').split(':').map(Number);
-            const triggerDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), dh || 9, dm || 0, 0);
-            if (nowMs >= triggerDate.getTime() && (!lastRemMs || toLocalDateStr(new Date(lastRemMs)) !== todayYmd)) {
-              await updateTask(t.id, { lastRemindedAt: now.toISOString(), snoozedUntil: null });
-              pushReminderNotification(t, 'Hôm nay');
-              break;
-            }
-          }
+          const ymd = getDeadlineDateYmd(t);
+          if (!ymd || ymd > todayYmd) continue;
+          const lastDay = t.lastRemindedAt ? toLocalDateStr(new Date(t.lastRemindedAt)) : '';
+          if (lastDay === todayYmd) continue;
+          await updateTask(t.id, { lastRemindedAt: now.toISOString(), snoozedUntil: null });
+          pushReminderNotification(t, ymd === todayYmd ? 'Hôm nay' : 'Quá hạn');
+          break;
         }
       }
 
@@ -1710,7 +1216,7 @@
           list.querySelectorAll('[data-open-task]').forEach((btn) => {
             btn.addEventListener('click', () => {
               modal.classList.add('hidden');
-              openDetailModal(btn.getAttribute('data-open-task'));
+              focusTask(btn.getAttribute('data-open-task'));
             });
           });
         }
@@ -1727,92 +1233,90 @@
           .replace(/"/g, '&quot;');
       }
 
+      const ICON_NOTE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>';
+      const ICON_ARCHIVE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>';
+      const QUADRANT_OPTIONS = [
+        { v: '11', label: 'Nhóm 1 · Gấp & Quan trọng' },
+        { v: '01', label: 'Nhóm 2 · Quan trọng, không gấp' },
+        { v: '10', label: 'Nhóm 3 · Gấp, không quan trọng' },
+        { v: '00', label: 'Nhóm 4 · Không gấp, không quan trọng' },
+      ];
+
       function renderTaskRowSingleLine(task, opts = {}) {
         const nowMs = Date.now();
         const dlBadge = formatDeadlineBadge(task, nowMs);
-        const durText = formatDuration(task.durationMinutes);
-        const isDoing = task.status === 'doing';
         const isOverdue = isTaskOverdue(task, nowMs);
+        const ymd = getDeadlineDateYmd(task);
 
-        let dlClass = 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
-        if (dlBadge.tone === 'overdue') {
+        let dlClass = 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400';
+        if (isOverdue) {
           dlClass = 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300 font-semibold';
-        } else if (dlBadge.tone === 'today') {
-          dlClass = 'bg-amber-100 text-amber-800 dark:bg-amber-950/90 dark:text-amber-300 font-semibold';
-        } else if (dlBadge.tone === 'flex') {
-          dlClass = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
-        } else if (dlBadge.tone === 'undetermined') {
-          dlClass = 'bg-slate-100/80 text-slate-400 dark:bg-slate-800/60 dark:text-slate-500';
-        }
-
-        const _dl = task.deadline || {};
-        const _ymd = _dl.type === 'date' ? _dl.date : (_dl.type === 'datetime' && _dl.datetime ? toLocalDateStr(new Date(_dl.datetime)) : null);
-        if (_ymd && !isOverdue) {
-          const _d = Math.round((parseLocalDate(_ymd) - parseLocalDate(toLocalDateStr(new Date(nowMs)))) / 864e5);
-          dlClass = _d <= 0 ? 'bg-orange-500 text-white font-bold dark:bg-orange-600'
-            : _d === 1 ? 'bg-amber-200 text-amber-900 font-semibold dark:bg-amber-800 dark:text-amber-100'
-            : _d <= 3 ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300'
-            : _d <= 7 ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
+        } else if (ymd) {
+          const d = Math.round((parseLocalDate(ymd) - parseLocalDate(toLocalDateStr(new Date(nowMs)))) / 864e5);
+          dlClass = d <= 0 ? 'bg-orange-500 text-white font-bold dark:bg-orange-600'
+            : d === 1 ? 'bg-amber-200 text-amber-900 font-semibold dark:bg-amber-800 dark:text-amber-100'
+            : d <= 3 ? 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950 dark:text-yellow-300'
+            : d <= 7 ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300'
             : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
         }
 
-        const statusBadgeHtml = isDoing
-          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 shrink-0">Đang làm</span>`
-          : (task.status === 'waiting'
-            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 shrink-0">Chờ</span>`
-            : '');
+        const qVal = `${task.urgent ? 1 : 0}${task.important ? 1 : 0}`;
+        const qNum = getQuadrantId(task).slice(1);
+        const qChip = `
+          <label class="chip-wrap ${opts.showQuadrant ? '' : 'mobile-q-only'}" title="Chuyển nhóm">
+            <span class="chip bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200 font-bold">N${qNum}</span>
+            <select data-q-select="${task.id}" class="chip-overlay" aria-label="Chuyển nhóm">
+              ${QUADRANT_OPTIONS.map((o) => `<option value="${o.v}" ${o.v === qVal ? 'selected' : ''}>${o.label}</option>`).join('')}
+            </select>
+          </label>`;
 
-        const overdueBadgeHtml = isOverdue
-          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white shrink-0">Quá hạn</span>`
-          : '';
+        const dateChip = `
+          <label class="chip-wrap" title="Đổi hạn (rê chuột + ↑/↓ để đổi ngày)">
+            <span data-dl-task="${task.id}" class="chip ${dlClass}">${escapeHtml(dlBadge.text)}</span>
+            <select data-date-select="${task.id}" class="chip-overlay" aria-label="Đổi hạn">
+              <option value="" selected disabled>Đổi hạn…</option>
+              <option value="today">Hôm nay</option>
+              <option value="tomorrow">Ngày mai</option>
+              <option value="pick">Chọn ngày cụ thể…</option>
+              <option value="none">Chưa rõ hạn</option>
+            </select>
+            <input type="date" data-date-pick="${task.id}" class="date-hidden" tabindex="-1" aria-hidden="true" />
+          </label>`;
 
-        const assigneeHtml = task.assignee
-          ? `<span class="hidden sm:inline text-[10px] text-slate-500 dark:text-slate-400 shrink-0">@${escapeHtml(task.assignee)}</span>`
-          : '';
+        const eLabel = effortLabel(task.effort);
+        const effortChip = `<button type="button" data-dur-task="${task.id}" title="Bấm để đổi: Trống → Nhanh → Vừa → Lâu" class="chip ${eLabel
+          ? 'bg-sky-100 hover:bg-sky-200 text-sky-800 dark:bg-sky-950 dark:hover:bg-sky-900 dark:text-sky-300 font-semibold'
+          : 'bg-transparent text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">${eLabel || '+ Thời lượng'}</button>`;
 
-        const durHtml = durText
-          ? `<button type="button" data-dur-task="${task.id}" title="Rê chuột + ↑/↓ để đổi thời lượng" class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-sky-100 hover:bg-sky-200 text-sky-800 dark:bg-sky-950 dark:hover:bg-sky-900 dark:text-sky-300 shrink-0">${escapeHtml(durText)}</button>`
-          : `<button type="button" data-dur-task="${task.id}" title="Đặt thời lượng" class="px-1 py-0.5 rounded text-[10px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0">+p</button>`;
-
-        const qBadgeHtml = opts.showQuadrant
-          ? `<span class="px-1 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0">${getQuadrantId(task).toUpperCase()}</span>`
-          : '';
+        const noteOpen = Boolean(task.note) || Boolean(state.openNotes[task.id]);
 
         return `
           <div
-            class="task-row group h-7 px-2 rounded-md border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700 flex items-center justify-between gap-1.5 cursor-pointer"
+            class="task-row group rounded-md border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-300 dark:hover:border-blue-700"
             data-task-id="${task.id}"
             data-group="${getDeadlineGroup(task, nowMs)}"
             draggable="${opts.draggable === false ? 'false' : 'true'}"
           >
-            <!-- Left: Checkbox + Single-line Task Title -->
-            <div class="flex items-center gap-1.5 min-w-0 flex-1">
-              <input
-                type="checkbox"
-                data-check-task="${task.id}"
-                class="w-3.5 h-3.5 rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500 shrink-0 cursor-pointer"
-              />
-              <span data-edit-task="${task.id}" class="text-xs font-medium truncate leading-none">${escapeHtml(task.title)}</span>
+            <div class="row-main">
+              <input type="checkbox" data-check-task="${task.id}" aria-label="Hoàn thành" />
+              <span data-edit-task="${task.id}" title="Bấm để sửa tên" class="row-title">${escapeHtml(task.title)}</span>
             </div>
-
-            <!-- Right: Time, Duration, Doing, Overdue on same single row + Trash 'x' -->
-            <div class="flex items-center gap-1 shrink-0">
-              ${qBadgeHtml}
-              ${assigneeHtml}
-              ${statusBadgeHtml}
-              ${overdueBadgeHtml}
+            <div class="row-chips">
+              ${qChip}
               ${task.repeat ? '<span title="Lặp lại" class="text-[11px] text-slate-400 shrink-0">↻</span>' : ''}
-              <span data-dl-task="${task.id}" title="Rê chuột + ↑/↓ để đổi ngày" class="px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap shrink-0 ${dlClass}">${escapeHtml(dlBadge.text)}</span>
-              ${durHtml}
-              <button
-                type="button"
-                data-trash-task="${task.id}"
-                title="Xóa vào thùng rác"
-                class="w-4 h-4 rounded hover:bg-rose-100 dark:hover:bg-rose-950 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center text-xs font-bold leading-none shrink-0"
-              >×</button>
+              ${dateChip}
+              ${effortChip}
+              <button type="button" data-note-task="${task.id}" title="Ghi chú" class="icon-btn ${task.note ? 'has-note' : ''}">${ICON_NOTE}</button>
+              <button type="button" data-archive-task="${task.id}" title="Lưu trữ" class="icon-btn">${ICON_ARCHIVE}</button>
+              <button type="button" data-trash-task="${task.id}" title="Xóa vào thùng rác" class="icon-btn trash" style="font-size:16px;font-weight:700">×</button>
             </div>
+            ${noteOpen ? `<input type="text" data-note-input="${task.id}" class="row-note" placeholder="Ghi chú…" value="${escapeHtml(task.note || '')}" />` : ''}
           </div>
         `;
+      }
+
+      function isMobileLayout() {
+        return window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
       }
 
       function renderMatrixView() {
@@ -1937,8 +1441,10 @@
           `;
         };
 
-        // 2x2 Resizable Matrix Grid fitting 100vh without outer scroll
-        container.innerHTML = `
+        // Mobile: 4 nhóm xếp dọc, cuộn một cột. Desktop: lưới 2x2 kéo chỉnh được.
+        if (isMobileLayout()) {
+          container.innerHTML = `<div class="h-full w-full overflow-y-auto thin-scroll flex flex-col gap-2 pb-6">${QUADRANTS.map((q) => renderQuadrantCard(q, 'flex-shrink:0;')).join('')}</div>`;
+        } else container.innerHTML = `
           <div
             id="matrix-split-grid"
             style="grid-template-columns: calc(${splitX}% - 4px) 8px calc(${100 - splitX}% - 4px); grid-template-rows: calc(${splitY}% - 4px) 8px calc(${100 - splitY}% - 4px);"
@@ -2122,46 +1628,114 @@
         bindDragAndDrop(container);
       }
 
+      function startTitleEdit(span) {
+        const id = span.getAttribute('data-edit-task');
+        const t = state.tasks.find((x) => x.id === id);
+        if (!t) return;
+        const row = span.closest('.task-row');
+        if (row) row.setAttribute('draggable', 'false');
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.value = t.title;
+        inp.className = 'row-title-input';
+        span.replaceWith(inp);
+        inp.focus();
+        inp.select();
+        let done = false;
+        const finish = async (save) => {
+          if (done) return;
+          done = true;
+          const v = inp.value.trim();
+          if (save && v && v !== t.title) await updateTask(id, { title: v });
+          renderAll();
+        };
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+          else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+        });
+        inp.addEventListener('blur', () => finish(true));
+        inp.addEventListener('click', (e) => e.stopPropagation());
+      }
+
       function bindTaskRowEvents(scopeEl) {
-        // Checkbox complete
-        scopeEl.querySelectorAll('[data-check-task]').forEach((cb) => {
+        const q = (sel, fn) => scopeEl.querySelectorAll(sel).forEach(fn);
+
+        // Hoàn thành
+        q('[data-check-task]', (cb) => {
           cb.addEventListener('click', (e) => e.stopPropagation());
           cb.addEventListener('change', async (e) => {
             e.stopPropagation();
-            if (cb.checked) {
-              await toggleCompleteTask(cb.getAttribute('data-check-task'));
+            if (cb.checked) await toggleCompleteTask(cb.getAttribute('data-check-task'));
+          });
+        });
+
+        // Sửa tên ngay trên dòng
+        q('[data-edit-task]', (span) => span.addEventListener('click', (e) => { e.stopPropagation(); startTitleEdit(span); }));
+
+        // Thời lượng: bấm để xoay vòng Trống → Nhanh → Vừa → Lâu
+        q('[data-dur-task]', (btn) => btn.addEventListener('click', (e) => { e.stopPropagation(); cycleEffort(btn.getAttribute('data-dur-task')); }));
+
+        // Hạn: Hôm nay / Ngày mai / Chọn ngày / Chưa rõ hạn
+        q('[data-date-select]', (sel) => {
+          const id = sel.getAttribute('data-date-select');
+          sel.addEventListener('click', (e) => e.stopPropagation());
+          sel.addEventListener('change', async () => {
+            const v = sel.value;
+            const today = toLocalDateStr(new Date());
+            if (v === 'today') await setTaskDate(id, today);
+            else if (v === 'tomorrow') await setTaskDate(id, addDaysYmd(today, 1));
+            else if (v === 'none') await setTaskDate(id, null);
+            else if (v === 'pick') {
+              sel.value = '';
+              const inp = sel.parentElement.querySelector('[data-date-pick]');
+              const t = state.tasks.find((x) => x.id === id);
+              inp.value = (t && getDeadlineDateYmd(t)) || today;
+              try { inp.showPicker(); } catch (_) { inp.style.pointerEvents = 'auto'; inp.focus(); inp.click(); }
             }
           });
         });
+        q('[data-date-pick]', (inp) => {
+          inp.addEventListener('change', () => { if (inp.value) setTaskDate(inp.getAttribute('data-date-pick'), inp.value); });
+        });
 
-        // Duration cycle
-        scopeEl.querySelectorAll('[data-dur-task]').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            cycleDuration(btn.getAttribute('data-dur-task'), e);
+        // Chuyển nhóm (Gấp / Quan trọng)
+        q('[data-q-select]', (sel) => {
+          sel.addEventListener('click', (e) => e.stopPropagation());
+          sel.addEventListener('change', async () => {
+            await updateTask(sel.getAttribute('data-q-select'), { urgent: sel.value[0] === '1', important: sel.value[1] === '1' });
+            renderAll();
           });
         });
 
-        // Trash 'x' button
-        scopeEl.querySelectorAll('[data-trash-task]').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            moveTaskToTrash(btn.getAttribute('data-trash-task'));
+        // Ghi chú
+        q('[data-note-task]', (btn) => btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-note-task');
+          const t = state.tasks.find((x) => x.id === id);
+          if (!(t && t.note)) state.openNotes[id] = !state.openNotes[id];
+          renderAll();
+          const inp = document.querySelector(`[data-note-input="${id}"]`);
+          if (inp) inp.focus();
+        }));
+        q('[data-note-input]', (inp) => {
+          const id = inp.getAttribute('data-note-input');
+          inp.addEventListener('click', (e) => e.stopPropagation());
+          inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
+          inp.addEventListener('change', async () => {
+            const v = inp.value.trim();
+            await updateTask(id, { note: v });
+            if (!v) delete state.openNotes[id];
+            renderAll();
+          });
+          inp.addEventListener('blur', () => {
+            const t = state.tasks.find((x) => x.id === id);
+            if (t && !t.note && !inp.value.trim()) { delete state.openNotes[id]; renderAll(); }
           });
         });
 
-        // Click row to open compact detail modal
-        scopeEl.querySelectorAll('.task-row').forEach((row) => {
-          row.addEventListener('click', (e) => {
-            if (
-              e.target.closest('[data-check-task]') ||
-              e.target.closest('[data-dur-task]') ||
-              e.target.closest('[data-trash-task]')
-            ) return;
-            const id = row.getAttribute('data-task-id');
-            openDetailModal(id);
-          });
-        });
+        // Lưu trữ / Xóa vào thùng rác
+        q('[data-archive-task]', (btn) => btn.addEventListener('click', (e) => { e.stopPropagation(); moveTaskToArchive(btn.getAttribute('data-archive-task')); }));
+        q('[data-trash-task]', (btn) => btn.addEventListener('click', (e) => { e.stopPropagation(); moveTaskToTrash(btn.getAttribute('data-trash-task')); }));
       }
 
       // Drag & Drop rules:
@@ -2363,7 +1937,7 @@
                           <div class="font-semibold truncate">${escapeHtml(t.title)}</div>
                           <div class="flex items-center justify-between gap-1 mt-0.5 text-[10px] text-slate-500">
                             <span>${getQuadrantId(t).toUpperCase()}</span>
-                            <span>${formatDuration(t.durationMinutes) || '—'}</span>
+                            <span>${effortLabel(t.effort) || '—'}</span>
                           </div>
                         </div>
                       `).join('')}
@@ -2384,7 +1958,7 @@
                       <div class="font-semibold truncate">${escapeHtml(t.title)}</div>
                       <div class="flex items-center justify-between gap-1 mt-0.5 text-[10px] text-emerald-700 dark:text-emerald-400">
                         <span>${getDeadlineGroup(t) === 'flexible' ? 'Linh hoạt' : 'Chưa rõ'}</span>
-                        <span>${formatDuration(t.durationMinutes) || '—'}</span>
+                        <span>${effortLabel(t.effort) || '—'}</span>
                       </div>
                     </div>
                   `).join('')}
@@ -2440,7 +2014,7 @@
                   ${flexOrUndetTasks.map((t) => `
                     <div data-cal-task="${t.id}" class="p-1.5 rounded border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-slate-900 cursor-pointer text-[11px]">
                       <div class="font-semibold truncate">${escapeHtml(t.title)}</div>
-                      <div class="text-[10px] text-slate-500">${getQuadrantId(t).toUpperCase()} · ${formatDuration(t.durationMinutes) || '—'}</div>
+                      <div class="text-[10px] text-slate-500">${getQuadrantId(t).toUpperCase()} · ${effortLabel(t.effort) || '—'}</div>
                     </div>
                   `).join('')}
                 </div>
@@ -2494,7 +2068,7 @@
         });
 
         container.querySelectorAll('[data-cal-task]').forEach((el) => {
-          el.addEventListener('click', () => openDetailModal(el.getAttribute('data-cal-task')));
+          el.addEventListener('click', () => focusTask(el.getAttribute('data-cal-task')));
         });
         bindTaskRowEvents(container);
       }
@@ -2629,20 +2203,12 @@
                   </div>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span>Nhắc sớm mặc định (phút)</span>
-                  <input id="set-early-min" type="number" min="5" max="1440" value="${Number(s.defaultEarlyMinutes) || 60}" class="w-16 h-7 px-2 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right" />
-                </div>
-                <div class="flex items-center justify-between">
                   <span>Giới hạn thông báo / ngày</span>
                   <input id="set-max-notif" type="number" min="1" max="100" value="${Number(s.maxDailyNotifications) || 12}" class="w-16 h-7 px-2 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-right" />
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <span>Khung giờ yên lặng</span>
-                  <div class="flex items-center gap-1">
-                    <input id="set-quiet-start" type="time" value="${s.quietStart || '22:00'}" class="h-7 px-1.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-                    <span>–</span>
-                    <input id="set-quiet-end" type="time" value="${s.quietEnd || '07:00'}" class="h-7 px-1.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-                  </div>
+                  <span>Giờ nhắc mỗi ngày (việc có hạn hôm nay / quá hạn)</span>
+                  <input id="set-remind-hour" type="time" value="${s.defaultDateOnlyHour || '09:00'}" class="h-7 px-1.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
                 </div>
                 <div class="flex items-center justify-between pt-1">
                   <label class="flex items-center gap-1.5 cursor-pointer">
@@ -2703,11 +2269,8 @@
         });
 
         container.querySelector('#save-settings-btn')?.addEventListener('click', async () => {
-
-          state.settings.defaultEarlyMinutes = Math.max(1, Number(container.querySelector('#set-early-min').value) || 60);
           state.settings.maxDailyNotifications = Math.max(1, Number(container.querySelector('#set-max-notif').value) || 12);
-          state.settings.quietStart = container.querySelector('#set-quiet-start').value || '22:00';
-          state.settings.quietEnd = container.querySelector('#set-quiet-end').value || '07:00';
+          state.settings.defaultDateOnlyHour = container.querySelector('#set-remind-hour').value || '09:00';
           state.settings.notificationsEnabled = container.querySelector('#set-notif-enabled').checked;
           await persistMeta();
           showToast('Đã lưu cài đặt');
@@ -2792,51 +2355,6 @@
         });
       }
 
-      // --- Detail Modal Logic ---
-      function openDetailModal(taskId) {
-        const t = state.tasks.find((x) => x.id === taskId);
-        if (!t) return;
-
-        document.getElementById('edit-task-id').value = t.id;
-        document.getElementById('edit-title').value = t.title || '';
-        document.getElementById('edit-quadrant').value = `${t.urgent ? 1 : 0}${t.important ? 1 : 0}`;
-
-        const dl = t.deadline || {};
-        const dObj = dl.type === 'datetime' && dl.datetime ? new Date(dl.datetime) : null;
-        document.getElementById('edit-deadline-date').value = dl.type === 'date' ? (dl.date || '') : (dObj ? toLocalDateStr(dObj) : '');
-        document.getElementById('edit-deadline-time').value = dObj ? `${pad2(dObj.getHours())}:${pad2(dObj.getMinutes())}` : '';
-
-        const dur = t.durationMinutes ? Number(t.durationMinutes) : null;
-        const durSel = document.getElementById('edit-duration-preset');
-        const durCustom = document.getElementById('edit-duration-custom');
-        if (!dur) {
-          durSel.value = '';
-          durCustom.classList.add('hidden');
-          durCustom.value = '';
-        } else if (DURATION_PRESETS.includes(dur)) {
-          durSel.value = String(dur);
-          durCustom.classList.add('hidden');
-          durCustom.value = '';
-        } else {
-          durSel.value = 'custom';
-          durCustom.classList.remove('hidden');
-          durCustom.value = String(dur);
-        }
-
-        document.getElementById('edit-status').value = t.status || 'todo';
-        document.getElementById('edit-assignee').value = t.assignee || '';
-        document.getElementById('edit-reminder-offsets').value = Array.isArray(t.reminderOffsets) ? t.reminderOffsets.join(', ') : '';
-        document.getElementById('edit-note').value = t.note || '';
-
-        document.getElementById('detail-modal').classList.remove('hidden');
-      }
-
-      function syncDeadlineInputVisibility() {}
-
-      function closeDetailModal() {
-        document.getElementById('detail-modal').classList.add('hidden');
-      }
-
       function bindGlobalEvents() {
         // Tab navigation
         document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -2890,88 +2408,6 @@
         document.getElementById('toggle-reminders-btn')?.addEventListener('click', openReminderDrawer);
         document.getElementById('close-reminder-btn')?.addEventListener('click', () => {
           document.getElementById('reminder-modal').classList.add('hidden');
-        });
-
-        // Detail modal controls (including Escape key to close)
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            const detailModal = document.getElementById('detail-modal');
-            if (detailModal && !detailModal.classList.contains('hidden')) {
-              e.preventDefault();
-              closeDetailModal();
-            }
-          }
-        });
-        document.getElementById('close-detail-btn')?.addEventListener('click', closeDetailModal);
-        document.getElementById('cancel-detail-btn')?.addEventListener('click', closeDetailModal);
-        document.getElementById('edit-deadline-type')?.addEventListener('change', syncDeadlineInputVisibility);
-        document.getElementById('edit-duration-preset')?.addEventListener('change', (e) => {
-          const customInp = document.getElementById('edit-duration-custom');
-          customInp.classList.toggle('hidden', e.target.value !== 'custom');
-        });
-
-        document.getElementById('detail-archive-btn')?.addEventListener('click', async () => {
-          const id = document.getElementById('edit-task-id').value;
-          closeDetailModal();
-          await moveTaskToArchive(id);
-        });
-
-        document.getElementById('detail-trash-btn')?.addEventListener('click', async () => {
-          const id = document.getElementById('edit-task-id').value;
-          closeDetailModal();
-          await moveTaskToTrash(id);
-        });
-
-        document.getElementById('detail-form')?.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const id = document.getElementById('edit-task-id').value;
-          const title = document.getElementById('edit-title').value.trim();
-          if (!title) return;
-
-          const _cur = state.tasks.find((x) => x.id === id) || {};
-          const _q = document.getElementById('edit-quadrant').value;
-          const urgent = _q ? _q[0] === '1' : Boolean(_cur.urgent);
-          const important = _q ? _q[1] === '1' : Boolean(_cur.important);
-
-          const dateVal = document.getElementById('edit-deadline-date').value;
-          const timeVal = document.getElementById('edit-deadline-time').value;
-          let deadline = { type: 'undetermined', date: null, datetime: null };
-          if (dateVal && timeVal) deadline = { type: 'datetime', date: null, datetime: new Date(`${dateVal}T${timeVal}`).toISOString() };
-          else if (dateVal) deadline = { type: 'date', date: dateVal, datetime: null };
-
-          const durPreset = document.getElementById('edit-duration-preset').value;
-          const durCustomVal = Number(document.getElementById('edit-duration-custom').value);
-          let durationMinutes = null;
-          if (durPreset === 'custom') {
-            durationMinutes = durCustomVal > 0 ? durCustomVal : null;
-          } else if (durPreset) {
-            durationMinutes = Number(durPreset);
-          }
-
-          const status = document.getElementById('edit-status').value;
-          const assignee = document.getElementById('edit-assignee').value.trim();
-          const note = document.getElementById('edit-note').value.trim();
-          const offsetsRaw = document.getElementById('edit-reminder-offsets').value;
-          const reminderOffsets = offsetsRaw
-            .split(',')
-            .map((s) => Number(s.trim()))
-            .filter((n) => Number.isFinite(n) && n > 0);
-
-          await updateTask(id, {
-            title,
-            urgent,
-            important,
-            deadline,
-            durationMinutes,
-            status,
-            completedAt: status === 'done' ? new Date().toISOString() : null,
-            assignee,
-            note,
-            reminderOffsets,
-          });
-
-          closeDetailModal();
-          renderAll();
         });
       }
 
@@ -3171,6 +2607,11 @@
         applyTheme();
         applyCompactMode();
         bindGlobalEvents();
+        if (window.matchMedia) {
+          const mq = window.matchMedia('(max-width: 640px)');
+          const onMq = () => renderAll();
+          if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+        }
         renderAll();
         ghSetStatus('off');
         ghInit();
