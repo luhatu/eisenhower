@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-07T10:06:48.358Z",
+  "exportedAt": "2026-12-07T10:07:17.701Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -153,17 +153,19 @@
       "note": "",
       "reminderOffsets": [],
       "repeat": null,
-      "reminded": [],
+      "reminded": [
+        "60@2026-12-07T11:00:00.000Z"
+      ],
       "manualOrder": 4,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T15:58:25.834Z",
+      "updatedAt": "2026-12-07T10:07:15.185Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-06T04:15:33.579Z",
-      "revision": 17,
-      "deviceId": "dev-8c4c6bd2"
+      "lastRemindedAt": "2026-12-07T10:07:15.185Z",
+      "revision": 18,
+      "deviceId": "dev-d37c1f87"
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
@@ -621,6 +623,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "e991e8f6-fe46-418f-b05a-15e88226b9eb",
+      "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
+      "title": "Tôm học app tiếng Anh",
+      "reason": "Sắp đến hạn",
+      "at": "2026-12-07T10:07:15.187Z",
+      "read": false
+    },
     {
       "id": "b6569551-46ff-4d67-828f-717ca8974b84",
       "taskId": "00351554-749b-456f-b733-19896f31c130",
