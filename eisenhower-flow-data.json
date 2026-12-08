@@ -1,13 +1,13 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T04:20:51.213Z",
-  "deviceId": "dev-8c4c6bd2",
+  "exportedAt": "2026-12-08T04:28:12.571Z",
+  "deviceId": "dev-d37c1f87",
   "settings": {
-    "theme": "light",
+    "theme": "dark",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "today",
+    "calendarMode": "week",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
     "maxVisiblePerQuadrant": 5,
@@ -473,8 +473,7 @@
       "deletedAt": null,
       "revision": 11,
       "deviceId": "dev-8c4c6bd2",
-      "effort": null,
-      "snoozedUntil": null
+      "effort": null
     },
     {
       "id": "e2ce1d6d-a843-430e-8050-8489cc673474",
