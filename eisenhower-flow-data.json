@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T03:50:33.273Z",
+  "exportedAt": "2026-12-08T04:07:58.716Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -340,8 +340,8 @@
     {
       "id": "8f9603f5-f9f5-4364-b972-2c211d9cccd5",
       "title": "App: mô tả khái niệm khó, Tiếng Việt 4",
-      "urgent": false,
-      "important": false,
+      "urgent": true,
+      "important": true,
       "status": "todo",
       "deadline": {
         "type": "undetermined",
@@ -351,12 +351,12 @@
       "note": "",
       "manualOrder": 703,
       "createdAt": "2026-12-04T10:47:25.287Z",
-      "updatedAt": "2026-12-04T10:47:25.287Z",
+      "updatedAt": "2026-12-08T04:07:56.185Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "revision": 2,
+      "deviceId": "dev-d37c1f87",
       "repeat": null,
       "effort": null
     },
