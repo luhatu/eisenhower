@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T02:47:22.789Z",
+  "exportedAt": "2026-12-08T02:47:52.788Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -309,13 +309,13 @@
       "repeat": null,
       "manualOrder": 16,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-07T10:08:15.193Z",
+      "updatedAt": "2026-12-08T02:47:50.268Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-07T10:08:15.192Z",
-      "revision": 17,
+      "lastRemindedAt": "2026-12-08T02:47:50.267Z",
+      "revision": 18,
       "deviceId": "dev-d37c1f87",
       "effort": null
     },
@@ -546,6 +546,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "7940fa71-8f79-41f8-b8cf-1db9677d6133",
+      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
+      "title": "Lên kế hoạch tuần sau",
+      "reason": "Quá hạn",
+      "at": "2026-12-08T02:47:50.271Z",
+      "read": false
+    },
     {
       "id": "f052e6d5-e9ac-4e38-b7a3-ea32a0bce72d",
       "taskId": "74434e21-c6b4-4569-a3d3-e1e669d4f59c",
