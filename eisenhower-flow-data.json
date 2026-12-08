@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T02:47:12.279Z",
+  "exportedAt": "2026-12-08T02:47:22.789Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -284,14 +284,14 @@
       "repeat": null,
       "manualOrder": 7,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-06T15:57:30.543Z",
+      "updatedAt": "2026-12-08T02:47:20.281Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-06T04:16:03.590Z",
-      "revision": 14,
-      "deviceId": "dev-8c4c6bd2",
+      "lastRemindedAt": "2026-12-08T02:47:20.281Z",
+      "revision": 15,
+      "deviceId": "dev-d37c1f87",
       "effort": null
     },
     {
@@ -546,6 +546,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "f052e6d5-e9ac-4e38-b7a3-ea32a0bce72d",
+      "taskId": "74434e21-c6b4-4569-a3d3-e1e669d4f59c",
+      "title": "Soạn giấy tờ",
+      "reason": "Hôm nay",
+      "at": "2026-12-08T02:47:20.284Z",
+      "read": false
+    },
     {
       "id": "28ae41f6-5946-4397-89b3-7b11c0a46740",
       "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
