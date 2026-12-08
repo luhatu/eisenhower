@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T04:15:04.417Z",
+  "exportedAt": "2026-12-08T04:20:51.213Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -457,7 +457,7 @@
       "title": "Hội chợ triển lãm",
       "urgent": true,
       "important": true,
-      "status": "todo",
+      "status": "done",
       "deadline": {
         "type": "date",
         "date": "2026-12-08",
@@ -467,13 +467,14 @@
       "repeat": null,
       "manualOrder": 0,
       "createdAt": "2026-12-06T14:07:12.225Z",
-      "updatedAt": "2026-12-08T04:10:44.979Z",
-      "completedAt": null,
+      "updatedAt": "2026-12-08T04:20:48.712Z",
+      "completedAt": "2026-12-08T04:20:48.711Z",
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 10,
-      "deviceId": "dev-d37c1f87",
-      "effort": null
+      "revision": 11,
+      "deviceId": "dev-8c4c6bd2",
+      "effort": null,
+      "snoozedUntil": null
     },
     {
       "id": "e2ce1d6d-a843-430e-8050-8489cc673474",
