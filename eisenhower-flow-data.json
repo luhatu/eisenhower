@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T02:46:23.917Z",
+  "exportedAt": "2026-12-08T02:46:34.786Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -397,7 +397,7 @@
     {
       "id": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
       "title": "BHTN",
-      "urgent": false,
+      "urgent": true,
       "important": true,
       "status": "todo",
       "deadline": {
@@ -409,13 +409,13 @@
       "repeat": null,
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-07T10:08:45.186Z",
+      "updatedAt": "2026-12-08T02:46:32.280Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-07T10:08:45.185Z",
-      "revision": 15,
+      "revision": 16,
       "deviceId": "dev-d37c1f87",
       "effort": null
     },
