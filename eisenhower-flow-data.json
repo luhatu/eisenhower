@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T03:29:10.663Z",
+  "exportedAt": "2026-12-08T03:29:51.878Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -300,11 +300,11 @@
       "status": "todo",
       "manualOrder": 800,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-08T03:22:40.926Z",
+      "updatedAt": "2026-12-08T03:29:48.164Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 11,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "revision": 12,
+      "deviceId": "dev-d37c1f87",
       "urgent": true,
       "important": true,
       "deadline": {
@@ -317,7 +317,7 @@
       "repeat": null,
       "effort": "medium",
       "snoozedUntil": null,
-      "lastRemindedAt": null
+      "lastRemindedAt": "2026-12-08T03:29:48.163Z"
     },
     {
       "id": "7ae56121-02b3-41d3-bf39-cfdc27565cf4",
@@ -596,6 +596,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "8a99f995-06ab-4d6a-9a5a-227b09e09f58",
+      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
+      "title": "Lên kế hoạch tuần sau",
+      "reason": "Hôm nay",
+      "at": "2026-12-08T03:29:48.779Z",
+      "read": false
+    },
     {
       "id": "365cdca6-361e-4c34-ad89-9da35b2fc26e",
       "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
