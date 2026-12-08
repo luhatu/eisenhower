@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T02:59:01.070Z",
+  "exportedAt": "2026-12-08T02:59:41.598Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -380,18 +380,18 @@
         "date": null,
         "datetime": null
       },
-      "note": "Tranh thủ đọc 30 phút mỗi buổi tối.",
+      "note": "",
       "repeat": null,
       "manualOrder": 8,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-06T04:17:25.961Z",
+      "updatedAt": "2026-12-08T02:59:39.092Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": null,
-      "revision": 4,
-      "deviceId": "dev-fda62bb3",
+      "revision": 5,
+      "deviceId": "dev-d37c1f87",
       "effort": null
     },
     {
