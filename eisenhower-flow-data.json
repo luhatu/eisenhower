@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T02:47:52.788Z",
+  "exportedAt": "2026-12-08T02:48:24.178Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -409,13 +409,13 @@
       "repeat": null,
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-08T02:47:09.766Z",
+      "updatedAt": "2026-12-08T02:48:20.506Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
-      "lastRemindedAt": "2026-12-07T10:08:45.185Z",
-      "revision": 21,
+      "lastRemindedAt": "2026-12-08T02:48:20.506Z",
+      "revision": 22,
       "deviceId": "dev-d37c1f87",
       "effort": "quick"
     },
@@ -546,6 +546,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "6638fd42-f20c-4cd0-a0bc-79b383a08782",
+      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
+      "title": "BHTN",
+      "reason": "Quá hạn",
+      "at": "2026-12-08T02:48:20.516Z",
+      "read": false
+    },
     {
       "id": "7940fa71-8f79-41f8-b8cf-1db9677d6133",
       "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
