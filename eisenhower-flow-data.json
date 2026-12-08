@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T02:48:54.179Z",
+  "exportedAt": "2026-12-08T02:50:51.454Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -405,17 +405,17 @@
         "date": "2026-12-07",
         "datetime": null
       },
-      "note": "Cần rà soát lại điều khoản thanh toán đợt 2 trước khi gửi email.",
+      "note": "",
       "repeat": null,
       "manualOrder": 5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-08T02:48:20.506Z",
+      "updatedAt": "2026-12-08T02:50:48.950Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
       "snoozedUntil": null,
       "lastRemindedAt": "2026-12-08T02:48:20.506Z",
-      "revision": 22,
+      "revision": 23,
       "deviceId": "dev-d37c1f87",
       "effort": "quick"
     },
