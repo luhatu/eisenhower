@@ -1,12 +1,12 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T03:40:37.137Z",
-  "deviceId": "dev-d37c1f87",
+  "exportedAt": "2026-12-08T03:43:37.655Z",
+  "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
     "compact": false,
-    "viewMode": "matrix",
+    "viewMode": "priority",
     "calendarMode": "today",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
@@ -338,29 +338,6 @@
       "effort": null
     },
     {
-      "id": "8f9603f5-f9f5-4364-b972-2c211d9cccd5",
-      "title": "App: mô tả khái niệm khó, Tiếng Việt 4",
-      "urgent": false,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "undetermined",
-        "date": null,
-        "datetime": null
-      },
-      "note": "",
-      "manualOrder": 703,
-      "createdAt": "2026-12-04T10:47:25.287Z",
-      "updatedAt": "2026-12-04T10:47:25.287Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
-      "effort": null
-    },
-    {
       "id": "99c5959c-2648-48fb-be67-117570056349",
       "title": "Đọc sách",
       "status": "todo",
@@ -476,29 +453,6 @@
       "effort": null
     },
     {
-      "id": "e2ce1d6d-a843-430e-8050-8489cc673474",
-      "title": "Bọc răng sứ (Tùng)",
-      "urgent": false,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "undetermined",
-        "date": null,
-        "datetime": null
-      },
-      "note": "",
-      "manualOrder": 605,
-      "createdAt": "2026-12-04T10:48:26.374Z",
-      "updatedAt": "2026-12-08T03:35:14.391Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 2,
-      "deviceId": "dev-d37c1f87",
-      "repeat": null,
-      "effort": null
-    },
-    {
       "id": "ebc34820-6603-4003-b336-1b228c88d09e",
       "title": "Sửa AB",
       "urgent": true,
@@ -542,6 +496,52 @@
       "deletedAt": null,
       "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": null
+    },
+    {
+      "id": "8f9603f5-f9f5-4364-b972-2c211d9cccd5",
+      "title": "App: mô tả khái niệm khó, Tiếng Việt 4",
+      "urgent": false,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "note": "",
+      "manualOrder": 703,
+      "createdAt": "2026-12-04T10:47:25.287Z",
+      "updatedAt": "2026-12-04T10:47:25.287Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 1,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "repeat": null,
+      "effort": null
+    },
+    {
+      "id": "e2ce1d6d-a843-430e-8050-8489cc673474",
+      "title": "Bọc răng sứ (Tùng)",
+      "urgent": false,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "note": "",
+      "manualOrder": 605,
+      "createdAt": "2026-12-04T10:48:26.374Z",
+      "updatedAt": "2026-12-08T03:35:14.391Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 2,
+      "deviceId": "dev-d37c1f87",
+      "repeat": null,
       "effort": null
     }
   ]
