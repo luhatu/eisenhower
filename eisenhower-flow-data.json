@@ -1,18 +1,22 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T03:26:45.971Z",
-  "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+  "exportedAt": "2026-12-08T03:28:33.489Z",
+  "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
     "compact": false,
-    "viewMode": "matrix",
-    "calendarMode": "month",
-    "matrixSplitX": 49.5,
-    "matrixSplitY": 56.5,
+    "viewMode": "priority",
+    "calendarMode": "today",
+    "calendarAnchorDate": "2026-12-02",
+    "matrixSplitX": 50,
+    "matrixSplitY": 50,
     "maxVisiblePerQuadrant": 5,
     "defaultUrgent": false,
-    "defaultImportant": false
+    "defaultImportant": false,
+    "notificationsEnabled": true,
+    "maxDailyNotifications": 12,
+    "defaultDateOnlyHour": "09:00"
   },
   "tasks": [
     {
@@ -36,7 +40,9 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "quick"
+      "effort": "quick",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
@@ -59,7 +65,9 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "medium"
+      "effort": "medium",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "234a6c15-42b2-42b1-9e57-752d468ad1d4",
@@ -73,38 +81,42 @@
         "datetime": null
       },
       "note": "",
-      "manualOrder": 0,
+      "repeat": null,
+      "manualOrder": 1,
       "createdAt": "2026-12-04T08:52:30.488Z",
-      "updatedAt": "2026-12-05T14:54:10.008Z",
-      "completedAt": "2026-12-05T14:54:10.008Z",
+      "updatedAt": "2026-12-06T04:15:26.999Z",
+      "completedAt": "2026-12-06T04:15:26.999Z",
       "archivedAt": null,
       "deletedAt": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": "2026-12-06T04:14:33.581Z",
       "revision": 8,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
+      "deviceId": "dev-fda62bb3",
       "effort": null
     },
     {
       "id": "37c22fdb-62ed-45f0-8a7b-6a83049ea723",
       "title": "Xem hồ sơ claim BH XL7",
-      "status": "done",
-      "manualOrder": 1796356469134,
-      "createdAt": "2026-12-04T03:54:29.134Z",
-      "updatedAt": "2026-12-04T08:19:29.117Z",
-      "completedAt": "2026-12-04T08:19:29.117Z",
-      "deletedAt": null,
-      "revision": 10,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "urgent": true,
       "important": true,
+      "status": "done",
       "deadline": {
         "type": "date",
         "date": "2026-12-04",
         "datetime": null
       },
       "note": "",
-      "archivedAt": null,
       "repeat": null,
+      "manualOrder": 17,
+      "createdAt": "2026-12-04T03:54:29.134Z",
+      "updatedAt": "2026-12-04T08:19:29.117Z",
+      "completedAt": "2026-12-04T08:19:29.117Z",
+      "archivedAt": null,
+      "deletedAt": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": null,
+      "revision": 10,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": "medium"
     },
     {
@@ -128,29 +140,33 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "quick"
+      "effort": "quick",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
       "title": "Duyệt ngân sách chiến dịch ra mắt sản phẩm Q4",
-      "status": "trashed",
-      "manualOrder": 200,
-      "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-04T04:08:06.569Z",
-      "completedAt": null,
-      "deletedAt": "2026-12-04T04:08:06.569Z",
-      "revision": 4,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "urgent": true,
       "important": true,
+      "status": "trashed",
       "deadline": {
         "type": "date",
         "date": "2026-12-04",
         "datetime": null
       },
       "note": "",
-      "archivedAt": null,
       "repeat": null,
+      "manualOrder": 3,
+      "createdAt": "2026-12-04T03:40:40.503Z",
+      "updatedAt": "2026-12-04T04:08:06.569Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": "2026-12-04T04:08:06.569Z",
+      "snoozedUntil": null,
+      "lastRemindedAt": null,
+      "revision": 4,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": "medium"
     },
     {
@@ -174,7 +190,9 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "medium"
+      "effort": "medium",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "5fa673b6-b2d3-4cf6-bc06-409618648426",
@@ -197,7 +215,9 @@
       "revision": 8,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "repeat": null,
-      "effort": "quick"
+      "effort": "quick",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "63030dfe-42e0-4633-bde8-fc9048349f90",
@@ -220,29 +240,33 @@
       "revision": 2,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "repeat": null,
-      "effort": null
+      "effort": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "6c140961-282d-4c62-8295-73a5fe8602db",
       "title": "Bọc tai nghe",
       "urgent": false,
       "important": false,
-      "status": "todo",
+      "status": "trashed",
       "deadline": {
         "type": "undetermined",
         "date": null,
         "datetime": null
       },
       "note": "",
-      "manualOrder": 702,
+      "repeat": null,
+      "manualOrder": 15,
       "createdAt": "2026-12-04T10:18:36.474Z",
-      "updatedAt": "2026-12-04T10:18:36.474Z",
+      "updatedAt": "2026-12-06T04:20:06.821Z",
       "completedAt": null,
       "archivedAt": null,
-      "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
+      "deletedAt": "2026-12-06T04:20:06.821Z",
+      "snoozedUntil": null,
+      "lastRemindedAt": null,
+      "revision": 2,
+      "deviceId": "dev-fda62bb3",
       "effort": null
     },
     {
@@ -266,7 +290,9 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "quick"
+      "effort": "quick",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "744bae6a-0a54-4085-84be-b8a45245f68a",
@@ -289,7 +315,9 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "medium"
+      "effort": "medium",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "7ae56121-02b3-41d3-bf39-cfdc27565cf4",
@@ -303,15 +331,17 @@
         "datetime": null
       },
       "note": "",
-      "manualOrder": 601,
+      "repeat": null,
+      "manualOrder": 9,
       "createdAt": "2026-12-04T10:18:53.003Z",
       "updatedAt": "2026-12-04T10:18:53.003Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": null,
       "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
       "effort": null
     },
     {
@@ -326,38 +356,17 @@
         "datetime": null
       },
       "note": "",
-      "manualOrder": 701,
+      "repeat": null,
+      "manualOrder": 14,
       "createdAt": "2026-12-04T10:18:28.003Z",
       "updatedAt": "2026-12-04T10:18:28.003Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": null,
       "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
-      "effort": null
-    },
-    {
-      "id": "8f9603f5-f9f5-4364-b972-2c211d9cccd5",
-      "title": "App: mô tả khái niệm khó, Tiếng Việt 4",
-      "urgent": false,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "undetermined",
-        "date": null,
-        "datetime": null
-      },
-      "note": "",
-      "manualOrder": 703,
-      "createdAt": "2026-12-04T10:47:25.287Z",
-      "updatedAt": "2026-12-04T10:47:25.287Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
       "effort": null
     },
     {
@@ -381,7 +390,9 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "medium"
+      "effort": "medium",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
@@ -404,7 +415,9 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "quick"
+      "effort": "quick",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "c1b0bf11-a4e0-4c0d-906d-d7eaf4cebb65",
@@ -427,11 +440,113 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "medium"
+      "effort": "medium",
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "c71cb293-fd11-490c-8b28-07b5d63edbc1",
       "title": "Tay nắm xe đạp",
+      "urgent": false,
+      "important": false,
+      "status": "trashed",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "note": "",
+      "repeat": null,
+      "manualOrder": 10,
+      "createdAt": "2026-12-04T10:19:08.975Z",
+      "updatedAt": "2026-12-06T04:20:04.955Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": "2026-12-06T04:20:04.955Z",
+      "snoozedUntil": null,
+      "lastRemindedAt": null,
+      "revision": 3,
+      "deviceId": "dev-fda62bb3",
+      "effort": null
+    },
+    {
+      "id": "d510e82d-d5ab-4045-8658-dbc6f3ee26d6",
+      "title": "sfdsdf",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-07",
+        "datetime": null
+      },
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-06T14:07:12.225Z",
+      "updatedAt": "2026-12-08T02:48:51.172Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": "2026-12-08T02:48:51.172Z",
+      "revision": 4,
+      "deviceId": "dev-d37c1f87",
+      "effort": null
+    },
+    {
+      "id": "ebc34820-6603-4003-b336-1b228c88d09e",
+      "title": "Sửa AB",
+      "urgent": true,
+      "important": true,
+      "status": "done",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-06",
+        "datetime": null
+      },
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-06T04:19:20.678Z",
+      "updatedAt": "2026-12-06T14:09:16.596Z",
+      "completedAt": "2026-12-06T14:09:16.596Z",
+      "archivedAt": null,
+      "deletedAt": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": "2026-12-06T04:19:33.580Z",
+      "revision": 4,
+      "deviceId": "dev-cc1629ba",
+      "effort": null
+    },
+    {
+      "id": "f04fdca5-8c6c-4dd3-8040-dba0f36d4e46",
+      "title": "Xác thực VND/SSI",
+      "urgent": false,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "note": "",
+      "repeat": null,
+      "manualOrder": 11,
+      "createdAt": "2026-12-04T10:20:00.648Z",
+      "updatedAt": "2026-12-04T10:20:00.648Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": null,
+      "revision": 1,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "effort": null
+    },
+    {
+      "id": "8f9603f5-f9f5-4364-b972-2c211d9cccd5",
+      "title": "App: mô tả khái niệm khó, Tiếng Việt 4",
       "urgent": false,
       "important": false,
       "status": "todo",
@@ -441,16 +556,18 @@
         "datetime": null
       },
       "note": "",
-      "manualOrder": 602,
-      "createdAt": "2026-12-04T10:19:08.975Z",
-      "updatedAt": "2026-12-04T10:47:54.353Z",
+      "manualOrder": 703,
+      "createdAt": "2026-12-04T10:47:25.287Z",
+      "updatedAt": "2026-12-04T10:47:25.287Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 3,
+      "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "repeat": null,
-      "effort": null
+      "effort": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": null
     },
     {
       "id": "e2ce1d6d-a843-430e-8050-8489cc673474",
@@ -473,30 +590,107 @@
       "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "repeat": null,
-      "effort": null
+      "effort": null,
+      "snoozedUntil": null,
+      "lastRemindedAt": null
+    }
+  ],
+  "reminderLogs": [
+    {
+      "id": "f07fbebe-6c7c-4bce-bc54-8152c658ff91",
+      "taskId": "d510e82d-d5ab-4045-8658-dbc6f3ee26d6",
+      "title": "sfdsdf",
+      "reason": "Quá hạn",
+      "at": "2026-12-08T02:48:51.177Z",
+      "read": false
     },
     {
-      "id": "f04fdca5-8c6c-4dd3-8040-dba0f36d4e46",
-      "title": "Xác thực VND/SSI",
-      "urgent": false,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "undetermined",
-        "date": null,
-        "datetime": null
-      },
-      "note": "",
-      "manualOrder": 603,
-      "createdAt": "2026-12-04T10:20:00.648Z",
-      "updatedAt": "2026-12-04T10:20:00.648Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
-      "effort": null
+      "id": "6638fd42-f20c-4cd0-a0bc-79b383a08782",
+      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
+      "title": "BHTN",
+      "reason": "Quá hạn",
+      "at": "2026-12-08T02:48:20.516Z",
+      "read": false
+    },
+    {
+      "id": "7940fa71-8f79-41f8-b8cf-1db9677d6133",
+      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
+      "title": "Lên kế hoạch tuần sau",
+      "reason": "Quá hạn",
+      "at": "2026-12-08T02:47:50.271Z",
+      "read": false
+    },
+    {
+      "id": "f052e6d5-e9ac-4e38-b7a3-ea32a0bce72d",
+      "taskId": "74434e21-c6b4-4569-a3d3-e1e669d4f59c",
+      "title": "Soạn giấy tờ",
+      "reason": "Hôm nay",
+      "at": "2026-12-08T02:47:20.284Z",
+      "read": false
+    },
+    {
+      "id": "28ae41f6-5946-4397-89b3-7b11c0a46740",
+      "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
+      "title": "Tôm app KHTN",
+      "reason": "Quá hạn",
+      "at": "2026-12-08T02:46:50.288Z",
+      "read": false
+    },
+    {
+      "id": "723746b0-e279-4d1e-89c0-efd496b48664",
+      "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
+      "title": "Tôm học app tiếng Anh",
+      "reason": "Quá hạn",
+      "at": "2026-12-08T02:46:20.924Z",
+      "read": false
+    },
+    {
+      "id": "c6038301-412f-4e49-938f-26480c995d0a",
+      "taskId": "d510e82d-d5ab-4045-8658-dbc6f3ee26d6",
+      "title": "sfdsdf",
+      "reason": "Hôm nay",
+      "at": "2026-12-07T10:29:45.185Z",
+      "read": true
+    },
+    {
+      "id": "4da1d100-1fe2-4964-8a59-6138ea3b1a7e",
+      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
+      "title": "BHTN",
+      "reason": "Quá hạn",
+      "at": "2026-12-07T10:08:45.190Z",
+      "read": true
+    },
+    {
+      "id": "67cc6d0f-46ce-4c19-b31d-43714b0b47b6",
+      "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
+      "title": "Lên kế hoạch tuần sau",
+      "reason": "Quá hạn",
+      "at": "2026-12-07T10:08:15.198Z",
+      "read": true
+    },
+    {
+      "id": "e8f74ff9-968b-44b0-a74e-4437b9a1c38f",
+      "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
+      "title": "Tôm app KHTN",
+      "reason": "Sắp đến hạn",
+      "at": "2026-12-07T10:07:45.186Z",
+      "read": true
+    },
+    {
+      "id": "e991e8f6-fe46-418f-b05a-15e88226b9eb",
+      "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
+      "title": "Tôm học app tiếng Anh",
+      "reason": "Sắp đến hạn",
+      "at": "2026-12-07T10:07:15.187Z",
+      "read": true
+    },
+    {
+      "id": "b6569551-46ff-4d67-828f-717ca8974b84",
+      "taskId": "00351554-749b-456f-b733-19896f31c130",
+      "title": "Nova",
+      "reason": "Hôm nay",
+      "at": "2026-12-07T10:06:45.251Z",
+      "read": true
     }
   ]
 }
