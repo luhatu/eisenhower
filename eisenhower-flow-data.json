@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T03:29:51.878Z",
+  "exportedAt": "2026-12-08T03:30:00.694Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
@@ -425,11 +425,11 @@
       "status": "todo",
       "manualOrder": 399.5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-08T03:25:29.989Z",
+      "updatedAt": "2026-12-08T03:29:57.371Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 8,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "revision": 9,
+      "deviceId": "dev-d37c1f87",
       "urgent": true,
       "important": true,
       "deadline": {
@@ -442,7 +442,7 @@
       "repeat": null,
       "effort": "quick",
       "snoozedUntil": null,
-      "lastRemindedAt": null
+      "lastRemindedAt": "2026-12-08T03:29:57.371Z"
     },
     {
       "id": "c1b0bf11-a4e0-4c0d-906d-d7eaf4cebb65",
@@ -596,6 +596,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "a76b60b4-1839-487f-a75a-58e687a139ce",
+      "taskId": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
+      "title": "BHTN",
+      "reason": "Hôm nay",
+      "at": "2026-12-08T03:29:57.424Z",
+      "read": false
+    },
     {
       "id": "8a99f995-06ab-4d6a-9a5a-227b09e09f58",
       "taskId": "744bae6a-0a54-4085-84be-b8a45245f68a",
