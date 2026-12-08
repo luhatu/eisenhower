@@ -1,13 +1,13 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T02:55:27.491Z",
+  "exportedAt": "2026-12-08T02:55:35.999Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "today",
+    "calendarMode": "week",
     "calendarAnchorDate": "2026-12-06",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
