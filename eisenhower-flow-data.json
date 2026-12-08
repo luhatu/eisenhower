@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-08T04:31:55.739Z",
+  "exportedAt": "2026-12-08T04:31:59.898Z",
   "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "dark",
@@ -208,16 +208,16 @@
       "note": "",
       "manualOrder": 0,
       "createdAt": "2026-12-04T09:09:40.013Z",
-      "updatedAt": "2026-12-08T03:29:07.530Z",
+      "updatedAt": "2026-12-08T04:31:56.798Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 9,
+      "revision": 10,
       "deviceId": "dev-d37c1f87",
       "repeat": null,
       "effort": "quick",
       "snoozedUntil": null,
-      "lastRemindedAt": null
+      "lastRemindedAt": "2026-12-08T04:31:56.798Z"
     },
     {
       "id": "63030dfe-42e0-4633-bde8-fc9048349f90",
@@ -596,6 +596,14 @@
     }
   ],
   "reminderLogs": [
+    {
+      "id": "ca844198-82ef-4e98-a303-5147c0f8f3a5",
+      "taskId": "5fa673b6-b2d3-4cf6-bc06-409618648426",
+      "title": "Tôm app KHTN",
+      "reason": "Hôm nay",
+      "at": "2026-12-08T04:31:56.848Z",
+      "read": false
+    },
     {
       "id": "b3d8f1de-11ba-4892-8368-bd63abbae9c4",
       "taskId": "3a74456c-24ce-4941-9687-a522d8a68fe4",
