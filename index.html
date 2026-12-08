@@ -125,7 +125,9 @@
     .dark .icon-btn:hover{background:#1e293b;color:#e2e8f0}
     .icon-btn.has-note{color:#2563eb}
     .icon-btn.trash:hover{background:#ffe4e6;color:#e11d48}
-    .q-panel,.more-btn,.eff-short{display:none}
+    .chip-date{width:68px}
+    .chip-eff{width:46px}
+    .q-panel,.more-btn{display:none}
     .q-inline{display:inline-flex}
     @media (hover:hover) and (min-width:641px){
       .row-actions .icon-btn{opacity:0}
@@ -169,7 +171,7 @@
       .q-panel{display:inline-flex;margin-right:auto}
       .q-inline{display:none}
       .row-actions .icon-btn{opacity:1;width:34px;height:30px}
-      .eff-long{display:none}.eff-short{display:inline;font-size:15px;line-height:1}
+      .chip-date{width:68px}.chip-eff{width:44px}
       .task-row input[type=checkbox]{width:22px;height:22px}
       .row-note{height:32px}
     }
@@ -457,7 +459,7 @@
       // Quy ước màu (dùng chung mọi nơi): quá hạn = đỏ · hôm nay = cam · ngày mai = vàng · ngày khác = xanh · chưa rõ = xám
       function formatDeadlineBadge(task, nowMs = Date.now()) {
         const ymd = getDeadlineDateYmd(task);
-        if (!ymd) return { text: 'Chưa rõ hạn', tone: 'none' };
+        if (!ymd) return { text: 'Chưa rõ', tone: 'none' };
         const todayYmd = toLocalDateStr(new Date(nowMs));
         if (ymd < todayYmd) return { text: ymd === addDaysYmd(todayYmd, -1) ? 'Hôm qua' : formatShortDate(ymd), tone: 'overdue' };
         if (ymd === todayYmd) return { text: 'Hôm nay', tone: 'today' };
@@ -1152,7 +1154,7 @@
 
         const dateChip = `
           <label class="chip-wrap" data-dl-task="${task.id}" title="Bấm để đổi hạn · Rê chuột vào rồi bấm ↑ (+1 ngày) / ↓ (−1 ngày)">
-            <span class="chip ${dlClass}">${escapeHtml(dlBadge.text)}</span>
+            <span class="chip chip-date ${dlClass}">${escapeHtml(dlBadge.text)}</span>
             <select data-date-select="${task.id}" class="chip-overlay" aria-label="Đổi hạn">
               <option value="" selected disabled>Đổi hạn…</option>
               <option value="today">Hôm nay</option>
@@ -1164,9 +1166,9 @@
           </label>`;
 
         const eLabel = effortLabel(task.effort);
-        const effortChip = `<button type="button" data-dur-task="${task.id}" title="Thời lượng: bấm để đổi Trống → Nhanh → Vừa → Lâu (hoặc rê chuột + ↑/↓)" class="chip ${eLabel
+        const effortChip = `<button type="button" data-dur-task="${task.id}" title="Thời lượng: bấm để đổi Trống → Nhanh → Vừa → Lâu (hoặc rê chuột + ↑/↓)" class="chip chip-eff ${eLabel
           ? 'bg-violet-100 hover:bg-violet-200 text-violet-800 dark:bg-violet-950 dark:hover:bg-violet-900 dark:text-violet-300 font-semibold'
-          : 'bg-transparent text-slate-300 hover:text-slate-500 hover:bg-slate-100 dark:text-slate-600 dark:hover:bg-slate-800'}">${eLabel || '<span class="eff-long">+ Thời lượng</span><span class="eff-short">＋</span>'}</button>`;
+          : 'bg-transparent text-slate-400 hover:text-slate-600 hover:bg-slate-100 dark:text-slate-600 dark:hover:bg-slate-800'}">${eLabel || '+'}</button>`;
 
         const noteOpen = Boolean(task.note) || Boolean(state.openNotes[task.id]);
         const actions = `
