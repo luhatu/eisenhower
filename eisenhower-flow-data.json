@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-09T04:13:50.059Z",
+  "exportedAt": "2026-12-09T04:28:06.712Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,29 +15,6 @@
     "defaultImportant": false
   },
   "tasks": [
-    {
-      "id": "15a23187-1ab4-4573-b5de-0c291644ac45",
-      "title": "Kun bơi",
-      "urgent": true,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-09",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-09T04:10:19.152Z",
-      "updatedAt": "2026-12-09T04:10:24.794Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 2,
-      "deviceId": "dev-8c4c6bd2"
-    },
     {
       "id": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
@@ -60,6 +37,29 @@
       "archivedAt": null,
       "repeat": null,
       "effort": "medium"
+    },
+    {
+      "id": "15a23187-1ab4-4573-b5de-0c291644ac45",
+      "title": "Kun bơi",
+      "urgent": true,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-09",
+        "datetime": null
+      },
+      "effort": "quick",
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-09T04:10:19.152Z",
+      "updatedAt": "2026-12-09T04:28:04.199Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 3,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
