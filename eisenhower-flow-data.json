@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-09T03:02:39.098Z",
+  "exportedAt": "2026-12-09T03:02:48.448Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -110,14 +110,14 @@
     {
       "id": "3a74456c-24ce-4941-9687-a522d8a68fe4",
       "title": "Tôm học app tiếng Anh",
-      "status": "todo",
+      "status": "done",
       "manualOrder": 300,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-08T04:31:52.478Z",
-      "completedAt": null,
+      "updatedAt": "2026-12-09T03:02:45.945Z",
+      "completedAt": "2026-12-09T03:02:45.945Z",
       "deletedAt": null,
-      "revision": 21,
-      "deviceId": "dev-d37c1f87",
+      "revision": 22,
+      "deviceId": "dev-8c4c6bd2",
       "urgent": true,
       "important": false,
       "deadline": {
@@ -128,7 +128,8 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "quick"
+      "effort": "quick",
+      "snoozedUntil": null
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
