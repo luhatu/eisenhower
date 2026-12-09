@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-09T03:23:04.622Z",
+  "exportedAt": "2026-12-09T03:23:24.931Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -155,14 +155,14 @@
     },
     {
       "id": "5e1c7a43-ba51-46e6-8c0a-df10d0f10740",
-      "title": "Lưu files vào ổ cứng",
+      "title": "In bài cho Kun",
       "status": "todo",
       "manualOrder": 700,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-09T03:23:02.104Z",
+      "updatedAt": "2026-12-09T03:23:22.430Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 7,
+      "revision": 8,
       "deviceId": "dev-8c4c6bd2",
       "urgent": true,
       "important": true,
