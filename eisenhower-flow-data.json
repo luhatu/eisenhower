@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-09T04:28:35.640Z",
+  "exportedAt": "2026-12-09T04:28:43.326Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -43,7 +43,7 @@
       "title": "Kun bơi",
       "urgent": true,
       "important": false,
-      "status": "archived",
+      "status": "todo",
       "deadline": {
         "type": "date",
         "date": "2026-12-09",
@@ -54,11 +54,11 @@
       "repeat": null,
       "manualOrder": 0,
       "createdAt": "2026-12-09T04:10:19.152Z",
-      "updatedAt": "2026-12-09T04:28:33.137Z",
+      "updatedAt": "2026-12-09T04:28:40.823Z",
       "completedAt": null,
-      "archivedAt": "2026-12-09T04:28:33.137Z",
+      "archivedAt": null,
       "deletedAt": null,
-      "revision": 7,
+      "revision": 8,
       "deviceId": "dev-8c4c6bd2",
       "snoozedUntil": null
     },
