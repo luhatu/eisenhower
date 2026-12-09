@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-09T03:02:48.448Z",
+  "exportedAt": "2026-12-09T03:23:04.622Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -128,8 +128,7 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "quick",
-      "snoozedUntil": null
+      "effort": "quick"
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
@@ -160,13 +159,13 @@
       "status": "todo",
       "manualOrder": 700,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-08T03:24:45.926Z",
+      "updatedAt": "2026-12-09T03:23:02.104Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 6,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "urgent": false,
-      "important": false,
+      "revision": 7,
+      "deviceId": "dev-8c4c6bd2",
+      "urgent": true,
+      "important": true,
       "deadline": {
         "type": "undetermined",
         "date": null,
@@ -359,8 +358,7 @@
       "revision": 8,
       "deviceId": "dev-8c4c6bd2",
       "repeat": null,
-      "effort": "medium",
-      "snoozedUntil": null
+      "effort": "medium"
     },
     {
       "id": "99c5959c-2648-48fb-be67-117570056349",
