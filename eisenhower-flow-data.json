@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-09T04:09:57.719Z",
+  "exportedAt": "2026-12-09T04:10:21.656Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,6 +15,29 @@
     "defaultImportant": false
   },
   "tasks": [
+    {
+      "id": "15a23187-1ab4-4573-b5de-0c291644ac45",
+      "title": "Kun bơi",
+      "urgent": true,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-09T04:10:19.152Z",
+      "updatedAt": "2026-12-09T04:10:19.152Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 1,
+      "deviceId": "dev-8c4c6bd2"
+    },
     {
       "id": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
