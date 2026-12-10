@@ -1,10 +1,10 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-10T03:59:41.518Z",
+  "exportedAt": "2026-12-10T04:00:03.436Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
-    "theme": "light",
+    "theme": "dark",
     "compact": false,
     "viewMode": "matrix",
     "calendarMode": "month",
