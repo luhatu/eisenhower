@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-10T03:50:34.541Z",
+  "exportedAt": "2026-12-10T03:54:44.062Z",
   "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
   "settings": {
     "theme": "light",
@@ -40,14 +40,14 @@
     },
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
-      "title": "BH XL7",
+      "title": "Đem xe XL7 đến BH",
       "status": "todo",
       "manualOrder": 400,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-10T03:43:49.861Z",
+      "updatedAt": "2026-12-10T03:54:41.557Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 34,
+      "revision": 35,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "urgent": true,
       "important": true,
