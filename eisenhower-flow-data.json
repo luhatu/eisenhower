@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-10T03:54:44.062Z",
+  "exportedAt": "2026-12-10T03:54:48.216Z",
   "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
   "settings": {
     "theme": "light",
@@ -156,14 +156,14 @@
     {
       "id": "5e1c7a43-ba51-46e6-8c0a-df10d0f10740",
       "title": "In bài cho Kun",
-      "status": "todo",
+      "status": "done",
       "manualOrder": 700,
       "createdAt": "2026-12-04T03:40:40.504Z",
-      "updatedAt": "2026-12-10T01:58:47.311Z",
-      "completedAt": null,
+      "updatedAt": "2026-12-10T03:54:45.715Z",
+      "completedAt": "2026-12-10T03:54:45.715Z",
       "deletedAt": null,
-      "revision": 17,
-      "deviceId": "dev-d37c1f87",
+      "revision": 18,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "urgent": true,
       "important": true,
       "deadline": {
@@ -174,7 +174,8 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": null
+      "effort": null,
+      "snoozedUntil": null
     },
     {
       "id": "5fa673b6-b2d3-4cf6-bc06-409618648426",
