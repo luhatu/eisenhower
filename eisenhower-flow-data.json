@@ -1,15 +1,15 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-10T03:55:39.408Z",
-  "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+  "exportedAt": "2026-12-10T03:59:09.833Z",
+  "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
     "compact": false,
-    "viewMode": "matrix",
-    "calendarMode": "month",
-    "matrixSplitX": 49.5,
-    "matrixSplitY": 56.5,
+    "viewMode": "priority",
+    "calendarMode": "today",
+    "matrixSplitX": 50,
+    "matrixSplitY": 50,
     "maxVisiblePerQuadrant": 5,
     "defaultUrgent": false,
     "defaultImportant": false
@@ -37,6 +37,52 @@
       "archivedAt": null,
       "repeat": null,
       "effort": "quick"
+    },
+    {
+      "id": "124468a7-4cbc-4a78-9440-75f61692c863",
+      "title": "Sai thuế SE- Võ Minh Quang",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-10",
+        "datetime": null
+      },
+      "effort": "quick",
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-09T13:52:43.095Z",
+      "updatedAt": "2026-12-10T03:50:32.027Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 4,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
+    },
+    {
+      "id": "15a23187-1ab4-4573-b5de-0c291644ac45",
+      "title": "Kun bơi",
+      "urgent": true,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-12",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-09T04:10:19.152Z",
+      "updatedAt": "2026-12-10T03:55:10.729Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 19,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
     },
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
@@ -87,24 +133,24 @@
     {
       "id": "37c22fdb-62ed-45f0-8a7b-6a83049ea723",
       "title": "Xem hồ sơ claim BH XL7",
-      "status": "done",
-      "manualOrder": 1796356469134,
-      "createdAt": "2026-12-04T03:54:29.134Z",
-      "updatedAt": "2026-12-04T08:19:29.117Z",
-      "completedAt": "2026-12-04T08:19:29.117Z",
-      "deletedAt": null,
-      "revision": 10,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "urgent": true,
       "important": true,
+      "status": "done",
       "deadline": {
         "type": "date",
         "date": "2026-12-04",
         "datetime": null
       },
       "note": "",
-      "archivedAt": null,
       "repeat": null,
+      "manualOrder": 17,
+      "createdAt": "2026-12-04T03:54:29.134Z",
+      "updatedAt": "2026-12-04T08:19:29.117Z",
+      "completedAt": "2026-12-04T08:19:29.117Z",
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 10,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": "medium"
     },
     {
@@ -133,24 +179,24 @@
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
       "title": "Duyệt ngân sách chiến dịch ra mắt sản phẩm Q4",
-      "status": "trashed",
-      "manualOrder": 200,
-      "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-04T04:08:06.569Z",
-      "completedAt": null,
-      "deletedAt": "2026-12-04T04:08:06.569Z",
-      "revision": 4,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "urgent": true,
       "important": true,
+      "status": "trashed",
       "deadline": {
         "type": "date",
         "date": "2026-12-04",
         "datetime": null
       },
       "note": "",
-      "archivedAt": null,
       "repeat": null,
+      "manualOrder": 3,
+      "createdAt": "2026-12-04T03:40:40.503Z",
+      "updatedAt": "2026-12-04T04:08:06.569Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": "2026-12-04T04:08:06.569Z",
+      "revision": 4,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": "medium"
     },
     {
@@ -174,8 +220,7 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": null,
-      "snoozedUntil": null
+      "effort": null
     },
     {
       "id": "5fa673b6-b2d3-4cf6-bc06-409618648426",
@@ -327,7 +372,8 @@
         "datetime": null
       },
       "note": "",
-      "manualOrder": 701,
+      "repeat": null,
+      "manualOrder": 14,
       "createdAt": "2026-12-04T10:18:28.003Z",
       "updatedAt": "2026-12-04T10:18:28.003Z",
       "completedAt": null,
@@ -335,7 +381,6 @@
       "deletedAt": null,
       "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
       "effort": null
     },
     {
@@ -454,98 +499,6 @@
       "effort": null
     },
     {
-      "id": "e2ce1d6d-a843-430e-8050-8489cc673474",
-      "title": "Bọc răng sứ (Tùng)",
-      "urgent": false,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "undetermined",
-        "date": null,
-        "datetime": null
-      },
-      "note": "",
-      "manualOrder": 605,
-      "createdAt": "2026-12-04T10:48:26.374Z",
-      "updatedAt": "2026-12-08T03:35:14.391Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 2,
-      "deviceId": "dev-d37c1f87",
-      "repeat": null,
-      "effort": null
-    },
-    {
-      "id": "f04fdca5-8c6c-4dd3-8040-dba0f36d4e46",
-      "title": "Xác thực VND/SSI",
-      "urgent": false,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "undetermined",
-        "date": null,
-        "datetime": null
-      },
-      "note": "",
-      "manualOrder": 603,
-      "createdAt": "2026-12-04T10:20:00.648Z",
-      "updatedAt": "2026-12-04T10:20:00.648Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "repeat": null,
-      "effort": null
-    },
-    {
-      "id": "124468a7-4cbc-4a78-9440-75f61692c863",
-      "title": "Sai thuế SE- Võ Minh Quang",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-10",
-        "datetime": null
-      },
-      "effort": "quick",
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-09T13:52:43.095Z",
-      "updatedAt": "2026-12-10T03:50:32.027Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 4,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
-    },
-    {
-      "id": "15a23187-1ab4-4573-b5de-0c291644ac45",
-      "title": "Kun bơi",
-      "urgent": true,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-12",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-09T04:10:19.152Z",
-      "updatedAt": "2026-12-10T03:55:10.729Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 19,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d"
-    },
-    {
       "id": "d510e82d-d5ab-4045-8658-dbc6f3ee26d6",
       "title": "Hội chợ triển lãm",
       "urgent": true,
@@ -569,6 +522,29 @@
       "effort": null
     },
     {
+      "id": "e2ce1d6d-a843-430e-8050-8489cc673474",
+      "title": "Bọc răng sứ (Tùng)",
+      "urgent": false,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "note": "",
+      "manualOrder": 605,
+      "createdAt": "2026-12-04T10:48:26.374Z",
+      "updatedAt": "2026-12-08T03:35:14.391Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 2,
+      "deviceId": "dev-d37c1f87",
+      "repeat": null,
+      "effort": null
+    },
+    {
       "id": "ebc34820-6603-4003-b336-1b228c88d09e",
       "title": "Sửa AB",
       "urgent": true,
@@ -589,6 +565,29 @@
       "deletedAt": null,
       "revision": 4,
       "deviceId": "dev-cc1629ba",
+      "effort": null
+    },
+    {
+      "id": "f04fdca5-8c6c-4dd3-8040-dba0f36d4e46",
+      "title": "Xác thực VND/SSI",
+      "urgent": false,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "note": "",
+      "repeat": null,
+      "manualOrder": 11,
+      "createdAt": "2026-12-04T10:20:00.648Z",
+      "updatedAt": "2026-12-04T10:20:00.648Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 1,
+      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": null
     }
   ]
