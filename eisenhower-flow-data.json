@@ -1,13 +1,13 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-10T02:00:09.608Z",
-  "deviceId": "dev-d37c1f87",
+  "exportedAt": "2026-12-10T02:04:50.525Z",
+  "deviceId": "dev-8c4c6bd2",
   "settings": {
-    "theme": "dark",
+    "theme": "light",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "week",
+    "calendarMode": "today",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
     "maxVisiblePerQuadrant": 5,
@@ -37,6 +37,52 @@
       "archivedAt": null,
       "repeat": null,
       "effort": "medium"
+    },
+    {
+      "id": "124468a7-4cbc-4a78-9440-75f61692c863",
+      "title": "Sai thuế SE- Minh",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-10",
+        "datetime": null
+      },
+      "effort": "quick",
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-09T13:52:43.095Z",
+      "updatedAt": "2026-12-09T13:52:51.995Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 3,
+      "deviceId": "dev-8c4c6bd2"
+    },
+    {
+      "id": "15a23187-1ab4-4573-b5de-0c291644ac45",
+      "title": "Kun bơi",
+      "urgent": true,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-10",
+        "datetime": null
+      },
+      "effort": "quick",
+      "note": "16h30",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-09T04:10:19.152Z",
+      "updatedAt": "2026-12-09T13:46:05.984Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 15,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
@@ -543,52 +589,6 @@
       "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": null
-    },
-    {
-      "id": "124468a7-4cbc-4a78-9440-75f61692c863",
-      "title": "Sai thuế SE- Minh",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-10",
-        "datetime": null
-      },
-      "effort": "quick",
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-09T13:52:43.095Z",
-      "updatedAt": "2026-12-09T13:52:51.995Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 3,
-      "deviceId": "dev-8c4c6bd2"
-    },
-    {
-      "id": "15a23187-1ab4-4573-b5de-0c291644ac45",
-      "title": "Kun bơi",
-      "urgent": true,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-10",
-        "datetime": null
-      },
-      "effort": "quick",
-      "note": "16h30",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-09T04:10:19.152Z",
-      "updatedAt": "2026-12-09T13:46:05.984Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 15,
-      "deviceId": "dev-8c4c6bd2"
     }
   ]
 }
