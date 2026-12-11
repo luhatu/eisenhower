@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-11T04:33:26.451Z",
+  "exportedAt": "2026-12-11T04:33:36.013Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -295,7 +295,7 @@
       "id": "6c140961-282d-4c62-8295-73a5fe8602db",
       "title": "Bọc tai nghe",
       "urgent": false,
-      "important": false,
+      "important": true,
       "status": "todo",
       "deadline": {
         "type": "date",
@@ -306,11 +306,11 @@
       "repeat": null,
       "manualOrder": 15,
       "createdAt": "2026-12-04T10:18:36.474Z",
-      "updatedAt": "2026-12-11T01:28:35.922Z",
+      "updatedAt": "2026-12-11T04:33:33.510Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 5,
+      "revision": 6,
       "deviceId": "dev-8c4c6bd2",
       "effort": null
     },
