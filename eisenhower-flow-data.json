@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-11T04:33:58.034Z",
+  "exportedAt": "2026-12-11T04:35:03.947Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -386,7 +386,7 @@
     {
       "id": "8bb2bb33-8060-404f-9f83-77b08e2a46a6",
       "title": "Dây gút",
-      "urgent": false,
+      "urgent": true,
       "important": false,
       "status": "todo",
       "deadline": {
@@ -398,11 +398,11 @@
       "repeat": null,
       "manualOrder": 14,
       "createdAt": "2026-12-04T10:18:28.003Z",
-      "updatedAt": "2026-12-11T04:33:55.531Z",
+      "updatedAt": "2026-12-11T04:35:01.443Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 15,
+      "revision": 16,
       "deviceId": "dev-8c4c6bd2",
       "effort": "quick"
     },
