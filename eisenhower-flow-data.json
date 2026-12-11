@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-11T03:42:27.141Z",
+  "exportedAt": "2026-12-11T03:47:30.747Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,29 +15,6 @@
     "defaultImportant": false
   },
   "tasks": [
-    {
-      "id": "20dce7f3-108a-4e28-bbad-df59540d839c",
-      "title": "Đăng kiểm XL7",
-      "urgent": false,
-      "important": false,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-14",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 606,
-      "createdAt": "2026-12-11T03:41:56.768Z",
-      "updatedAt": "2026-12-11T03:42:24.638Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 5,
-      "deviceId": "dev-8c4c6bd2"
-    },
     {
       "id": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
@@ -129,6 +106,29 @@
       "archivedAt": null,
       "repeat": null,
       "effort": "medium"
+    },
+    {
+      "id": "20dce7f3-108a-4e28-bbad-df59540d839c",
+      "title": "Đăng kiểm XL7",
+      "urgent": false,
+      "important": false,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-14",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 606,
+      "createdAt": "2026-12-11T03:41:56.768Z",
+      "updatedAt": "2026-12-11T03:42:24.638Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 5,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "234a6c15-42b2-42b1-9e57-752d468ad1d4",
@@ -398,13 +398,13 @@
       "repeat": null,
       "manualOrder": 14,
       "createdAt": "2026-12-04T10:18:28.003Z",
-      "updatedAt": "2026-12-04T10:18:28.003Z",
+      "updatedAt": "2026-12-11T03:47:28.233Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
-      "effort": null
+      "revision": 2,
+      "deviceId": "dev-8c4c6bd2",
+      "effort": "long"
     },
     {
       "id": "8f9603f5-f9f5-4364-b972-2c211d9cccd5",
