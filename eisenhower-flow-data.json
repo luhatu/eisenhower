@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-12T08:15:57.627Z",
+  "exportedAt": "2026-12-12T08:52:11.797Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,75 +15,6 @@
     "defaultImportant": false
   },
   "tasks": [
-    {
-      "id": "7adf452a-98b7-475c-a96a-4acd0bb8e542",
-      "title": "Grok- skill bài Cơ sở lập trình",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-12",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-12T08:04:43.496Z",
-      "updatedAt": "2026-12-12T08:04:47.271Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 2,
-      "deviceId": "dev-8c4c6bd2"
-    },
-    {
-      "id": "20ad9867-a898-4442-80d4-020b02b597cd",
-      "title": "ChatGPT , AI studio app cờ vua",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-12",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-12T08:00:32.653Z",
-      "updatedAt": "2026-12-12T08:13:47.084Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 4,
-      "deviceId": "dev-8c4c6bd2"
-    },
-    {
-      "id": "5467258c-4663-4e8f-8b0a-b812cea5f966",
-      "title": "Claude- app chi tiêu",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-12",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-12T07:58:21.526Z",
-      "updatedAt": "2026-12-12T07:58:24.905Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 2,
-      "deviceId": "dev-8c4c6bd2"
-    },
     {
       "id": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
@@ -177,6 +108,29 @@
       "effort": "medium"
     },
     {
+      "id": "20ad9867-a898-4442-80d4-020b02b597cd",
+      "title": "ChatGPT , AI studio app cờ vua",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-12",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-12T08:00:32.653Z",
+      "updatedAt": "2026-12-12T08:13:47.084Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 4,
+      "deviceId": "dev-8c4c6bd2"
+    },
+    {
       "id": "20dce7f3-108a-4e28-bbad-df59540d839c",
       "title": "Đăng kiểm XL7",
       "urgent": false,
@@ -267,6 +221,29 @@
       "archivedAt": null,
       "repeat": null,
       "effort": "quick"
+    },
+    {
+      "id": "5467258c-4663-4e8f-8b0a-b812cea5f966",
+      "title": "Claude- app chi tiêu",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-12",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-12T07:58:21.526Z",
+      "updatedAt": "2026-12-12T07:58:24.905Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 2,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
@@ -428,6 +405,30 @@
       "archivedAt": null,
       "repeat": null,
       "effort": null
+    },
+    {
+      "id": "7adf452a-98b7-475c-a96a-4acd0bb8e542",
+      "title": "Grok- skill bài Cơ sở lập trình",
+      "urgent": true,
+      "important": true,
+      "status": "done",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-12",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-12T08:04:43.496Z",
+      "updatedAt": "2026-12-12T08:52:09.280Z",
+      "completedAt": "2026-12-12T08:52:09.280Z",
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 3,
+      "deviceId": "dev-8c4c6bd2",
+      "snoozedUntil": null
     },
     {
       "id": "7ae56121-02b3-41d3-bf39-cfdc27565cf4",
