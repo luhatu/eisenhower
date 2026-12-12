@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-11T13:07:48.581Z",
+  "exportedAt": "2026-12-12T07:58:24.041Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,6 +15,29 @@
     "defaultImportant": false
   },
   "tasks": [
+    {
+      "id": "5467258c-4663-4e8f-8b0a-b812cea5f966",
+      "title": "Claude- app chi tiêu",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-12T07:58:21.526Z",
+      "updatedAt": "2026-12-12T07:58:21.526Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 1,
+      "deviceId": "dev-8c4c6bd2"
+    },
     {
       "id": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
@@ -634,8 +657,7 @@
       "archivedAt": null,
       "deletedAt": null,
       "revision": 3,
-      "deviceId": "dev-8c4c6bd2",
-      "snoozedUntil": null
+      "deviceId": "dev-8c4c6bd2"
     }
   ]
 }
