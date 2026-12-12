@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-12T08:04:49.774Z",
+  "exportedAt": "2026-12-12T08:13:37.846Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -40,7 +40,7 @@
     },
     {
       "id": "20ad9867-a898-4442-80d4-020b02b597cd",
-      "title": "ChatGPT prompt cờ vua",
+      "title": "ChatGPT prompt, AI studio app cờ vua",
       "urgent": true,
       "important": true,
       "status": "todo",
@@ -54,11 +54,11 @@
       "repeat": null,
       "manualOrder": 0,
       "createdAt": "2026-12-12T08:00:32.653Z",
-      "updatedAt": "2026-12-12T08:00:36.849Z",
+      "updatedAt": "2026-12-12T08:13:35.342Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 2,
+      "revision": 3,
       "deviceId": "dev-8c4c6bd2"
     },
     {
