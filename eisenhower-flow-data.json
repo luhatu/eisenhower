@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-12T07:58:43.107Z",
+  "exportedAt": "2026-12-12T08:00:35.157Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,6 +15,29 @@
     "defaultImportant": false
   },
   "tasks": [
+    {
+      "id": "20ad9867-a898-4442-80d4-020b02b597cd",
+      "title": "ChatGPT prompt cờ vua",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-12T08:00:32.653Z",
+      "updatedAt": "2026-12-12T08:00:32.653Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 1,
+      "deviceId": "dev-8c4c6bd2"
+    },
     {
       "id": "5467258c-4663-4e8f-8b0a-b812cea5f966",
       "title": "Claude- app chi tiêu",
