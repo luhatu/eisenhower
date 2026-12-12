@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-12T08:00:39.352Z",
+  "exportedAt": "2026-12-12T08:04:46.002Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,6 +15,29 @@
     "defaultImportant": false
   },
   "tasks": [
+    {
+      "id": "7adf452a-98b7-475c-a96a-4acd0bb8e542",
+      "title": "Grok- skill bài Cơ sở lập trình",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "undetermined",
+        "date": null,
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-12T08:04:43.496Z",
+      "updatedAt": "2026-12-12T08:04:43.496Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 1,
+      "deviceId": "dev-8c4c6bd2"
+    },
     {
       "id": "20ad9867-a898-4442-80d4-020b02b597cd",
       "title": "ChatGPT prompt cờ vua",
