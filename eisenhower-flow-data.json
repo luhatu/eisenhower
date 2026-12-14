@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-14T01:36:01.242Z",
+  "exportedAt": "2026-12-14T01:36:09.126Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -295,7 +295,7 @@
       "id": "5fa673b6-b2d3-4cf6-bc06-409618648426",
       "title": "Tôm app KHTN",
       "urgent": true,
-      "important": true,
+      "important": false,
       "status": "todo",
       "deadline": {
         "type": "date",
@@ -305,11 +305,11 @@
       "note": "",
       "manualOrder": 0,
       "createdAt": "2026-12-04T09:09:40.013Z",
-      "updatedAt": "2026-12-14T01:35:58.738Z",
+      "updatedAt": "2026-12-14T01:36:06.623Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 19,
+      "revision": 20,
       "deviceId": "dev-8c4c6bd2",
       "repeat": null,
       "effort": "medium"
