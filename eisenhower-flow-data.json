@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-14T10:01:42.419Z",
+  "exportedAt": "2026-12-14T10:10:25.542Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -16,26 +16,26 @@
   },
   "tasks": [
     {
-      "id": "f18adaa8-c0bb-4469-9fd3-ce5d1688d907",
-      "title": "Ăn trưa SE",
+      "id": "39aa11ad-bf1e-4687-a41e-7f4ffa56e3db",
+      "title": "Lịch ACB",
       "urgent": true,
       "important": true,
       "status": "todo",
       "deadline": {
-        "type": "date",
-        "date": "2026-12-21",
+        "type": "undetermined",
+        "date": null,
         "datetime": null
       },
       "effort": null,
       "note": "",
       "repeat": null,
       "manualOrder": 0,
-      "createdAt": "2026-12-14T10:01:33.755Z",
-      "updatedAt": "2026-12-14T10:01:39.903Z",
+      "createdAt": "2026-12-14T10:10:23.029Z",
+      "updatedAt": "2026-12-14T10:10:23.029Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 9,
+      "revision": 1,
       "deviceId": "dev-8c4c6bd2"
     },
     {
@@ -704,6 +704,29 @@
       "revision": 1,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": null
+    },
+    {
+      "id": "f18adaa8-c0bb-4469-9fd3-ce5d1688d907",
+      "title": "Ăn trưa SE",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-21",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-14T10:01:33.755Z",
+      "updatedAt": "2026-12-14T10:01:39.903Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 9,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "f7ef3519-8667-4377-8c0a-4038809c0926",
