@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-14T10:10:49.213Z",
+  "exportedAt": "2026-12-17T03:44:29.934Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -15,29 +15,6 @@
     "defaultImportant": false
   },
   "tasks": [
-    {
-      "id": "39aa11ad-bf1e-4687-a41e-7f4ffa56e3db",
-      "title": "Lịch ACB",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-15",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-14T10:10:23.029Z",
-      "updatedAt": "2026-12-14T10:10:29.402Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 3,
-      "deviceId": "dev-8c4c6bd2"
-    },
     {
       "id": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
@@ -223,6 +200,29 @@
       "effort": "medium"
     },
     {
+      "id": "39aa11ad-bf1e-4687-a41e-7f4ffa56e3db",
+      "title": "Lịch ACB",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-15",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-14T10:10:23.029Z",
+      "updatedAt": "2026-12-14T10:10:29.402Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 3,
+      "deviceId": "dev-8c4c6bd2"
+    },
+    {
       "id": "3a74456c-24ce-4941-9687-a522d8a68fe4",
       "title": "Tôm học app tiếng Anh",
       "status": "todo",
@@ -250,7 +250,7 @@
       "title": "Claude- app chi tiêu",
       "urgent": true,
       "important": true,
-      "status": "todo",
+      "status": "done",
       "deadline": {
         "type": "date",
         "date": "2026-12-14",
@@ -261,12 +261,13 @@
       "repeat": null,
       "manualOrder": 0,
       "createdAt": "2026-12-12T07:58:21.526Z",
-      "updatedAt": "2026-12-14T01:36:23.590Z",
-      "completedAt": null,
+      "updatedAt": "2026-12-17T03:44:27.418Z",
+      "completedAt": "2026-12-17T03:44:27.418Z",
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 4,
-      "deviceId": "dev-8c4c6bd2"
+      "revision": 5,
+      "deviceId": "dev-8c4c6bd2",
+      "snoozedUntil": null
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
