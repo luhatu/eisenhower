@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-17T03:46:35.996Z",
+  "exportedAt": "2026-12-17T03:46:49.920Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -688,24 +688,24 @@
     {
       "id": "f04fdca5-8c6c-4dd3-8040-dba0f36d4e46",
       "title": "Xác thực VND/SSI",
-      "urgent": false,
-      "important": true,
+      "urgent": true,
+      "important": false,
       "status": "todo",
       "deadline": {
-        "type": "undetermined",
-        "date": null,
+        "type": "date",
+        "date": "2026-12-17",
         "datetime": null
       },
       "note": "",
       "repeat": null,
       "manualOrder": 11,
       "createdAt": "2026-12-04T10:20:00.648Z",
-      "updatedAt": "2026-12-04T10:20:00.648Z",
+      "updatedAt": "2026-12-17T03:46:47.418Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 1,
-      "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
+      "revision": 3,
+      "deviceId": "dev-8c4c6bd2",
       "effort": null
     },
     {
