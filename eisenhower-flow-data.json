@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-17T03:44:29.934Z",
+  "exportedAt": "2026-12-17T03:44:33.278Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -112,7 +112,7 @@
       "title": "Gg AI studio, ChatGPT  app news",
       "urgent": true,
       "important": true,
-      "status": "todo",
+      "status": "done",
       "deadline": {
         "type": "date",
         "date": "2026-12-14",
@@ -123,12 +123,13 @@
       "repeat": null,
       "manualOrder": 0,
       "createdAt": "2026-12-12T08:00:32.653Z",
-      "updatedAt": "2026-12-14T01:36:25.209Z",
-      "completedAt": null,
+      "updatedAt": "2026-12-17T03:44:30.775Z",
+      "completedAt": "2026-12-17T03:44:30.775Z",
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 8,
-      "deviceId": "dev-8c4c6bd2"
+      "revision": 9,
+      "deviceId": "dev-8c4c6bd2",
+      "snoozedUntil": null
     },
     {
       "id": "20dce7f3-108a-4e28-bbad-df59540d839c",
