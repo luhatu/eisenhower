@@ -1,13 +1,13 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-17T04:53:12.180Z",
-  "deviceId": "dev-d37c1f87",
+  "exportedAt": "2026-12-17T05:38:09.604Z",
+  "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "week",
+    "calendarMode": "month",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
     "maxVisiblePerQuadrant": 5,
@@ -15,29 +15,6 @@
     "defaultImportant": false
   },
   "tasks": [
-    {
-      "id": "454a96d8-a490-46e9-8d7f-7d30c13719f1",
-      "title": "HSBC clear credit",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-18",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-17T04:53:01.286Z",
-      "updatedAt": "2026-12-17T04:53:09.667Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 2,
-      "deviceId": "dev-d37c1f87"
-    },
     {
       "id": "00351554-749b-456f-b733-19896f31c130",
       "title": "Nova",
@@ -221,6 +198,29 @@
       "revision": 10,
       "deviceId": "ccb7a35b-f4b7-4397-ae6e-f0b5f969ee8d",
       "effort": "medium"
+    },
+    {
+      "id": "39aa11ad-bf1e-4687-a41e-7f4ffa56e3db",
+      "title": "Lịch ACB",
+      "urgent": true,
+      "important": true,
+      "status": "done",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-15",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-14T10:10:23.029Z",
+      "updatedAt": "2026-12-17T03:44:34.894Z",
+      "completedAt": "2026-12-17T03:44:34.894Z",
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 4,
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "3a74456c-24ce-4941-9687-a522d8a68fe4",
@@ -546,14 +546,14 @@
     },
     {
       "id": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
-      "title": "BHTN",
+      "title": "21/12 BHTN thông báo việc làm",
       "status": "todo",
       "manualOrder": 399.5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-17T03:44:54.224Z",
+      "updatedAt": "2026-12-17T05:38:07.089Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 33,
+      "revision": 34,
       "deviceId": "dev-8c4c6bd2",
       "urgent": true,
       "important": true,
@@ -706,6 +706,29 @@
       "effort": null
     },
     {
+      "id": "f18adaa8-c0bb-4469-9fd3-ce5d1688d907",
+      "title": "Ăn trưa SE",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-21",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-14T10:01:33.755Z",
+      "updatedAt": "2026-12-14T10:01:39.903Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 9,
+      "deviceId": "dev-8c4c6bd2"
+    },
+    {
       "id": "f7ef3519-8667-4377-8c0a-4038809c0926",
       "title": "Claim bảo việt",
       "urgent": true,
@@ -729,50 +752,27 @@
       "deviceId": "dev-8c4c6bd2"
     },
     {
-      "id": "39aa11ad-bf1e-4687-a41e-7f4ffa56e3db",
-      "title": "Lịch ACB",
-      "urgent": true,
-      "important": true,
-      "status": "done",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-15",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-14T10:10:23.029Z",
-      "updatedAt": "2026-12-17T03:44:34.894Z",
-      "completedAt": "2026-12-17T03:44:34.894Z",
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 4,
-      "deviceId": "dev-8c4c6bd2"
-    },
-    {
-      "id": "f18adaa8-c0bb-4469-9fd3-ce5d1688d907",
-      "title": "Ăn trưa SE",
+      "id": "454a96d8-a490-46e9-8d7f-7d30c13719f1",
+      "title": "HSBC clear credit",
       "urgent": true,
       "important": true,
       "status": "todo",
       "deadline": {
         "type": "date",
-        "date": "2026-12-21",
+        "date": "2026-12-18",
         "datetime": null
       },
       "effort": null,
       "note": "",
       "repeat": null,
       "manualOrder": 0,
-      "createdAt": "2026-12-14T10:01:33.755Z",
-      "updatedAt": "2026-12-14T10:01:39.903Z",
+      "createdAt": "2026-12-17T04:53:01.286Z",
+      "updatedAt": "2026-12-17T04:53:09.667Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 9,
-      "deviceId": "dev-8c4c6bd2"
+      "revision": 2,
+      "deviceId": "dev-d37c1f87"
     }
   ]
 }
