@@ -1,13 +1,13 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-17T03:48:03.463Z",
-  "deviceId": "dev-8c4c6bd2",
+  "exportedAt": "2026-12-17T04:52:45.777Z",
+  "deviceId": "dev-d37c1f87",
   "settings": {
     "theme": "light",
     "compact": false,
     "viewMode": "matrix",
-    "calendarMode": "month",
+    "calendarMode": "week",
     "matrixSplitX": 50,
     "matrixSplitY": 50,
     "maxVisiblePerQuadrant": 5,
@@ -128,8 +128,7 @@
       "archivedAt": null,
       "deletedAt": null,
       "revision": 9,
-      "deviceId": "dev-8c4c6bd2",
-      "snoozedUntil": null
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "20dce7f3-108a-4e28-bbad-df59540d839c",
@@ -201,30 +200,6 @@
       "effort": "medium"
     },
     {
-      "id": "39aa11ad-bf1e-4687-a41e-7f4ffa56e3db",
-      "title": "Lịch ACB",
-      "urgent": true,
-      "important": true,
-      "status": "done",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-15",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-14T10:10:23.029Z",
-      "updatedAt": "2026-12-17T03:44:34.894Z",
-      "completedAt": "2026-12-17T03:44:34.894Z",
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 4,
-      "deviceId": "dev-8c4c6bd2",
-      "snoozedUntil": null
-    },
-    {
       "id": "3a74456c-24ce-4941-9687-a522d8a68fe4",
       "title": "Tôm học app tiếng Anh",
       "status": "todo",
@@ -268,8 +243,7 @@
       "archivedAt": null,
       "deletedAt": null,
       "revision": 5,
-      "deviceId": "dev-8c4c6bd2",
-      "snoozedUntil": null
+      "deviceId": "dev-8c4c6bd2"
     },
     {
       "id": "5a40064f-6f64-48b1-ab67-d1fa4547409e",
@@ -709,29 +683,6 @@
       "effort": null
     },
     {
-      "id": "f18adaa8-c0bb-4469-9fd3-ce5d1688d907",
-      "title": "Ăn trưa SE",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-21",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-14T10:01:33.755Z",
-      "updatedAt": "2026-12-14T10:01:39.903Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 9,
-      "deviceId": "dev-8c4c6bd2"
-    },
-    {
       "id": "f7ef3519-8667-4377-8c0a-4038809c0926",
       "title": "Claim bảo việt",
       "urgent": true,
@@ -752,6 +703,52 @@
       "archivedAt": null,
       "deletedAt": null,
       "revision": 3,
+      "deviceId": "dev-8c4c6bd2"
+    },
+    {
+      "id": "39aa11ad-bf1e-4687-a41e-7f4ffa56e3db",
+      "title": "Lịch ACB",
+      "urgent": true,
+      "important": true,
+      "status": "done",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-15",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-14T10:10:23.029Z",
+      "updatedAt": "2026-12-17T03:44:34.894Z",
+      "completedAt": "2026-12-17T03:44:34.894Z",
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 4,
+      "deviceId": "dev-8c4c6bd2"
+    },
+    {
+      "id": "f18adaa8-c0bb-4469-9fd3-ce5d1688d907",
+      "title": "Ăn trưa SE",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-21",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-14T10:01:33.755Z",
+      "updatedAt": "2026-12-14T10:01:39.903Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 9,
       "deviceId": "dev-8c4c6bd2"
     }
   ]
