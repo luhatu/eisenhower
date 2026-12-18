@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-17T05:39:06.619Z",
+  "exportedAt": "2026-12-18T04:05:16.493Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -244,6 +244,29 @@
       "archivedAt": null,
       "repeat": null,
       "effort": "quick"
+    },
+    {
+      "id": "454a96d8-a490-46e9-8d7f-7d30c13719f1",
+      "title": "HSBC clear credit",
+      "urgent": true,
+      "important": true,
+      "status": "todo",
+      "deadline": {
+        "type": "date",
+        "date": "2026-12-18",
+        "datetime": null
+      },
+      "effort": null,
+      "note": "",
+      "repeat": null,
+      "manualOrder": 0,
+      "createdAt": "2026-12-17T04:53:01.286Z",
+      "updatedAt": "2026-12-17T04:53:09.667Z",
+      "completedAt": null,
+      "archivedAt": null,
+      "deletedAt": null,
+      "revision": 2,
+      "deviceId": "dev-d37c1f87"
     },
     {
       "id": "5467258c-4663-4e8f-8b0a-b812cea5f966",
@@ -690,18 +713,18 @@
       "status": "todo",
       "deadline": {
         "type": "date",
-        "date": "2026-12-17",
+        "date": "2026-12-18",
         "datetime": null
       },
       "note": "",
       "repeat": null,
       "manualOrder": 11,
       "createdAt": "2026-12-04T10:20:00.648Z",
-      "updatedAt": "2026-12-17T03:48:00.960Z",
+      "updatedAt": "2026-12-18T04:05:13.987Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 4,
+      "revision": 5,
       "deviceId": "dev-8c4c6bd2",
       "effort": null
     },
@@ -750,29 +773,6 @@
       "deletedAt": null,
       "revision": 3,
       "deviceId": "dev-8c4c6bd2"
-    },
-    {
-      "id": "454a96d8-a490-46e9-8d7f-7d30c13719f1",
-      "title": "HSBC clear credit",
-      "urgent": true,
-      "important": true,
-      "status": "todo",
-      "deadline": {
-        "type": "date",
-        "date": "2026-12-18",
-        "datetime": null
-      },
-      "effort": null,
-      "note": "",
-      "repeat": null,
-      "manualOrder": 0,
-      "createdAt": "2026-12-17T04:53:01.286Z",
-      "updatedAt": "2026-12-17T04:53:09.667Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "deletedAt": null,
-      "revision": 2,
-      "deviceId": "dev-d37c1f87"
     }
   ]
 }
