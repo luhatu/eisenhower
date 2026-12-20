@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-20T04:42:26.147Z",
+  "exportedAt": "2026-12-20T04:42:29.727Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -110,13 +110,13 @@
     {
       "id": "1a26494a-f989-4013-a60e-d9d5b52b7033",
       "title": "Lấy xe XL7",
-      "status": "todo",
+      "status": "done",
       "manualOrder": 400,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-17T03:46:16.982Z",
-      "completedAt": null,
+      "updatedAt": "2026-12-20T04:42:27.224Z",
+      "completedAt": "2026-12-20T04:42:27.224Z",
       "deletedAt": null,
-      "revision": 43,
+      "revision": 44,
       "deviceId": "dev-8c4c6bd2",
       "urgent": true,
       "important": false,
@@ -128,7 +128,8 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": null
+      "effort": null,
+      "snoozedUntil": null
     },
     {
       "id": "20ad9867-a898-4442-80d4-020b02b597cd",
