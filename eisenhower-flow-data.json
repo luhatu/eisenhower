@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-20T04:41:39.969Z",
+  "exportedAt": "2026-12-20T04:41:45.126Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -596,16 +596,16 @@
       "status": "todo",
       "manualOrder": 399.5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-18T04:05:16.570Z",
+      "updatedAt": "2026-12-20T04:41:42.624Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 35,
+      "revision": 37,
       "deviceId": "dev-8c4c6bd2",
       "urgent": true,
       "important": true,
       "deadline": {
         "type": "date",
-        "date": "2026-12-18",
+        "date": "2026-12-20",
         "datetime": null
       },
       "note": "",
