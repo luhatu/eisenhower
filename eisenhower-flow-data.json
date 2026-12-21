@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-21T10:04:30.386Z",
+  "exportedAt": "2026-12-21T10:05:00.387Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -569,14 +569,14 @@
     },
     {
       "id": "a8f53c72-1b69-4151-b2ee-7ce5d7d7c30e",
-      "title": "21/12 BHTN thông báo việc làm",
+      "title": "19-29/2 BHTN thông báo việc làm",
       "status": "todo",
       "manualOrder": 399.5,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-20T04:41:42.624Z",
+      "updatedAt": "2026-12-21T10:04:57.885Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 37,
+      "revision": 38,
       "deviceId": "dev-8c4c6bd2",
       "urgent": true,
       "important": true,
