@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-23T00:51:19.680Z",
+  "exportedAt": "2026-12-23T00:51:28.193Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -228,16 +228,16 @@
       "status": "todo",
       "manualOrder": 300,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-23T00:51:11.454Z",
+      "updatedAt": "2026-12-23T00:51:23.699Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 56,
+      "revision": 57,
       "deviceId": "dev-8c4c6bd2",
       "urgent": false,
       "important": false,
       "deadline": {
-        "type": "date",
-        "date": "2026-12-22",
+        "type": "undetermined",
+        "date": null,
         "datetime": null
       },
       "note": "",
@@ -344,18 +344,18 @@
       "important": false,
       "status": "todo",
       "deadline": {
-        "type": "date",
-        "date": "2026-12-22",
+        "type": "undetermined",
+        "date": null,
         "datetime": null
       },
       "note": "",
       "manualOrder": 0,
       "createdAt": "2026-12-04T09:09:40.013Z",
-      "updatedAt": "2026-12-23T00:51:17.179Z",
+      "updatedAt": "2026-12-23T00:51:25.691Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 31,
+      "revision": 32,
       "deviceId": "dev-8c4c6bd2",
       "repeat": null,
       "effort": "medium"
