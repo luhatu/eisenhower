@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-25T12:36:52.975Z",
+  "exportedAt": "2026-12-25T12:37:07.583Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -513,13 +513,13 @@
       "repeat": null,
       "manualOrder": 14,
       "createdAt": "2026-12-04T10:18:28.003Z",
-      "updatedAt": "2026-12-25T12:36:45.503Z",
+      "updatedAt": "2026-12-25T12:37:05.081Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 30,
+      "revision": 31,
       "deviceId": "dev-8c4c6bd2",
-      "effort": "quick"
+      "effort": null
     },
     {
       "id": "8f9603f5-f9f5-4364-b972-2c211d9cccd5",
