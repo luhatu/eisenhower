@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "schemaVersion": 2,
-  "exportedAt": "2026-12-25T12:37:07.583Z",
+  "exportedAt": "2026-12-25T12:37:28.634Z",
   "deviceId": "dev-8c4c6bd2",
   "settings": {
     "theme": "light",
@@ -228,10 +228,10 @@
       "status": "todo",
       "manualOrder": 300,
       "createdAt": "2026-12-04T03:40:40.503Z",
-      "updatedAt": "2026-12-23T00:51:23.699Z",
+      "updatedAt": "2026-12-25T12:37:26.133Z",
       "completedAt": null,
       "deletedAt": null,
-      "revision": 57,
+      "revision": 58,
       "deviceId": "dev-8c4c6bd2",
       "urgent": false,
       "important": false,
@@ -243,7 +243,7 @@
       "note": "",
       "archivedAt": null,
       "repeat": null,
-      "effort": "quick"
+      "effort": null
     },
     {
       "id": "454a96d8-a490-46e9-8d7f-7d30c13719f1",
@@ -351,14 +351,14 @@
       "note": "",
       "manualOrder": 0,
       "createdAt": "2026-12-04T09:09:40.013Z",
-      "updatedAt": "2026-12-23T00:51:25.691Z",
+      "updatedAt": "2026-12-25T12:37:25.316Z",
       "completedAt": null,
       "archivedAt": null,
       "deletedAt": null,
-      "revision": 32,
+      "revision": 34,
       "deviceId": "dev-8c4c6bd2",
       "repeat": null,
-      "effort": "medium"
+      "effort": null
     },
     {
       "id": "63030dfe-42e0-4633-bde8-fc9048349f90",
